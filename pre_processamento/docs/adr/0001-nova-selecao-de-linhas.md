@@ -9,8 +9,12 @@ Durante o desenvolvimento do pré-processamento de dados para a aplicação do N
 ## Decisão
 Foi definido o desenvolvimento de uma "Mega Planilha" analisadora, visando alterar/substituir as linhas anteriormente escolhidas baseando-se em métricas computacionais restritas de qualidade de dados.
 1. **Regras de Poda:** A linha será sumariamente descartada caso não esteja presente e relacionável nas quatro fontes brutas necessárias (Sobe/Desce, Estimativas, Itinerários, MCO) ou caso não possua operação registrada nos três dias típicos (Útil, Sábado, Domingo).
-2. **Regras de Qualidade (Fitness):** As linhas sobreviventes serão ranqueadas por métricas de viabilidade, que incluem: Densidade histórica de pesquisa, Taxa de correspondência de paradas e viagens, Fator de Pico (para garantir variação entre horário de vale e pico) e análise de Desbalanço de Sentido (penalizando discrepâncias irreais entre trajetos de ida e volta).
+2. **Regras de Qualidade (Fitness):** As linhas sobreviventes foram ranqueadas pelas seguintes métricas de viabilidade: Taxa de Correspondência de Pontos (Sobe/Desce vs. Estimativas), Taxa de Completude do MCO (percentual de viagens sem falhas e com usuários), Fator de Pico (para garantir variação de demanda entre horário de vale e pico) e Ano Mais Recente da Pesquisa. (Nota: O "Desbalanço de Sentido" foi removido da métrica oficial, visto que movimentos pendulares na rotina urbana tornam fluxos assimétricos naturais e devem ser incorporados como realidade do modelo).
 
 ## Consequências
-- A monografia sofrerá atualização no capítulo "3.4 Dados", onde as linhas 815, 5503A e 64 darão lugar às novas rotas descobertas pelo script.
-- Maior garantia matemática para a execução do simulador do TCC, uma vez que o algoritmo só processará dados limpos e densos.
+- A monografia sofrerá atualização no capítulo "3.4 Dados", onde as linhas originais (815, 5503A e 64) foram substituídas por quatro novas rotas com perfis operacionais diversificados, selecionadas através do script:
+  - **4802A_05** (Diametral)
+  - **638_01** (Alimentadora)
+  - **3030_01** (Radial)
+  - **8350_02** (Troncal)
+- Maior garantia matemática para a execução do simulador do TCC, uma vez que o algoritmo processará dados validados nas quatro bases.
