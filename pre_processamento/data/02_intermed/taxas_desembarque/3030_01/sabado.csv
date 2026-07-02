@@ -1,0 +1,68 @@
+﻿Rota;Sequencia do PED;Endereco do PED;Taxa_Desembarque;Desembarque;Saldo_Anterior
+Pc1->Pc2  ;1;RUA ALICE TERAIAMA 200                                                ;0.0;0;0.0
+Pc1->Pc2  ;2;RUA ALICE TERAIAMA 400                                                ;0.0;0;39.0
+Pc1->Pc2  ;3;RUA SAO PEDRO DA ALDEIA 799                                           ;0.193;11;57.0
+Pc1->Pc2  ;4;RUA SAO PEDRO DA ALDEIA 901                                           ;0.0;0;74.0
+Pc1->Pc2  ;5;RUA RIO DAS FLORES 123                                                ;0.0;0;94.0
+Pc1->Pc2  ;6;RUA RIO DAS FLORES 112                                                ;0.032;4;125.0
+Pc1->Pc2  ;7;RUA SAO JOAO DE MERITI 175                                            ;0.0;0;158.0
+Pc1->Pc2  ;8;RUA TRES RIOS 273                                                     ;0.0;0;200.0
+Pc1->Pc2  ;9;RUA RIO DAS FLORES 140                                                ;0.0;0;210.0
+Pc1->Pc2  ;10;RUA SAO PEDRO DA ALDEIA 729                                           ;0.0085;2;234.0
+Pc1->Pc2  ;11;RUA SAO PEDRO DA ALDEIA 485                                           ;0.0;0;236.0
+Pc1->Pc2  ;12;RUA SAO PEDRO DA ALDEIA 83                                            ;0.0081;2;247.0
+Pc1->Pc2  ;13;RUA VINTE E UM DE ABRIL 214                                           ;0.0076;2;262.0
+Pc1->Pc2  ;14;RUA VINTE E UM DE ABRIL 213                                           ;0.0073;2;275.0
+Pc1->Pc2  ;15;ROD BR TREZENTOS E CINQUENTA E SEIS 9230                              ;0.0034;1;294.0
+Pc1->Pc2  ;16;ROD BR TREZENTOS E CINQUENTA E SEIS 8501                              ;0.0033;1;305.0
+Pc1->Pc2  ;17;ROD BR TREZENTOS E CINQUENTA E SEIS 8001                              ;0.0393;12;305.0
+Pc1->Pc2  ;18;ROD BR TREZENTOS E CINQUENTA E SEIS 3115                              ;0.198;59;298.0
+Pc1->Pc2  ;19;ROD BR TREZENTOS E CINQUENTA E SEIS 3001                              ;0.0297;8;269.0
+Pc1->Pc2  ;20;ROD BR TREZENTOS E CINQUENTA E SEIS 2501                              ;0.0303;8;264.0
+Pc1->Pc2  ;21;AVE NOSSA SENHORA DO CARMO 2165                                       ;0.0545;14;257.0
+Pc1->Pc2  ;22;AVE NOSSA SENHORA DO CARMO 1825                                       ;0.0407;10;246.0
+Pc1->Pc2  ;23;AVE NOSSA SENHORA DO CARMO 1255                                       ;0.0085;2;236.0
+Pc1->Pc2  ;24;AVE NOSSA SENHORA DO CARMO 777                                        ;0.0042;1;236.0
+Pc1->Pc2  ;25;AVE NOSSA SENHORA DO CARMO 463                                        ;0.0128;3;235.0
+Pc1->Pc2  ;26;AVE NOSSA SENHORA DO CARMO 221                                        ;0.0254;6;236.0
+Pc1->Pc2  ;27;RUA PROFESSOR MORAES 595                                              ;0.0128;3;234.0
+Pc1->Pc2  ;28;RUA PROFESSOR MORAES 139                                              ;0.0606;14;231.0
+Pc1->Pc2  ;29;AVE AFONSO PENA 2323                                                  ;0.0183;4;218.0
+Pc1->Pc2  ;30;AVE AFONSO PENA 1901                                                  ;0.0275;6;218.0
+Pc1->Pc2  ;31;AVE AFONSO PENA 1271                                                  ;0.0417;9;216.0
+Pc1->Pc2  ;32;AVE AFONSO PENA 543                                                   ;0.8095;170;210.0
+Pc1->Pc2  ;33;AVE AFONSO PENA 540                                                   ;0.048;11;229.0
+Pc1->Pc2  ;34;AVE AFONSO PENA 942                                                   ;0.0;0;335.0
+Pc1->Pc2  ;35;AVE AFONSO PENA 1734                                                  ;0.0052;2;388.0
+Pc1->Pc2  ;36;RUA RIO GRANDE DO NORTE 762                                           ;0.0099;4;403.0
+Pc1->Pc2  ;37;RUA RIO GRANDE DO NORTE 1034                                          ;0.0;0;412.0
+Pc1->Pc2  ;38;AVE NOSSA SENHORA DO CARMO 350                                        ;0.0492;21;427.0
+Pc1->Pc2  ;39;AVE NOSSA SENHORA DO CARMO 624                                        ;0.0146;6;410.0
+Pc1->Pc2  ;40;AVE NOSSA SENHORA DO CARMO 900                                        ;0.0265;11;415.0
+Pc1->Pc2  ;41;AVE NOSSA SENHORA DO CARMO 1356                                       ;0.0988;41;415.0
+Pc1->Pc2  ;42;AVE NOSSA SENHORA DO CARMO 1690                                       ;0.0106;4;376.0
+Pc1->Pc2  ;43;AVE NOSSA SENHORA DO CARMO 1900                                       ;0.0241;9;374.0
+Pc1->Pc2  ;44;AVE NOSSA SENHORA DO CARMO 2190                                       ;0.0219;8;366.0
+Pc1->Pc2  ;45;ROD BR TREZENTOS E CINQUENTA E SEIS 2906                              ;0.0194;7;360.0
+Pc1->Pc2  ;46;ROD BR TREZENTOS E CINQUENTA E SEIS 2500                              ;0.0282;10;354.0
+Pc1->Pc2  ;47;ROD BR TREZENTOS E CINQUENTA E SEIS 2750                              ;0.0231;8;347.0
+Pc1->Pc2  ;48;ROD BR TREZENTOS E CINQUENTA E SEIS 3110                              ;0.2865;98;342.0
+Pc1->Pc2  ;49;ROD BR TREZENTOS E CINQUENTA E SEIS 7500                              ;0.0369;11;298.0
+Pc1->Pc2  ;50;ROD BR TREZENTOS E CINQUENTA E SEIS 8230                              ;0.0825;24;291.0
+Pc1->Pc2  ;51;RUA VINTE E UM DE ABRIL 214                                           ;0.0824;22;267.0
+Pc1->Pc2  ;52;RUA VINTE E UM DE ABRIL 213                                           ;0.0449;11;245.0
+Pc1->Pc2  ;53;RUA SAO PEDRO DA ALDEIA 34                                            ;0.0726;17;234.0
+Pc1->Pc2  ;54;RUA SAO PEDRO DA ALDEIA 486                                           ;0.106;23;217.0
+Pc1->Pc2  ;55;RUA SAO PEDRO DA ALDEIA 300                                           ;0.067;13;194.0
+Pc1->Pc2  ;56;RUA SAO PEDRO DA ALDEIA 730                                           ;0.0552;10;181.0
+Pc1->Pc2  ;57;RUA RIO DAS FLORES 125                                                ;0.0643;11;171.0
+Pc1->Pc2  ;58;RUA TRES RIOS 270                                                     ;0.0312;5;160.0
+Pc1->Pc2  ;59;RUA SAO JOAO DE MERITI 186                                            ;0.1538;24;156.0
+Pc1->Pc2  ;60;RUA RIO DAS FLORES 119                                                ;0.1288;17;132.0
+Pc1->Pc2  ;61;RUA RIO DAS FLORES 140                                                ;0.0339;4;118.0
+Pc1->Pc2  ;62;RUA PROFESSOR OTILIO MACEDO 36                                        ;0.1404;16;114.0
+Pc1->Pc2  ;63;RUA PROFESSOR OTILIO MACEDO 236                                       ;0.2143;21;98.0
+Pc1->Pc2  ;64;RUA DOS MOICANOS 415                                                  ;0.2078;16;77.0
+Pc1->Pc2  ;65;RUA JERONIMO MARCUCCI 352                                             ;0.3115;19;61.0
+Pc1->Pc2  ;66;RUA ALICE TERAIAMA 100                                                ;0.381;16;42.0
+Pc1->Pc2  ;67;RUA ALICE TERAIAMA 200                                                ;1.0;26;26.0

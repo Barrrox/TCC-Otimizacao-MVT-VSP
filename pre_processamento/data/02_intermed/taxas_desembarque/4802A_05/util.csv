@@ -1,0 +1,159 @@
+﻿Rota;Sequencia do PED;Endereco do PED;Taxa_Desembarque;Desembarque;Saldo_Anterior
+"Pc1->Pc2  ";78;"RUA SAO FIDELIS 782                                                   ";1.0;37;37.0
+"Pc2->Pc1  ";81;"RUA MUQUICABA 2                                                       ";1.0;14;14.0
+"Pc2->Pc1  ";71;"RUA MUQUICABA 2                                                       ";0.4307;87;202.0
+"Pc2->Pc1  ";79;"RUA RAPHAEL SALABERGA GASPAR 127                                      ";0.4103;16;39.0
+"Pc2->Pc1  ";80;"RUA MUQUICABA 15                                                      ";0.3913;9;23.0
+"Pc2->Pc1  ";33;"AVE AMAZONAS 478                                                      ";0.3056;132;432.0
+"Pc1->Pc2  ";76;"RUA SAO FIDELIS 775                                                   ";0.2698;17;63.0
+"Pc2->Pc1  ";78;"RUA RIO PETROPOLIS 281                                                ";0.25;13;52.0
+"Pc1->Pc2  ";75;"RUA JOSE SILVA PASSOS 500                                             ";0.241;20;83.0
+"Pc1->Pc2  ";77;"RUA HONORIO BICALHO 971                                               ";0.1957;9;46.0
+"Pc2->Pc1  ";76;"RUA ELI PINHEIRO 587                                                  ";0.1781;13;73.0
+"Pc2->Pc1  ";77;"RUA ELI PINHEIRO 475                                                  ";0.1746;11;63.0
+"Pc2->Pc1  ";74;"RUA CHOPOTO 358                                                       ";0.1633;16;98.0
+"Pc1->Pc2  ";74;"RUA JOSE SILVA PASSOS 300                                             ";0.1443;14;97.0
+"Pc2->Pc1  ";70;"RUA ALINE 907                                                         ";0.1422;32;225.0
+"Pc1->Pc2  ";73;"AVE PETIT 1255                                                        ";0.1416;16;113.0
+"Pc1->Pc2  ";72;"RUA CALMA 136                                                         ";0.1395;18;129.0
+"Pc1->Pc2  ";71;"RUA CALMA 36                                                          ";0.137;20;146.0
+"Pc1->Pc2  ";39;"AVE AMAZONAS 641                                                      ";0.1349;46;341.0
+"Pc2->Pc1  ";32;"RUA DA BAHIA 196                                                      ";0.1204;56;465.0
+"Pc2->Pc1  ";69;"RUA GUARARAPES 1856                                                   ";0.12;30;250.0
+"Pc1->Pc2  ";68;"RUA ANTONIO SOARES 160                                                ";0.1179;23;195.0
+"Pc1->Pc2  ";70;"RUA AURELIA 236                                                       ";0.1173;19;162.0
+"Pc2->Pc1  ";72;"RUA ITAJU 54                                                          ";0.1121;13;116.0
+"Pc2->Pc1  ";68;"RUA GUARARAPES 1800                                                   ";0.1111;31;279.0
+"Pc2->Pc1  ";75;"RUA CHOPOTO 520                                                       ";0.1098;9;82.0
+"Pc1->Pc2  ";67;"RUA ANTONIO SOARES 26                                                 ";0.1075;23;214.0
+"Pc1->Pc2  ";38;"AVE AMAZONAS 927                                                      ";0.1024;30;293.0
+"Pc2->Pc1  ";67;"RUA GUARARAPES 1532                                                   ";0.1016;31;305.0
+"Pc1->Pc2  ";58;"RUA ELISIO DE BRITO 208                                               ";0.0973;33;339.0
+"Pc2->Pc1  ";54;"AVE IVAI 158                                                          ";0.0973;43;442.0
+"Pc1->Pc2  ";62;"RUA GOUVEIA 984                                                       ";0.0906;24;265.0
+"Pc2->Pc1  ";34;"RUA DOS TUPIS 650                                                     ";0.0874;34;389.0
+"Pc1->Pc2  ";34;"RUA TRES PONTAS 557                                                   ";0.0872;28;321.0
+"Pc2->Pc1  ";30;"RUA POUSO ALEGRE 1117                                                 ";0.0871;44;505.0
+"Pc1->Pc2  ";49;"AVE SILVIANO BRANDAO 2502                                             ";0.084;33;393.0
+"Pc1->Pc2  ";48;"AVE SILVIANO BRANDAO 2368                                             ";0.0837;35;418.0
+"Pc1->Pc2  ";37;"AVE BIAS FORTES 1655                                                  ";0.0828;24;290.0
+"Pc1->Pc2  ";69;"RUA ANTONIO SOARES 276                                                ";0.0795;14;176.0
+"Pc2->Pc1  ";31;"AVE DO CONTORNO 1341                                                  ";0.0788;38;482.0
+"Pc2->Pc1  ";66;"RUA GUARARAPES 1246                                                   ";0.0788;26;330.0
+"Pc1->Pc2  ";33;"RUA TRES PONTAS 819                                                   ";0.0746;25;335.0
+"Pc2->Pc1  ";65;"RUA GUARARAPES 862                                                    ";0.0739;26;352.0
+"Pc1->Pc2  ";59;"RUA ELISIO DE BRITO 400                                               ";0.0735;23;313.0
+"Pc1->Pc2  ";65;"RUA MARIA FRANCISCA 916                                               ";0.069;16;232.0
+"Pc2->Pc1  ";73;"RUA CHOPOTO 156                                                       ";0.0673;7;104.0
+"Pc1->Pc2  ";60;"RUA ELISIO DE BRITO 544                                               ";0.0644;19;295.0
+"Pc1->Pc2  ";61;"RUA ELISIO DE BRITO 826                                               ";0.0638;18;282.0
+"Pc1->Pc2  ";21;"RUA PARA DE MINAS 1005                                                ";0.0617;19;308.0
+"Pc1->Pc2  ";45;"AVE SILVIANO BRANDAO 1600                                             ";0.0615;26;423.0
+"Pc2->Pc1  ";35;"RUA DOS TUPIS 890                                                     ";0.0606;26;429.0
+"Pc1->Pc2  ";66;"RUA LASSANCE 184                                                      ";0.0588;13;221.0
+"Pc1->Pc2  ";63;"RUA MARIA FRANCISCA 680                                               ";0.0581;14;241.0
+"Pc1->Pc2  ";51;"RUA GUSTAVO DA SILVEIRA 362                                           ";0.0556;20;360.0
+"Pc1->Pc2  ";50;"RUA CONSELHEIRO ROCHA 4400                                            ";0.0516;19;368.0
+"Pc1->Pc2  ";36;"RUA TRES PONTAS 71                                                    ";0.0508;15;295.0
+"Pc2->Pc1  ";20;"RUA CONCEICAO DO PARA 589                                             ";0.0465;20;430.0
+"Pc2->Pc1  ";52;"RUA PARA DE MINAS 1026                                                ";0.0458;20;437.0
+"Pc1->Pc2  ";52;"RUA GUSTAVO DA SILVEIRA 546                                           ";0.0457;16;350.0
+"Pc2->Pc1  ";40;"RUA PADRE EUSTAQUIO 920                                               ";0.0441;20;454.0
+"Pc1->Pc2  ";47;"AVE SILVIANO BRANDAO 2006                                             ";0.0433;18;416.0
+"Pc1->Pc2  ";28;"RUA RIO POMBA 791                                                     ";0.0431;14;325.0
+"Pc1->Pc2  ";56;"RUA CONCEICAO DO PARA 148                                             ";0.0427;15;351.0
+"Pc1->Pc2  ";41;"AVE ASSIS CHATEAUBRIAND 457                                           ";0.0426;18;423.0
+"Pc1->Pc2  ";11;"RUA GUARARAPES 261                                                    ";0.0423;12;284.0
+"Pc1->Pc2  ";22;"RUA OLINTO MAGALHAES 693                                              ";0.0418;13;311.0
+"Pc1->Pc2  ";46;"AVE SILVIANO BRANDAO 1756                                             ";0.0407;17;418.0
+"Pc2->Pc1  ";62;"RUA GUARARAPES 178                                                    ";0.0399;15;376.0
+"Pc2->Pc1  ";29;"AVE SILVIANO BRANDAO 1507                                             ";0.0392;20;510.0
+"Pc2->Pc1  ";55;"AVE IVAI 272                                                          ";0.039;16;410.0
+"Pc2->Pc1  ";51;"RUA PARA DE MINAS 1026                                                ";0.0382;17;445.0
+"Pc2->Pc1  ";19;"RUA CONCEICAO DO PARA 147                                             ";0.037;16;433.0
+"Pc2->Pc1  ";61;"RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 840                             ";0.0366;14;382.0
+"Pc1->Pc2  ";40;"RUA DOS TAMOIOS 23                                                    ";0.0364;13;357.0
+"Pc1->Pc2  ";24;"RUA OLINTO MAGALHAES 65                                               ";0.035;11;314.0
+"Pc1->Pc2  ";57;"RUA ELISIO DE BRITO 38                                                ";0.0347;12;346.0
+"Pc2->Pc1  ";58;"RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 128                             ";0.0332;13;391.0
+"Pc2->Pc1  ";56;"AVE IVAI 920                                                          ";0.0327;13;397.0
+"Pc2->Pc1  ";46;"RUA PADRE EUSTAQUIO 2636                                              ";0.0325;15;462.0
+"Pc2->Pc1  ";60;"RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 564                             ";0.0317;12;379.0
+"Pc1->Pc2  ";19;"AVE IVAI 555                                                          ";0.0314;10;318.0
+"Pc2->Pc1  ";59;"RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 288                             ";0.0314;12;382.0
+"Pc2->Pc1  ";50;"RUA PARA DE MINAS 684                                                 ";0.0313;14;447.0
+"Pc2->Pc1  ";36;"RUA PADRE EUSTAQUIO 140                                               ";0.0306;14;458.0
+"Pc2->Pc1  ";48;"RUA PARA DE MINAS 280                                                 ";0.0302;14;463.0
+"Pc1->Pc2  ";53;"RUA GUSTAVO DA SILVEIRA 726                                           ";0.0296;10;338.0
+"Pc2->Pc1  ";43;"RUA PADRE EUSTAQUIO 1632                                              ";0.0295;14;474.0
+"Pc2->Pc1  ";41;"RUA PADRE EUSTAQUIO 1116                                              ";0.0289;13;450.0
+"Pc1->Pc2  ";20;"AVE IVAI 235                                                          ";0.0286;9;315.0
+"Pc2->Pc1  ";49;"RUA PARA DE MINAS 518                                                 ";0.0286;13;454.0
+"Pc1->Pc2  ";26;"RUA RIO POMBA 1241                                                    ";0.0285;9;316.0
+"Pc1->Pc2  ";17;"RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 131                             ";0.0283;9;318.0
+"Pc2->Pc1  ";28;"AVE SILVIANO BRANDAO 1699                                             ";0.0281;14;498.0
+"Pc2->Pc1  ";45;"RUA PADRE EUSTAQUIO 2390                                              ";0.0281;13;463.0
+"Pc1->Pc2  ";31;"RUA RIO POMBA 77                                                      ";0.0276;9;326.0
+"Pc1->Pc2  ";35;"RUA TRES PONTAS 383                                                   ";0.027;8;296.0
+"Pc1->Pc2  ";42;"AVE ASSIS CHATEAUBRIAND 167                                           ";0.0263;11;418.0
+"Pc2->Pc1  ";37;"RUA PADRE EUSTAQUIO 312                                               ";0.026;12;461.0
+"Pc1->Pc2  ";25;"RUA RIO POMBA 1441                                                    ";0.0256;8;313.0
+"Pc2->Pc1  ";64;"RUA GUARARAPES 644                                                    ";0.0251;9;358.0
+"Pc2->Pc1  ";63;"RUA GUARARAPES 218                                                    ";0.0249;9;362.0
+"Pc1->Pc2  ";30;"RUA RIO POMBA 269                                                     ";0.0246;8;325.0
+"Pc1->Pc2  ";55;"RUA CONCEICAO DO PARA 168                                             ";0.0242;8;331.0
+"Pc2->Pc1  ";21;"RUA GUSTAVO DA SILVEIRA 685                                           ";0.0241;10;415.0
+"Pc2->Pc1  ";38;"RUA PADRE EUSTAQUIO 480                                               ";0.0241;11;456.0
+"Pc1->Pc2  ";32;"RUA TRES PONTAS 1039                                                  ";0.024;8;334.0
+"Pc2->Pc1  ";57;"AVE IVAI 1070                                                         ";0.0232;9;388.0
+"Pc2->Pc1  ";26;"AVE SILVIANO BRANDAO 2123                                             ";0.0229;11;480.0
+"Pc1->Pc2  ";43;"RUA RAUL MENDES 154                                                   ";0.0216;9;417.0
+"Pc1->Pc2  ";64;"RUA MARIA FRANCISCA 830                                               ";0.0216;5;231.0
+"Pc1->Pc2  ";54;"RUA GUSTAVO DA SILVEIRA 846                                           ";0.0212;7;330.0
+"Pc2->Pc1  ";25;"AVE SILVIANO BRANDAO 2513                                             ";0.0212;10;471.0
+"Pc2->Pc1  ";15;"RUA ERNESTO AUSTIN 503                                                ";0.0207;8;387.0
+"Pc2->Pc1  ";39;"RUA PADRE EUSTAQUIO 752                                               ";0.0198;9;455.0
+"Pc1->Pc2  ";16;"RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 381                             ";0.0195;6;307.0
+"Pc1->Pc2  ";18;"AVE IVAI 951                                                          ";0.0189;6;318.0
+"Pc2->Pc1  ";18;"RUA ELISIO DE BRITO 47                                                ";0.0187;8;428.0
+"Pc2->Pc1  ";14;"RUA MARIA FRANCISCA 519                                               ";0.0186;7;376.0
+"Pc2->Pc1  ";42;"RUA PADRE EUSTAQUIO 1286                                              ";0.0175;8;458.0
+"Pc2->Pc1  ";44;"RUA PADRE EUSTAQUIO 1984                                              ";0.0172;8;464.0
+"Pc2->Pc1  ";7;"RUA ANTONIO SOARES 253                                                ";0.0168;3;179.0
+"Pc1->Pc2  ";44;"AVE FLAVIO DOS SANTOS 434                                             ";0.0165;7;423.0
+"Pc1->Pc2  ";23;"RUA OLINTO MAGALHAES 561                                              ";0.0164;5;305.0
+"Pc1->Pc2  ";27;"RUA RIO POMBA 985                                                     ";0.0157;5;318.0
+"Pc1->Pc2  ";29;"RUA RIO POMBA 559                                                     ";0.0157;5;319.0
+"Pc2->Pc1  ";23;"RUA GUSTAVO DA SILVEIRA 103                                           ";0.0156;7;450.0
+"Pc2->Pc1  ";16;"RUA ELISIO DE BRITO 409                                               ";0.0149;6;404.0
+"Pc1->Pc2  ";10;"RUA GUARARAPES 473                                                    ";0.0142;4;282.0
+"Pc1->Pc2  ";12;"RUA GUARARAPES 33                                                     ";0.0142;4;282.0
+"Pc2->Pc1  ";17;"RUA ELISIO DE BRITO 277                                               ";0.0142;6;423.0
+"Pc1->Pc2  ";6;"RUA GUARARAPES 1475                                                   ";0.0141;3;213.0
+"Pc1->Pc2  ";13;"RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 903                             ";0.014;4;285.0
+"Pc2->Pc1  ";22;"RUA GUSTAVO DA SILVEIRA 457                                           ";0.0139;6;433.0
+"Pc1->Pc2  ";14;"RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 841                             ";0.0136;4;295.0
+"Pc1->Pc2  ";15;"RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 551                             ";0.0134;4;299.0
+"Pc2->Pc1  ";47;"RUA PARA DE MINAS 96                                                  ";0.0132;6;455.0
+"Pc2->Pc1  ";27;"AVE SILVIANO BRANDAO 1921                                             ";0.0123;6;489.0
+"Pc1->Pc2  ";7;"RUA GUARARAPES 1291                                                   ";0.0119;3;252.0
+"Pc2->Pc1  ";10;"RUA LASSANCE 215                                                      ";0.0112;3;268.0
+"Pc2->Pc1  ";4;"RUA CALMA 159                                                         ";0.0108;1;93.0
+"Pc2->Pc1  ";5;"RUA CALMA 29                                                          ";0.0084;1;119.0
+"Pc2->Pc1  ";13;"RUA MARIA FRANCISCA 581                                               ";0.0083;3;361.0
+"Pc1->Pc2  ";9;"RUA GUARARAPES 645                                                    ";0.0074;2;272.0
+"Pc2->Pc1  ";24;"RUA CONSELHEIRO ROCHA 4583                                            ";0.0065;3;460.0
+"Pc2->Pc1  ";12;"RUA MARIA FRANCISCA 743                                               ";0.0059;2;341.0
+"Pc2->Pc1  ";11;"RUA MARIA FRANCISCA 927                                               ";0.0033;1;304.0
+"Pc1->Pc2  ";1;"RUA MUQUICABA 2                                                       ";0.0;0;0.0
+"Pc1->Pc2  ";2;"RUA ALINE 818                                                         ";0.0;0;113.0
+"Pc1->Pc2  ";3;"RUA ALINE 1016                                                        ";0.0;0;130.0
+"Pc1->Pc2  ";4;"RUA GUARARAPES 1887                                                   ";0.0;0;150.0
+"Pc1->Pc2  ";5;"RUA GUARARAPES 1635                                                   ";0.0;0;190.0
+"Pc1->Pc2  ";8;"RUA GUARARAPES 951                                                    ";0.0;0;255.0
+"Pc2->Pc1  ";1;"RUA SAO FIDELIS 830                                                   ";0.0;0;0.0
+"Pc2->Pc1  ";2;"RUA SAO FIDELIS 1052                                                  ";0.0;0;38.0
+"Pc2->Pc1  ";3;"AVE PETIT 832                                                         ";0.0;0;62.0
+"Pc2->Pc1  ";6;"RUA AURELIA 243                                                       ";0.0;0;157.0
+"Pc2->Pc1  ";8;"RUA ANTONIO SOARES 157                                                ";0.0;0;211.0
+"Pc2->Pc1  ";9;"RUA ANTONIO SOARES 15                                                 ";0.0;0;240.0

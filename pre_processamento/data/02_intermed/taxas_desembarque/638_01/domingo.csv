@@ -1,0 +1,34 @@
+﻿Rota;Sequencia do PED;Endereco do PED;Taxa_Desembarque;Desembarque;Saldo_Anterior
+Pc1->Pc2  ;1;AVE VILARINHO 36                                                      ;0.0;0;0.0
+Pc1->Pc2  ;2;AVE VILARINHO 1050                                                    ;0.0;0;348.0
+Pc1->Pc2  ;3;AVE VILARINHO 1420                                                    ;0.0167;6;359.0
+Pc1->Pc2  ;4;AVE VILARINHO 1616                                                    ;0.0132;5;380.0
+Pc1->Pc2  ;5;AVE VILARINHO 1900                                                    ;0.0;0;388.0
+Pc1->Pc2  ;6;RUA EDGARD TORRES 354                                                 ;0.0198;8;404.0
+Pc1->Pc2  ;7;RUA EDGARD TORRES 180                                                 ;0.0627;25;399.0
+Pc1->Pc2  ;8;RUA EDGARD TORRES 720                                                 ;0.1029;39;379.0
+Pc1->Pc2  ;9;RUA CAPITAO SERGIO PIRES 94                                           ;0.1399;48;343.0
+Pc1->Pc2  ;10;RUA MANOEL CUNHA 100                                                  ;0.0396;12;303.0
+Pc1->Pc2  ;11;RUA WILSON ABRAO ABDO 30                                              ;0.0928;27;291.0
+Pc1->Pc2  ;12;RUA WILSON ABRAO ABDO 110                                             ;0.0564;15;266.0
+Pc1->Pc2  ;13;RUA CARMELITO MOREIRA DOS REIS 50                                     ;0.1265;32;253.0
+Pc1->Pc2  ;14;RUA CARMELITO MOREIRA DOS REIS 220                                    ;0.0526;12;228.0
+Pc1->Pc2  ;15;AVE SALAMANCA 750                                                     ;0.2028;44;217.0
+Pc1->Pc2  ;16;AVE SALAMANCA 900                                                     ;0.2155;39;181.0
+Pc1->Pc2  ;17;AVE LEONTINO FRANCISCO ALVES 489                                      ;0.2025;32;158.0
+Pc1->Pc2  ;18;AVE LEONTINO FRANCISCO ALVES 275                                      ;0.3099;44;142.0
+Pc1->Pc2  ;19;RUA RODRIGO FERNANDES SANTOS 150                                      ;0.2;27;135.0
+Pc1->Pc2  ;20;AVE SALAMANCA 863                                                     ;0.125;15;120.0
+Pc1->Pc2  ;21;RUA CARMELITO MOREIRA DOS REIS 291                                    ;0.0649;10;154.0
+Pc1->Pc2  ;22;RUA CARMELITO MOREIRA DOS REIS 39                                     ;0.1386;23;166.0
+Pc1->Pc2  ;23;RUA WILSON ABRAO ABDO 81                                              ;0.0298;5;168.0
+Pc1->Pc2  ;24;RUA WILSON ABRAO ABDO 41                                              ;0.037;7;189.0
+Pc1->Pc2  ;25;RUA CAPITAO SERGIO PIRES 85                                           ;0.01;2;201.0
+Pc1->Pc2  ;26;RUA EDGARD TORRES 727                                                 ;0.0136;3;220.0
+Pc1->Pc2  ;27;RUA EDGARD TORRES 117                                                 ;0.0128;3;234.0
+Pc1->Pc2  ;28;RUA EDGARD TORRES 385                                                 ;0.0163;4;245.0
+Pc1->Pc2  ;29;AVE VILARINHO 1755                                                    ;0.0198;5;252.0
+Pc1->Pc2  ;30;AVE VILARINHO 1621                                                    ;0.0677;17;251.0
+Pc1->Pc2  ;31;AVE VILARINHO 1051                                                    ;0.0851;20;235.0
+Pc1->Pc2  ;32;AVE VILARINHO 677                                                     ;0.0323;7;217.0
+Pc1->Pc2  ;33;AVE VILARINHO 36                                                      ;1.0;210;210.0

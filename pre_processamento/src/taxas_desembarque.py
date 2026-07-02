@@ -1,0 +1,107 @@
+"""
+Script para calcular as taxas de desembarque por ponto e por tipo de dia (Útil, Sábado, Domingo).
+Aplica a lógica de média ponderada de desembarque.
+"""
+
+import pandas as pd
+import os
+
+# Linhas finais selecionadas para o TCC (ADR 0001)
+LINHAS_ALVO = ['4802A_05', '638_01', '3030_01', '8350_02']
+
+INPUT_DIR = 'data/02_intermed/sobe_desce_linha'
+OUTPUT_BASE_DIR = 'data/02_intermed/taxas_desembarque'
+
+# Dicionários para mapear os tipos de dia
+DIAS_UTIL = {'segunda', 'terca', 'terça', 'quarta', 'quinta', 'sexta', 'util', 'útil'}
+DIAS_SAB  = {'sabado', 'sábado'}
+DIAS_DOM  = {'domingo'}
+
+def determinar_tipo_dia(dia_str):
+    d = str(dia_str).strip().lower()
+    if d in DIAS_UTIL: return 'util'
+    if d in DIAS_SAB:  return 'sabado'
+    if d in DIAS_DOM:  return 'domingo'
+    return None
+
+def calcular_taxas(df, tipo_dia, linha_id):
+    # Converter colunas numéricas
+    df['Sequencia do PED'] = pd.to_numeric(df['Sequencia do PED'], errors='coerce')
+    df['Desembarque']      = pd.to_numeric(df['Desembarque'], errors='coerce').fillna(0)
+    df['Saldo']            = pd.to_numeric(df['Saldo'], errors='coerce').fillna(0)
+    
+    # Excluir dados inválidos de sequencia
+    df = df.dropna(subset=['Sequencia do PED', 'Hora Viagem'])
+    
+    # === DEBUG SOLICITADO: Printar frequência de cada horário ===
+    # Conta em quantos dias diferentes ('Data Pesquisa') cada 'Hora Viagem' aparece
+    freq_horarios = df.groupby('Hora Viagem')['Data Pesquisa'].nunique().sort_index()
+    print(f"\n  [DEBUG] {linha_id} - {tipo_dia.upper()}: Contagem de dias por Horário (Hora Viagem):")
+    # Para não poluir muito a tela se houver dezenas de horários, agrupamos a exibição
+    print(f"  Total de horários distintos: {len(freq_horarios)}")
+    print(freq_horarios.to_string())
+    print("  " + "-"*40)
+    
+    # 1. Ordenar dataframe por ['Hora Viagem', 'Sequencia do PED']
+    df = df.sort_values(by=['Hora Viagem', 'Sequencia do PED'])
+    
+    # 2. Criar coluna 'Saldo_Anterior'
+    # O Saldo_Anterior é o Saldo do ponto anterior da MESMA 'Hora Viagem'
+    df['Saldo_Anterior'] = df.groupby('Hora Viagem')['Saldo'].shift(1).fillna(0)
+    
+    # 3. Agrupar por 'Rota' e 'Sequencia do PED' para não misturar Ida e Volta
+    agrupado = df.groupby(['Rota', 'Sequencia do PED']).agg({
+        'Desembarque': 'sum',
+        'Saldo_Anterior': 'sum',
+        'Endereco do PED': 'first'  # Pega o nome do endereço para referência
+    }).reset_index()
+    
+    # 4. Calcular a Taxa Final
+    # Tratar divisão por zero usando numpy/pandas
+    agrupado['Taxa_Desembarque'] = (agrupado['Desembarque'] / agrupado['Saldo_Anterior']).fillna(0)
+    
+    # Arredondar para ficar apresentável (ex: 4 casas decimais)
+    agrupado['Taxa_Desembarque'] = agrupado['Taxa_Desembarque'].round(4)
+    
+    # Garantir que a taxa não passe de 1.0 (anomalias de dados)
+    agrupado['Taxa_Desembarque'] = agrupado['Taxa_Desembarque'].clip(upper=1.0)
+    
+    # 5. Salvar resultado
+    out_dir = os.path.join(OUTPUT_BASE_DIR, linha_id)
+    os.makedirs(out_dir, exist_ok=True)
+    
+    out_file = os.path.join(out_dir, f'{tipo_dia}.csv')
+    cols_out = ['Rota', 'Sequencia do PED', 'Endereco do PED', 'Taxa_Desembarque', 'Desembarque', 'Saldo_Anterior']
+    agrupado[cols_out].to_csv(out_file, sep=';', index=False, encoding='utf-8-sig')
+    
+    print(f"  [{linha_id} - {tipo_dia}] -> Salvo com {len(agrupado)} pontos.")
+
+def main():
+    print("Iniciando cálculo das taxas de desembarque...")
+    os.makedirs(OUTPUT_BASE_DIR, exist_ok=True)
+    
+    for linha in LINHAS_ALVO:
+        filepath = os.path.join(INPUT_DIR, f"{linha}.csv")
+        if not os.path.exists(filepath):
+            print(f"[ERRO] Arquivo não encontrado: {filepath}")
+            continue
+            
+        print(f"\nProcessando linha {linha}...")
+        df_base = pd.read_csv(filepath, sep=';', encoding='utf-8')
+        df_base.columns = df_base.columns.str.strip()
+        
+        # Mapear o tipo de dia
+        df_base['Tipo_Dia'] = df_base['Dia Semana'].apply(determinar_tipo_dia)
+        
+        # Iterar sobre cada tipo de dia disponível na base da linha
+        for tipo_dia in ['util', 'sabado', 'domingo']:
+            df_dia = df_base[df_base['Tipo_Dia'] == tipo_dia].copy()
+            if df_dia.empty:
+                print(f"  [{linha} - {tipo_dia}] -> Sem dados.")
+            else:
+                calcular_taxas(df_dia, tipo_dia, linha)
+                
+    print("\nProcesso finalizado!")
+
+if __name__ == '__main__':
+    main()
