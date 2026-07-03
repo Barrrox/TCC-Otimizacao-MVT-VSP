@@ -1,0 +1,5 @@
+Linha/SubLinha; Servico; Consorcio; Data Pesquisa; Dia Semana; Rota; Hora Viagem; Sequencia do PED; Endereco do PED; Embarque; Desembarque; Saldo;  Total Passageiros; Latitude; Longitude
+61/01     ;TRONCAL                       ;CONSORCIO PAMPULHA                      ;04/10/2012;Quinta    ;Pc1->Pc2  ;07:00 ;1;RUA FARMACEUTICO RAUL MACHADO 140                                     ;2;0;2;5;-19,810079;-43,969647
+61/01     ;TRONCAL                       ;CONSORCIO PAMPULHA                      ;04/10/2012;Quinta    ;Pc1->Pc2  ;07:00 ;2;AVE SANTOS DUMONT 472                                                 ;3;0;5;5;-19,915631;-43,938231
+61/01     ;TRONCAL                       ;CONSORCIO PAMPULHA                      ;04/10/2012;Quinta    ;Pc1->Pc2  ;07:00 ;4;RUA MATO GROSSO 87                                                    ;0;3;2;5;-19,91894;-43,946784
+61/01     ;TRONCAL                       ;CONSORCIO PAMPULHA                      ;04/10/2012;Quinta    ;Pc1->Pc2  ;07:00 ;5;RUA ANTONIO RODRIGUES FROES 105                                       ;0;2;0;5;-19,809037;-43,969846

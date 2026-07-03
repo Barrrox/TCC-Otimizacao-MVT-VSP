@@ -5,13 +5,12 @@ Aplica a lógica de média ponderada de desembarque.
 
 import pandas as pd
 import os
-from PARAMETROS import CAMINHOS
+from PARAMETROS import CAMINHOS, LINHAS_ALVO
 
 # Linhas finais selecionadas para o TCC (ADR 0001)
-LINHAS_ALVO = ['4802A_05', '638_01', '3030_01', '8350_02']
 
 INPUT_DIR = CAMINHOS.DIR_PEDS_LINHA
-OUTPUT_BASE_DIR = 'data/02_intermed/taxas_desembarque'
+OUTPUT_BASE_DIR = 'data/02_intermed/linha_linha/taxas_desembarque'
 
 # Dicionários para mapear os tipos de dia
 DIAS_UTIL = {'segunda', 'terca', 'terça', 'quarta', 'quinta', 'sexta', 'util', 'útil'}

@@ -8,9 +8,7 @@ import pandas as pd
 import shapely.wkt
 from shapely.geometry import Point
 from pyproj import Transformer
-from PARAMETROS import CAMINHOS
-
-LINHAS_ALVO = ['4802A_05', '638_01', '3030_01', '8350_02']
+from PARAMETROS import CAMINHOS, LINHAS_ALVO
 
 INPUT_ITINERARIO = CAMINHOS.INPUT_ITINERARIO
 INPUT_PEDS_DIR = CAMINHOS.DIR_PEDS_LINHA

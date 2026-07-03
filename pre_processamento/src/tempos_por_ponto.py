@@ -1,11 +1,9 @@
 import pandas as pd
 import os
-from PARAMETROS import CAMINHOS
-
-LINHAS_ALVO = ['4802A_05', '638_01', '3030_01', '8350_02']
+from PARAMETROS import CAMINHOS, LINHAS_ALVO
 DIR_DISTANCIAS = CAMINHOS.DIR_DISTANCIAS_PONTOS
 FILE_MCO = CAMINHOS.FILE_MCO
-OUTPUT_DIR = "data/02_intermed/tempos_por_ponto"
+OUTPUT_DIR = "data/02_intermed/linha_linha/tempos_por_ponto"
 
 # Mapeamentos do MCO
 MAPA_DIA = {'8': 'util', '7': 'sabado', '1': 'domingo'}
