@@ -5,11 +5,12 @@ Aplica a lógica de média ponderada de desembarque.
 
 import pandas as pd
 import os
+from PARAMETROS import CAMINHOS
 
 # Linhas finais selecionadas para o TCC (ADR 0001)
 LINHAS_ALVO = ['4802A_05', '638_01', '3030_01', '8350_02']
 
-INPUT_DIR = 'data/02_intermed/sobe_desce_linha'
+INPUT_DIR = CAMINHOS.DIR_PEDS_LINHA
 OUTPUT_BASE_DIR = 'data/02_intermed/taxas_desembarque'
 
 # Dicionários para mapear os tipos de dia
@@ -49,8 +50,8 @@ def calcular_taxas(df, tipo_dia, linha_id):
     # O Saldo_Anterior é o Saldo do ponto anterior da MESMA 'Hora Viagem'
     df['Saldo_Anterior'] = df.groupby('Hora Viagem')['Saldo'].shift(1).fillna(0)
     
-    # 3. Agrupar por 'Rota' e 'Sequencia do PED' para não misturar Ida e Volta
-    agrupado = df.groupby(['Rota', 'Sequencia do PED']).agg({
+    # 3. Agrupar por 'Hora Viagem', 'Rota' e 'Sequencia do PED'
+    agrupado = df.groupby(['Hora Viagem', 'Rota', 'Sequencia do PED']).agg({
         'Desembarque': 'sum',
         'Saldo_Anterior': 'sum',
         'Endereco do PED': 'first'  # Pega o nome do endereço para referência
@@ -71,7 +72,7 @@ def calcular_taxas(df, tipo_dia, linha_id):
     os.makedirs(out_dir, exist_ok=True)
     
     out_file = os.path.join(out_dir, f'{tipo_dia}.csv')
-    cols_out = ['Rota', 'Sequencia do PED', 'Endereco do PED', 'Taxa_Desembarque', 'Desembarque', 'Saldo_Anterior']
+    cols_out = ['Hora Viagem', 'Rota', 'Sequencia do PED', 'Endereco do PED', 'Taxa_Desembarque', 'Desembarque', 'Saldo_Anterior']
     agrupado[cols_out].to_csv(out_file, sep=';', index=False, encoding='utf-8-sig')
     
     print(f"  [{linha_id} - {tipo_dia}] -> Salvo com {len(agrupado)} pontos.")
@@ -89,6 +90,25 @@ def main():
         print(f"\nProcessando linha {linha}...")
         df_base = pd.read_csv(filepath, sep=';', encoding='utf-8')
         df_base.columns = df_base.columns.str.strip()
+        df_base['Rota'] = df_base['Rota'].str.strip()
+        df_base['Sequencia do PED'] = pd.to_numeric(df_base['Sequencia do PED'], errors='coerce')
+        
+        # Mapeamento de Agrupamento Espacial (ADR 0007 e 0008)
+        mapa_file = os.path.join(CAMINHOS.DIR_DISTANCIAS_PONTOS, f"mapa_peds_{linha}.csv")
+        if os.path.exists(mapa_file):
+            df_mapa = pd.read_csv(mapa_file, sep=';')
+            df_mapa['Rota'] = df_mapa['Rota'].str.strip()
+            df_mapa['PED_Original'] = pd.to_numeric(df_mapa['PED_Original'], errors='coerce')
+            df_mapa['PED_Final'] = pd.to_numeric(df_mapa['PED_Final'], errors='coerce')
+            
+            dict_mapa = df_mapa.set_index(['Rota', 'PED_Original'])['PED_Final'].to_dict()
+            
+            def map_ped(row):
+                key = (row['Rota'], row['Sequencia do PED'])
+                return dict_mapa.get(key, row['Sequencia do PED'])
+                
+            df_base['Sequencia do PED'] = df_base.apply(map_ped, axis=1)
+            print(f"  [MAP] {len(dict_mapa)} regras 'De/Para' aplicadas para conservar demanda.")
         
         # Mapear o tipo de dia
         df_base['Tipo_Dia'] = df_base['Dia Semana'].apply(determinar_tipo_dia)

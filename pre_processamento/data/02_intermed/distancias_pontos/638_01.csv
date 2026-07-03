@@ -1,0 +1,32 @@
+﻿Rota;PED_Origem;PED_Destino;Endereco_Origem;Endereco_Destino;Distancia_Trecho_m
+Pc1->Pc2;1;2;AVE VILARINHO 36                                                      ;AVE VILARINHO 1050                                                    ;707.72
+Pc1->Pc2;2;3;AVE VILARINHO 1050                                                    ;AVE VILARINHO 1420                                                    ;425.49
+Pc1->Pc2;3;4;AVE VILARINHO 1420                                                    ;AVE VILARINHO 1616                                                    ;213.73
+Pc1->Pc2;4;5;AVE VILARINHO 1616                                                    ;AVE VILARINHO 1900                                                    ;244.87
+Pc1->Pc2;5;6;AVE VILARINHO 1900                                                    ;RUA EDGARD TORRES 354                                                 ;143.82
+Pc1->Pc2;6;7;RUA EDGARD TORRES 354                                                 ;RUA EDGARD TORRES 180                                                 ;303.35
+Pc1->Pc2;7;8;RUA EDGARD TORRES 180                                                 ;RUA EDGARD TORRES 720                                                 ;125.8
+Pc1->Pc2;8;9;RUA EDGARD TORRES 720                                                 ;RUA CAPITAO SERGIO PIRES 94                                           ;260.21
+Pc1->Pc2;9;10;RUA CAPITAO SERGIO PIRES 94                                           ;RUA MANOEL CUNHA 100                                                  ;237.24
+Pc1->Pc2;10;11;RUA MANOEL CUNHA 100                                                  ;RUA WILSON ABRAO ABDO 30                                              ;127.33
+Pc1->Pc2;11;12;RUA WILSON ABRAO ABDO 30                                              ;RUA WILSON ABRAO ABDO 110                                             ;109.11
+Pc1->Pc2;12;13;RUA WILSON ABRAO ABDO 110                                             ;RUA CARMELITO MOREIRA DOS REIS 50                                     ;235.44
+Pc1->Pc2;13;14;RUA CARMELITO MOREIRA DOS REIS 50                                     ;RUA CARMELITO MOREIRA DOS REIS 220                                    ;220.01
+Pc1->Pc2;14;15;RUA CARMELITO MOREIRA DOS REIS 220                                    ;AVE SALAMANCA 750                                                     ;221.73
+Pc1->Pc2;15;16;AVE SALAMANCA 750                                                     ;AVE SALAMANCA 900                                                     ;127.37
+Pc1->Pc2;16;17;AVE SALAMANCA 900                                                     ;AVE LEONTINO FRANCISCO ALVES 489                                      ;371.0
+Pc1->Pc2;17;18;AVE LEONTINO FRANCISCO ALVES 489                                      ;AVE LEONTINO FRANCISCO ALVES 275                                      ;263.93
+Pc1->Pc2;18;19;AVE LEONTINO FRANCISCO ALVES 275                                      ;RUA RODRIGO FERNANDES SANTOS 150                                      ;277.44
+Pc1->Pc2;19;20;RUA RODRIGO FERNANDES SANTOS 150                                      ;AVE SALAMANCA 863                                                     ;804.03
+Pc1->Pc2;20;21;AVE SALAMANCA 863                                                     ;RUA CARMELITO MOREIRA DOS REIS 291                                    ;325.03
+Pc1->Pc2;21;22;RUA CARMELITO MOREIRA DOS REIS 291                                    ;RUA CARMELITO MOREIRA DOS REIS 39                                     ;270.27
+Pc1->Pc2;22;23;RUA CARMELITO MOREIRA DOS REIS 39                                     ;RUA WILSON ABRAO ABDO 81                                              ;261.61
+Pc1->Pc2;23;24;RUA WILSON ABRAO ABDO 81                                              ;RUA WILSON ABRAO ABDO 41                                              ;50.22
+Pc1->Pc2;24;25;RUA WILSON ABRAO ABDO 41                                              ;RUA CAPITAO SERGIO PIRES 85                                           ;409.6
+Pc1->Pc2;25;26;RUA CAPITAO SERGIO PIRES 85                                           ;RUA EDGARD TORRES 727                                                 ;236.5
+Pc1->Pc2;26;27;RUA EDGARD TORRES 727                                                 ;RUA EDGARD TORRES 117                                                 ;182.42
+Pc1->Pc2;27;28;RUA EDGARD TORRES 117                                                 ;RUA EDGARD TORRES 385                                                 ;240.29
+Pc1->Pc2;28;29;RUA EDGARD TORRES 385                                                 ;AVE VILARINHO 1755                                                    ;321.82
+Pc1->Pc2;29;30;AVE VILARINHO 1755                                                    ;AVE VILARINHO 1621                                                    ;310.16
+Pc1->Pc2;30;31;AVE VILARINHO 1621                                                    ;AVE VILARINHO 1051                                                    ;393.13
+Pc1->Pc2;31;32;AVE VILARINHO 1051                                                    ;AVE VILARINHO 677                                                     ;429.97

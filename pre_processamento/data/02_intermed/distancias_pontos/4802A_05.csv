@@ -1,0 +1,155 @@
+﻿Rota;PED_Origem;PED_Destino;Endereco_Origem;Endereco_Destino;Distancia_Trecho_m
+Pc1->Pc2;1;2;RUA MUQUICABA 2                                                       ;RUA ALINE 818                                                         ;78.43
+Pc1->Pc2;2;3;RUA ALINE 818                                                         ;RUA ALINE 1016                                                        ;181.19
+Pc1->Pc2;3;4;RUA ALINE 1016                                                        ;RUA GUARARAPES 1887                                                   ;128.88
+Pc1->Pc2;4;5;RUA GUARARAPES 1887                                                   ;RUA GUARARAPES 1635                                                   ;225.06
+Pc1->Pc2;5;6;RUA GUARARAPES 1635                                                   ;RUA GUARARAPES 1475                                                   ;136.52
+Pc1->Pc2;6;7;RUA GUARARAPES 1475                                                   ;RUA GUARARAPES 1291                                                   ;213.84
+Pc1->Pc2;7;8;RUA GUARARAPES 1291                                                   ;RUA GUARARAPES 951                                                    ;375.8
+Pc1->Pc2;8;9;RUA GUARARAPES 951                                                    ;RUA GUARARAPES 645                                                    ;271.31
+Pc1->Pc2;9;10;RUA GUARARAPES 645                                                    ;RUA GUARARAPES 473                                                    ;164.68
+Pc1->Pc2;10;11;RUA GUARARAPES 473                                                    ;RUA GUARARAPES 261                                                    ;212.62
+Pc1->Pc2;11;12;RUA GUARARAPES 261                                                    ;RUA GUARARAPES 33                                                     ;211.08
+Pc1->Pc2;12;13;RUA GUARARAPES 33                                                     ;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 903                             ;122.43
+Pc1->Pc2;13;14;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 903                             ;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 841                             ;143.19
+Pc1->Pc2;14;15;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 841                             ;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 551                             ;211.55
+Pc1->Pc2;15;16;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 551                             ;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 381                             ;207.16
+Pc1->Pc2;16;17;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 381                             ;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 131                             ;267.19
+Pc1->Pc2;17;18;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 131                             ;AVE IVAI 951                                                          ;367.45
+Pc1->Pc2;18;19;AVE IVAI 951                                                          ;AVE IVAI 555                                                          ;199.78
+Pc1->Pc2;19;20;AVE IVAI 555                                                          ;AVE IVAI 235                                                          ;297.81
+Pc1->Pc2;20;21;AVE IVAI 235                                                          ;RUA PARA DE MINAS 1005                                                ;563.84
+Pc1->Pc2;21;22;RUA PARA DE MINAS 1005                                                ;RUA OLINTO MAGALHAES 693                                              ;402.65
+Pc1->Pc2;22;23;RUA OLINTO MAGALHAES 693                                              ;RUA OLINTO MAGALHAES 561                                              ;130.29
+Pc1->Pc2;23;24;RUA OLINTO MAGALHAES 561                                              ;RUA OLINTO MAGALHAES 65                                               ;515.02
+Pc1->Pc2;24;25;RUA OLINTO MAGALHAES 65                                               ;RUA RIO POMBA 1441                                                    ;307.56
+Pc1->Pc2;25;26;RUA RIO POMBA 1441                                                    ;RUA RIO POMBA 1241                                                    ;203.34
+Pc1->Pc2;26;27;RUA RIO POMBA 1241                                                    ;RUA RIO POMBA 985                                                     ;258.36
+Pc1->Pc2;27;28;RUA RIO POMBA 985                                                     ;RUA RIO POMBA 791                                                     ;183.15
+Pc1->Pc2;28;29;RUA RIO POMBA 791                                                     ;RUA RIO POMBA 559                                                     ;200.24
+Pc1->Pc2;29;30;RUA RIO POMBA 559                                                     ;RUA RIO POMBA 269                                                     ;320.88
+Pc1->Pc2;30;31;RUA RIO POMBA 269                                                     ;RUA RIO POMBA 77                                                      ;183.14
+Pc1->Pc2;31;32;RUA RIO POMBA 77                                                      ;RUA TRES PONTAS 1039                                                  ;290.67
+Pc1->Pc2;32;33;RUA TRES PONTAS 1039                                                  ;RUA TRES PONTAS 819                                                   ;207.49
+Pc1->Pc2;33;34;RUA TRES PONTAS 819                                                   ;RUA TRES PONTAS 557                                                   ;272.33
+Pc1->Pc2;34;35;RUA TRES PONTAS 557                                                   ;RUA TRES PONTAS 383                                                   ;174.87
+Pc1->Pc2;35;36;RUA TRES PONTAS 383                                                   ;RUA TRES PONTAS 71                                                    ;307.09
+Pc1->Pc2;36;37;RUA TRES PONTAS 71                                                    ;AVE BIAS FORTES 1655                                                  ;1378.85
+Pc1->Pc2;37;38;AVE BIAS FORTES 1655                                                  ;AVE AMAZONAS 927                                                      ;825.36
+Pc1->Pc2;38;39;AVE AMAZONAS 927                                                      ;AVE AMAZONAS 641                                                      ;273.06
+Pc1->Pc2;39;40;AVE AMAZONAS 641                                                      ;RUA DOS TAMOIOS 23                                                    ;427.69
+Pc1->Pc2;40;41;RUA DOS TAMOIOS 23                                                    ;AVE ASSIS CHATEAUBRIAND 457                                           ;657.91
+Pc1->Pc2;41;42;AVE ASSIS CHATEAUBRIAND 457                                           ;AVE ASSIS CHATEAUBRIAND 167                                           ;284.23
+Pc1->Pc2;42;43;AVE ASSIS CHATEAUBRIAND 167                                           ;RUA RAUL MENDES 154                                                   ;365.08
+Pc1->Pc2;43;44;RUA RAUL MENDES 154                                                   ;AVE FLAVIO DOS SANTOS 434                                             ;291.21
+Pc1->Pc2;44;45;AVE FLAVIO DOS SANTOS 434                                             ;AVE SILVIANO BRANDAO 1600                                             ;345.46
+Pc1->Pc2;45;46;AVE SILVIANO BRANDAO 1600                                             ;AVE SILVIANO BRANDAO 1756                                             ;190.29
+Pc1->Pc2;46;47;AVE SILVIANO BRANDAO 1756                                             ;AVE SILVIANO BRANDAO 2006                                             ;230.21
+Pc1->Pc2;47;48;AVE SILVIANO BRANDAO 2006                                             ;AVE SILVIANO BRANDAO 2368                                             ;402.25
+Pc1->Pc2;48;49;AVE SILVIANO BRANDAO 2368                                             ;AVE SILVIANO BRANDAO 2502                                             ;168.14
+Pc1->Pc2;49;50;AVE SILVIANO BRANDAO 2502                                             ;RUA CONSELHEIRO ROCHA 4400                                            ;434.74
+Pc1->Pc2;50;51;RUA CONSELHEIRO ROCHA 4400                                            ;RUA GUSTAVO DA SILVEIRA 362                                           ;407.98
+Pc1->Pc2;51;52;RUA GUSTAVO DA SILVEIRA 362                                           ;RUA GUSTAVO DA SILVEIRA 546                                           ;197.19
+Pc1->Pc2;52;53;RUA GUSTAVO DA SILVEIRA 546                                           ;RUA GUSTAVO DA SILVEIRA 726                                           ;160.49
+Pc1->Pc2;53;54;RUA GUSTAVO DA SILVEIRA 726                                           ;RUA GUSTAVO DA SILVEIRA 846                                           ;217.03
+Pc1->Pc2;54;55;RUA GUSTAVO DA SILVEIRA 846                                           ;RUA CONCEICAO DO PARA 168                                             ;300.29
+Pc1->Pc2;55;56;RUA CONCEICAO DO PARA 168                                             ;RUA CONCEICAO DO PARA 148                                             ;158.02
+Pc1->Pc2;56;57;RUA CONCEICAO DO PARA 148                                             ;RUA ELISIO DE BRITO 38                                                ;344.34
+Pc1->Pc2;57;58;RUA ELISIO DE BRITO 38                                                ;RUA ELISIO DE BRITO 208                                               ;157.75
+Pc1->Pc2;58;59;RUA ELISIO DE BRITO 208                                               ;RUA ELISIO DE BRITO 400                                               ;205.52
+Pc1->Pc2;59;60;RUA ELISIO DE BRITO 400                                               ;RUA ELISIO DE BRITO 544                                               ;143.45
+Pc1->Pc2;60;61;RUA ELISIO DE BRITO 544                                               ;RUA ELISIO DE BRITO 826                                               ;343.09
+Pc1->Pc2;61;62;RUA ELISIO DE BRITO 826                                               ;RUA GOUVEIA 984                                                       ;143.4
+Pc1->Pc2;62;63;RUA GOUVEIA 984                                                       ;RUA MARIA FRANCISCA 680                                               ;194.2
+Pc1->Pc2;63;64;RUA MARIA FRANCISCA 680                                               ;RUA MARIA FRANCISCA 830                                               ;146.64
+Pc1->Pc2;64;65;RUA MARIA FRANCISCA 830                                               ;RUA MARIA FRANCISCA 916                                               ;151.8
+Pc1->Pc2;65;66;RUA MARIA FRANCISCA 916                                               ;RUA LASSANCE 184                                                      ;123.35
+Pc1->Pc2;66;67;RUA LASSANCE 184                                                      ;RUA ANTONIO SOARES 26                                                 ;206.4
+Pc1->Pc2;67;68;RUA ANTONIO SOARES 26                                                 ;RUA ANTONIO SOARES 160                                                ;117.17
+Pc1->Pc2;68;69;RUA ANTONIO SOARES 160                                                ;RUA ANTONIO SOARES 276                                                ;141.46
+Pc1->Pc2;69;70;RUA ANTONIO SOARES 276                                                ;RUA AURELIA 236                                                       ;179.05
+Pc1->Pc2;70;71;RUA AURELIA 236                                                       ;RUA CALMA 36                                                          ;137.28
+Pc1->Pc2;71;72;RUA CALMA 36                                                          ;RUA CALMA 136                                                         ;119.73
+Pc1->Pc2;72;73;RUA CALMA 136                                                         ;AVE PETIT 1255                                                        ;181.69
+Pc1->Pc2;73;74;AVE PETIT 1255                                                        ;RUA JOSE SILVA PASSOS 300                                             ;462.55
+Pc1->Pc2;74;75;RUA JOSE SILVA PASSOS 300                                             ;RUA JOSE SILVA PASSOS 500                                             ;278.63
+Pc1->Pc2;75;76;RUA JOSE SILVA PASSOS 500                                             ;RUA SAO FIDELIS 775                                                   ;367.94
+Pc1->Pc2;76;77;RUA SAO FIDELIS 775                                                   ;RUA HONORIO BICALHO 971                                               ;196.66
+Pc1->Pc2;77;78;RUA HONORIO BICALHO 971                                               ;RUA SAO FIDELIS 782                                                   ;797.82
+Pc2->Pc1;1;2;RUA SAO FIDELIS 830                                                   ;RUA SAO FIDELIS 1052                                                  ;232.58
+Pc2->Pc1;2;3;RUA SAO FIDELIS 1052                                                  ;AVE PETIT 832                                                         ;311.47
+Pc2->Pc1;3;4;AVE PETIT 832                                                         ;RUA CALMA 159                                                         ;217.8
+Pc2->Pc1;4;5;RUA CALMA 159                                                         ;RUA CALMA 29                                                          ;143.27
+Pc2->Pc1;5;6;RUA CALMA 29                                                          ;RUA AURELIA 243                                                       ;136.85
+Pc2->Pc1;6;7;RUA AURELIA 243                                                       ;RUA ANTONIO SOARES 253                                                ;177.25
+Pc2->Pc1;7;8;RUA ANTONIO SOARES 253                                                ;RUA ANTONIO SOARES 157                                                ;125.32
+Pc2->Pc1;8;9;RUA ANTONIO SOARES 157                                                ;RUA ANTONIO SOARES 15                                                 ;112.22
+Pc2->Pc1;9;10;RUA ANTONIO SOARES 15                                                 ;RUA LASSANCE 215                                                      ;189.77
+Pc2->Pc1;10;11;RUA LASSANCE 215                                                      ;RUA MARIA FRANCISCA 927                                               ;153.95
+Pc2->Pc1;11;12;RUA MARIA FRANCISCA 927                                               ;RUA MARIA FRANCISCA 743                                               ;226.79
+Pc2->Pc1;12;13;RUA MARIA FRANCISCA 743                                               ;RUA MARIA FRANCISCA 581                                               ;163.09
+Pc2->Pc1;13;14;RUA MARIA FRANCISCA 581                                               ;RUA MARIA FRANCISCA 519                                               ;118.52
+Pc2->Pc1;14;15;RUA MARIA FRANCISCA 519                                               ;RUA ERNESTO AUSTIN 503                                                ;213.97
+Pc2->Pc1;15;16;RUA ERNESTO AUSTIN 503                                                ;RUA ELISIO DE BRITO 409                                               ;261.71
+Pc2->Pc1;16;17;RUA ELISIO DE BRITO 409                                               ;RUA ELISIO DE BRITO 277                                               ;166.14
+Pc2->Pc1;17;18;RUA ELISIO DE BRITO 277                                               ;RUA ELISIO DE BRITO 47                                                ;224.99
+Pc2->Pc1;18;19;RUA ELISIO DE BRITO 47                                                ;RUA CONCEICAO DO PARA 147                                             ;356.93
+Pc2->Pc1;19;20;RUA CONCEICAO DO PARA 147                                             ;RUA CONCEICAO DO PARA 589                                             ;154.68
+Pc2->Pc1;20;21;RUA CONCEICAO DO PARA 589                                             ;RUA GUSTAVO DA SILVEIRA 685                                           ;2712.88
+Pc2->Pc1;21;22;RUA GUSTAVO DA SILVEIRA 685                                           ;RUA GUSTAVO DA SILVEIRA 457                                           ;302.03
+Pc2->Pc1;22;23;RUA GUSTAVO DA SILVEIRA 457                                           ;RUA GUSTAVO DA SILVEIRA 103                                           ;364.17
+Pc2->Pc1;23;24;RUA GUSTAVO DA SILVEIRA 103                                           ;RUA CONSELHEIRO ROCHA 4583                                            ;195.77
+Pc2->Pc1;24;25;RUA CONSELHEIRO ROCHA 4583                                            ;AVE SILVIANO BRANDAO 2513                                             ;342.76
+Pc2->Pc1;25;26;AVE SILVIANO BRANDAO 2513                                             ;AVE SILVIANO BRANDAO 2123                                             ;418.1
+Pc2->Pc1;26;27;AVE SILVIANO BRANDAO 2123                                             ;AVE SILVIANO BRANDAO 1921                                             ;239.71
+Pc2->Pc1;27;28;AVE SILVIANO BRANDAO 1921                                             ;AVE SILVIANO BRANDAO 1699                                             ;221.92
+Pc2->Pc1;28;29;AVE SILVIANO BRANDAO 1699                                             ;AVE SILVIANO BRANDAO 1507                                             ;206.88
+Pc2->Pc1;29;30;AVE SILVIANO BRANDAO 1507                                             ;RUA POUSO ALEGRE 1117                                                 ;634.91
+Pc2->Pc1;30;31;RUA POUSO ALEGRE 1117                                                 ;AVE DO CONTORNO 1341                                                  ;342.53
+Pc2->Pc1;31;32;AVE DO CONTORNO 1341                                                  ;RUA DA BAHIA 196                                                      ;657.08
+Pc2->Pc1;32;33;RUA DA BAHIA 196                                                      ;AVE AMAZONAS 478                                                      ;500.63
+Pc2->Pc1;33;34;AVE AMAZONAS 478                                                      ;RUA DOS TUPIS 650                                                     ;465.85
+Pc2->Pc1;34;35;RUA DOS TUPIS 650                                                     ;RUA DOS TUPIS 890                                                     ;234.45
+Pc2->Pc1;35;36;RUA DOS TUPIS 890                                                     ;RUA PADRE EUSTAQUIO 140                                               ;1571.08
+Pc2->Pc1;36;37;RUA PADRE EUSTAQUIO 140                                               ;RUA PADRE EUSTAQUIO 312                                               ;164.37
+Pc2->Pc1;37;38;RUA PADRE EUSTAQUIO 312                                               ;RUA PADRE EUSTAQUIO 480                                               ;172.67
+Pc2->Pc1;38;39;RUA PADRE EUSTAQUIO 480                                               ;RUA PADRE EUSTAQUIO 752                                               ;231.36
+Pc2->Pc1;39;40;RUA PADRE EUSTAQUIO 752                                               ;RUA PADRE EUSTAQUIO 920                                               ;211.7
+Pc2->Pc1;40;41;RUA PADRE EUSTAQUIO 920                                               ;RUA PADRE EUSTAQUIO 1116                                              ;180.33
+Pc2->Pc1;41;42;RUA PADRE EUSTAQUIO 1116                                              ;RUA PADRE EUSTAQUIO 1286                                              ;168.39
+Pc2->Pc1;42;43;RUA PADRE EUSTAQUIO 1286                                              ;RUA PADRE EUSTAQUIO 1632                                              ;343.51
+Pc2->Pc1;43;44;RUA PADRE EUSTAQUIO 1632                                              ;RUA PADRE EUSTAQUIO 1984                                              ;355.01
+Pc2->Pc1;44;45;RUA PADRE EUSTAQUIO 1984                                              ;RUA PADRE EUSTAQUIO 2390                                              ;421.33
+Pc2->Pc1;45;46;RUA PADRE EUSTAQUIO 2390                                              ;RUA PADRE EUSTAQUIO 2636                                              ;230.29
+Pc2->Pc1;46;47;RUA PADRE EUSTAQUIO 2636                                              ;RUA PARA DE MINAS 96                                                  ;454.25
+Pc2->Pc1;47;48;RUA PARA DE MINAS 96                                                  ;RUA PARA DE MINAS 280                                                 ;219.58
+Pc2->Pc1;48;49;RUA PARA DE MINAS 280                                                 ;RUA PARA DE MINAS 518                                                 ;237.34
+Pc2->Pc1;49;50;RUA PARA DE MINAS 518                                                 ;RUA PARA DE MINAS 684                                                 ;197.45
+Pc2->Pc1;50;51;RUA PARA DE MINAS 684                                                 ;RUA PARA DE MINAS 1026                                                ;343.17
+Pc2->Pc1;51;54;RUA PARA DE MINAS 1026                                                ;AVE IVAI 158                                                          ;396.2
+Pc2->Pc1;54;55;AVE IVAI 158                                                          ;AVE IVAI 272                                                          ;213.77
+Pc2->Pc1;55;56;AVE IVAI 272                                                          ;AVE IVAI 920                                                          ;279.75
+Pc2->Pc1;56;57;AVE IVAI 920                                                          ;AVE IVAI 1070                                                         ;106.65
+Pc2->Pc1;57;58;AVE IVAI 1070                                                         ;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 128                             ;405.56
+Pc2->Pc1;58;59;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 128                             ;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 288                             ;190.09
+Pc2->Pc1;59;60;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 288                             ;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 564                             ;303.64
+Pc2->Pc1;60;61;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 564                             ;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 840                             ;287.72
+Pc2->Pc1;61;62;RUA DEPUTADO CLAUDIO PINHEIRO DE LIMA 840                             ;RUA GUARARAPES 178                                                    ;315.61
+Pc2->Pc1;62;63;RUA GUARARAPES 178                                                    ;RUA GUARARAPES 218                                                    ;126.32
+Pc2->Pc1;63;64;RUA GUARARAPES 218                                                    ;RUA GUARARAPES 644                                                    ;341.08
+Pc2->Pc1;64;65;RUA GUARARAPES 644                                                    ;RUA GUARARAPES 862                                                    ;212.9
+Pc2->Pc1;65;66;RUA GUARARAPES 862                                                    ;RUA GUARARAPES 1246                                                   ;388.4
+Pc2->Pc1;66;67;RUA GUARARAPES 1246                                                   ;RUA GUARARAPES 1532                                                   ;277.09
+Pc2->Pc1;67;68;RUA GUARARAPES 1532                                                   ;RUA GUARARAPES 1800                                                   ;138.98
+Pc2->Pc1;68;69;RUA GUARARAPES 1800                                                   ;RUA GUARARAPES 1856                                                   ;153.6
+Pc2->Pc1;69;70;RUA GUARARAPES 1856                                                   ;RUA ALINE 907                                                         ;309.93
+Pc2->Pc1;70;71;RUA ALINE 907                                                         ;RUA MUQUICABA 2                                                       ;130.31
+Pc2->Pc1;71;72;RUA MUQUICABA 2                                                       ;RUA ITAJU 54                                                          ;193.78
+Pc2->Pc1;72;73;RUA ITAJU 54                                                          ;RUA CHOPOTO 156                                                       ;301.47
+Pc2->Pc1;73;74;RUA CHOPOTO 156                                                       ;RUA CHOPOTO 358                                                       ;152.73
+Pc2->Pc1;74;75;RUA CHOPOTO 358                                                       ;RUA CHOPOTO 520                                                       ;161.64
+Pc2->Pc1;75;76;RUA CHOPOTO 520                                                       ;RUA ELI PINHEIRO 587                                                  ;265.1
+Pc2->Pc1;76;77;RUA ELI PINHEIRO 587                                                  ;RUA ELI PINHEIRO 475                                                  ;142.75
+Pc2->Pc1;77;78;RUA ELI PINHEIRO 475                                                  ;RUA RIO PETROPOLIS 281                                                ;219.32
+Pc2->Pc1;78;79;RUA RIO PETROPOLIS 281                                                ;RUA RAPHAEL SALABERGA GASPAR 127                                      ;244.14
+Pc2->Pc1;79;80;RUA RAPHAEL SALABERGA GASPAR 127                                      ;RUA MUQUICABA 15                                                      ;309.97

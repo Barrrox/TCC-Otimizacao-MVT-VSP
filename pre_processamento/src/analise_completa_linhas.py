@@ -1,20 +1,21 @@
 import pandas as pd
 import os
 import glob
+from PARAMETROS import CAMINHOS
 
 # ==========================================
 # 1. Configuração de Caminhos
 # ==========================================
-DIR_SOBE_DESCE    = 'data/02_intermed/sobe_desce_linha'
-FILE_MCO          = 'data/01_raw/MatrizConsolidadaOperacional/CONVENCIONAL/mco-09-2025.csv'
-FILE_ITINERARIO   = 'data/01_raw/Itinerario/20260504_itinerario_transp_coletivo.csv'
+DIR_SOBE_DESCE    = CAMINHOS.DIR_PEDS_LINHA
+FILE_MCO          = CAMINHOS.FILE_MCO
+FILE_ITINERARIO   = CAMINHOS.INPUT_ITINERARIO
 FILE_ESTIMATIVAS  = {
-    'UTIL'   : 'data/01_raw/EmbarquesDesmbarques/Estimativas/embarque_por_ped-siu-sublinha_20240508.csv',
-    'SABADO' : 'data/01_raw/EmbarquesDesmbarques/Estimativas/embarque_por_ped-siu-sublinha_20240504.csv',
-    'DOMINGO': 'data/01_raw/EmbarquesDesmbarques/Estimativas/embarque_por_ped-siu-sublinha_20240505.csv',
+    'UTIL'   : f'{CAMINHOS.DIR_ESTIMATIVAS}/embarque_por_ped-siu-sublinha_20240508.csv',
+    'SABADO' : f'{CAMINHOS.DIR_ESTIMATIVAS}/embarque_por_ped-siu-sublinha_20240504.csv',
+    'DOMINGO': f'{CAMINHOS.DIR_ESTIMATIVAS}/embarque_por_ped-siu-sublinha_20240505.csv',
 }
 
-OUTPUT_MEGA_PLANILHA = 'data/02_intermed/megadados_linhas.csv'
+OUTPUT_MEGA_PLANILHA = CAMINHOS.FILE_MEGA_PLANILHA
 
 # ==========================================
 # Thresholds de Poda
