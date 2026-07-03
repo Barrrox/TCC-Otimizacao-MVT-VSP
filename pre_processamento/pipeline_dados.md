@@ -1,117 +1,141 @@
-# Visão Geral do Pré-Processamento de Dados (Pipeline)
+# Pipeline de Pré-Processamento de Dados
 
-Este diagrama demonstra como os dados brutos fluem pelo sistema e são transformados. A saída final para o NSGA-II não é em planilhas, mas sim em estruturas de dados rápidas (arquivos serializados `.pkl`, `.json` ou binários `.npy`) que serão carregadas em matrizes/dicionários na memória (tempo $O(1)$) antes da execução do algoritmo.
+Este documento mapeia o fluxo de tratamento de dados bruto para o formato consumível pelo algoritmo NSGA-II. O objetivo é assegurar a integridade espacial, temporal e de demanda, eliminando inconsistências operacionais do mundo real.
+
+
+
+## 1. Macro-Arquitetura do Pipeline
+
+O fluxo de dados é estruturado como um Grafo Acíclico Dirigido (DAG). O processamento é particionado em etapas sequenciais estritas.
 
 ```mermaid
 flowchart TD
-    %% Estilo
-    classDef raw fill:#f9d0c4,stroke:#333,stroke-width:2px,color:#000;
-    classDef intermed fill:#fcf4cd,stroke:#333,stroke-width:2px,color:#000;
-    classDef final fill:#d4f0f0,stroke:#333,stroke-width:2px,color:#000;
-    classDef process fill:#e1d5e7,stroke:#333,stroke-width:2px,color:#000;
-    classDef doc fill:#fff2cc,stroke:#d6b656,stroke-width:2px,stroke-dasharray: 5 5,color:#000;
-
-    %% Fontes RAW (Apenas Leitura)
-    subgraph RAW ["data/01_raw/ (Fontes)"]
-        A1[Pesquisas Históricas S/D]:::raw
-        A2[Estimativas de Embarque]:::raw
-        A3[Itinerários e Paradas]:::raw
-        A4[Tempos de Viagem MCO]:::raw
-        A5[Cadastro de Frota]:::raw
-    end
+    R1[Itinerário Bruto]
+    R2[MCO - Tempos Reais]
+    R3[Estimativas de Embarque]
+    R4[Pesquisa Sobe/Desce]
     
-    %% Documentos externos
-    subgraph DOCS ["Documentos Oficiais (Transcrições)"]
-        D1[IT 005/2025]:::doc
-        D2[Relatório de Custos 2022]:::doc
-        D3[Manual ANTP 2017]:::doc
-    end
-
-    %% Processamento (src/)
-    subgraph PROCESS ["Regras de Negócio (src/...)"]
-        P1(Extração: Taxa Média Desembarque):::process
-        P2(Distribuição: Embarque Proporcional ao Headway):::process
-        P3(Distribuição: Tempo Ponto a Ponto via Distância):::process
-        P4(Agrupamento: Moda/Média Físicas da Frota):::process
-        P5(Cálculos: Custos CVkm e Consumo Diesel):::process
-        P6(Inferência: Lotação a Bordo):::process
-    end
-
-    %% Intermed
-    subgraph INTERMED ["data/02_intermed/"]
-        I1[(Arquivos Temporários Limpos)]:::intermed
-        I2[(Distâncias Entre Pontos)]:::intermed
-    end
-
-    %% Final / Output em Memória O(1)
-    subgraph PROCESSED ["Saída Final NSGA-II (data/03_processed/ -> Python RAM)"]
-        F1[("Matrizes/Numpy Arrays<br/>Demanda Ponto a Ponto")]:::final
-        F2[("Dicionários Hash/Arrays<br/>Tempos por Trecho")]:::final
-        F3[("Matrizes/Numpy Arrays<br/>Lotação a Bordo")]:::final
-    end
+    S1(Topologia: distancias)
+    S2(Temporal: tempos)
+    S3(Taxas: desembarque)
+    S4(Demanda: distribuicao)
     
-    %% Código estático
-    subgraph PARAM ["Configurações Globais"]
-        C1["src/PARAMETROS.py<br/>(Constantes)"]:::final
-    end
-
-    %% Fluxos Top-Down Estritos
-    A1 --> P1 --> I1
+    I1[(Distâncias & De/Para)]
+    I2[(Tempos Ponto a Ponto)]
+    I3[(Taxas de Desembarque)]
+    I4[(Matriz de Carga O-D)]
     
-    A3 --> P3
-    A4 --> P3
-    P3 --> I2
-    P3 --> F2
+    R1 --> S1 --> I1
+    R2 --> S2
+    I1 --> S2 --> I2
     
-    A2 --> P2
-    P2 -. "Lê" .-> I1
-    P2 --> F1
+    R4 --> S3 --> I3
     
-    P6 -. "Lê" .-> I2
-    P6 -. "Lê" .-> F1
-    P6 --> F3
-    
-    A5 --> P4
-    D1 --> P5
-    D2 --> P5
-    D3 --> P5
-    P4 --> C1
-    P5 --> C1
-
-    %% Forçar cascata visual entre componentes desconectados
-    I1 ~~~ F1
-    I1 ~~~ C1
+    R3 --> S4
+    I1 --> S4
+    I3 --> S4
+    S4 --> I4
 ```
 
-### Estrutura Final (Performance Otimizada)
+> [!IMPORTANT]
+> A ordem de execução é fundamental. O módulo de demanda exige a topologia tratada (Dicionário De/Para) para conservar passageiros de pontos aglutinados.
 
-A otimização no NSGA-II exige velocidade (milhares de avaliações de indivíduos). Ler planilhas durante a execução inviabiliza o processo. Portanto:
 
-1.  **Parâmetros Estáticos (`src/PARAMETROS.py`)**: Veículos e custos em memória (já instanciados).
-2.  **Pré-Carregamento (`data/03_processed/`)**: O pré-processamento exportará **Pickle (`.pkl`)**, **JSON** ou binários do Numpy (`.npy`).
-3.  **Memória RAM (Tempo de Execução)**: No script de otimização, esses arquivos são carregados de uma vez no setup da classe do *pymoo*. A avaliação acessa índices de vetores e chaves de dicionário. Tempo de acesso: $O(1)$.
 
-### Árvore de Dependências de Dados
+## 2. Ciclo de Vida da Topologia Espacial
 
-- Matrizes/Numpy Arrays Demanda Ponto a Ponto (Saída Final):
-  - Estimativas de Embarque (data/01_raw/)
-  - Arquivos Temporários Limpos / Taxas Desembarque (data/02_intermed/)
-    - Pesquisas Históricas S/D (data/01_raw/)
+Transformação de coordenadas geográficas puras em um grafo unidirecional de distâncias, livre de nós colidentes.
 
-- Dicionários Hash/Arrays Tempos por Trecho (Saída Final):
-  - Tempos de Viagem MCO (data/01_raw/)
-  - Distâncias Entre Pontos (data/02_intermed/)
-    - Itinerários e Paradas (data/01_raw/)
+### Extração de Distâncias e Geração do De/Para
+**Script:** `src/distancia_entre_pontos.py`
 
-- Matrizes/Numpy Arrays Lotação a Bordo (Saída Final):
-  - Matrizes/Numpy Arrays Demanda Ponto a Ponto (Saída Final)
-  - Distâncias Entre Pontos (data/02_intermed/)
-    - Itinerários e Paradas (data/01_raw/)
+| Entrada | Tipo | Caminho |
+| :--- | :--- | :--- |
+| **Itinerário** | Base Bruta | [itinerario.csv](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/01_raw/Itinerario/20260504_itinerario_transp_coletivo.csv) |
+| **Sobe/Desce** | Intermediária | [data/02_intermed/geral/sobe_desce_linha/](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/02_intermed/geral/sobe_desce_linha/) |
 
-- Constantes Globais (src/PARAMETROS.py):
-  - Agrupamento: Moda/Média Físicas da Frota
-    - Cadastro de Frota (data/01_raw/)
-  - Cálculos: Custos CVkm e Consumo Diesel
-    - IT 005/2025 (Documentos Oficiais)
-    - Relatório de Custos 2022 (Documentos Oficiais)
-    - Manual ANTP 2017 (Documentos Oficiais)
+**Objetivo:** Projetar as coordenadas GPS no traçado oficial da linha utilizando conversão UTM (SIRGAS 2000), calcular a métrica de distância sequencial e mapear PEDs colidentes para aglutinação.
+
+**Execução:**
+```bash
+python src/distancia_entre_pontos.py
+```
+
+<details>
+<summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
+
+- Remoção de linhas sem sequência numérica.
+- Remoção de coordenadas nulas (`NaN`).
+- Pontos com a exata mesma Latitude e Longitude são colapsados.
+- Pontos cujas projeções ortogonais resultam no mesmo limite geométrico (distância = 0) são aglutinados.
+- Exportação de um Dicionário de Transição (De/Para) mapeando os nós deletados para os nós sobreviventes, prevenindo perda de demanda em scripts futuros (ADR 0009).
+</details>
+
+**Saída:** `data/02_intermed/linha_linha/distancias_pontos/{linha}.csv`
+
+
+
+## 3. Ciclo de Vida da Dinâmica de Veículos
+
+Transformação de registros operacionais em tempos de viagem por aresta do grafo.
+
+### Rateio de Tempo Real por Ponto
+**Script:** `src/tempos_por_ponto.py`
+
+| Entrada | Tipo | Caminho |
+| :--- | :--- | :--- |
+| **MCO** | Base Bruta | [mco-09-2025.csv](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/01_raw/MatrizConsolidadaOperacional/CONVENCIONAL/mco-09-2025.csv) |
+| **Topologia** | Intermediária | [data/02_intermed/linha_linha/distancias_pontos/](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/02_intermed/linha_linha/distancias_pontos/) |
+
+**Objetivo:** Abandonar tabelas planejadas teóricas e extrair a velocidade real do tráfego. O tempo total médio das viagens produtivas é rateado pelo comprimento do trecho físico.
+
+**Execução:**
+```bash
+python src/tempos_por_ponto.py
+```
+
+<details>
+<summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
+
+- Descarte de viagens com coluna `OCORRENCIA` preenchida (viagens desviadas ou incompletas).
+- Descarte de viagens onde `TOTAL USUARIOS = 0` (viagens mortas/ociosas).
+- Agrupamento direcional (`PC = 1` e `PC = 2`) e por `TIPO DIA`.
+- Tratamento explícito para viagens que atravessam a meia-noite (ex: `Saida = 23:50`, `Chegada = 00:30`).
+</details>
+
+**Saída:** `data/02_intermed/linha_linha/tempos_por_ponto/{linha}.csv`
+
+
+
+## 4. Ciclo de Vida da Demanda (Carga O-D)
+
+Sintetização das matrizes de embarque/desembarque horário para o veículo virtual.
+
+### 4.1. Taxas de Desembarque Históricas
+**Script:** `src/taxas_desembarque.py`
+
+| Entrada | Tipo | Caminho |
+| :--- | :--- | :--- |
+| **Sobe/Desce** | Intermediária | [data/02_intermed/geral/sobe_desce_linha/](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/02_intermed/geral/sobe_desce_linha/) |
+| **De/Para** | Mapa | [mapa_peds](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/02_intermed/linha_linha/distancias_pontos/) |
+
+**Objetivo:** Definir o percentual de passageiros que descem do ônibus em cada parada para cada faixa de horário, baseando-se no histórico.
+
+### 4.2. Extração de Estimativas
+**Script:** `src/extrair_estimativas.py`
+Filtra as planilhas brutas de estimativa da Prefeitura (todas as linhas) retendo apenas as rotas-alvo. Aglutina colunas horárias (0-23) aplicando o mapa `De/Para`.
+
+### 4.3. Simulação de Distribuição Ponto a Ponto
+**Script:** `src/distribuicao_embarques.py`
+
+**Objetivo:** Integrar os embarques estimados horários com as taxas de desembarque. Modela-se matematicamente o saldo a bordo a cada nó geográfico. 
+
+<details>
+<summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
+
+- Aplicação unificada do Dicionário De/Para logo na etapa de leitura, agregando matematicamente o volume de passageiros.
+- Se o histórico não possuir a taxa exata para a hora `H`, o algoritmo engatilha um *fallback* para a média diária daquele respectivo Ponto.
+- Intervenção algébrica para forçar a premissa de `Carga >= 0` (prevenção contra saldo negativo gerado por aproximações de taxa).
+</details>
+
+**Saída Final:** `data/02_intermed/linha_linha/carga_ponto_a_ponto/{linha}/{tipo_dia}.csv`
