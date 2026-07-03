@@ -36,18 +36,24 @@ def processar_distribuicao():
             
             resultados = []
             
-            for rota in df_est['Rota'].unique():
-                df_est_rota = df_est[df_est['Rota'] == rota].sort_values('Seq')
+            # Garantir ordem lógica (Ida -> Volta)
+            rotas_existentes = list(df_est['Rota'].unique())
+            rotas_ordem = [r for r in ['Pc1->Pc2', 'Pc2->Pc1'] if r in rotas_existentes]
+            if not rotas_ordem:
+                rotas_ordem = rotas_existentes
                 
-                taxa_h_rota = taxa_hora[taxa_hora['Rota'] == rota]
-                taxa_d_rota = taxa_dia[taxa_dia['Rota'] == rota]
-                
-                for hora in range(24):
-                    hora_str = str(hora)
-                    if hora_str not in df_est_rota.columns:
-                        continue
-                        
-                    carga_atual = 0.0
+            carga_atual = 0.0  # Estado contínuo para o dia todo (Trip Chaining)
+            
+            for hora in range(24):
+                hora_str = str(hora)
+                if hora_str not in df_est.columns:
+                    continue
+                    
+                for rota in rotas_ordem:
+                    df_est_rota = df_est[df_est['Rota'] == rota].sort_values('Seq')
+                    
+                    taxa_h_rota = taxa_hora[taxa_hora['Rota'] == rota]
+                    taxa_d_rota = taxa_dia[taxa_dia['Rota'] == rota]
                     
                     for _, row in df_est_rota.iterrows():
                         seq = row['Seq']
