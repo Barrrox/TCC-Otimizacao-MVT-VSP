@@ -13,8 +13,11 @@ Para detalhes do fluxo e da arquitetura do pipeline, consulte o diagrama em [pip
 
 - **`src/`**: Diretório exclusivo para código fonte.
   - **`PARAMETROS.py`**: Definições de instâncias estáticas, configurações financeiras (preço diesel, inflação, etc) e especificações dos modelos de ônibus (Mini, Convencional, Padron, Articulado).
-  - **Scripts de Processamento**: (ex: `01_limpeza_base.py`, `extrair_taxas_desembarque.py`) - Ditados por ordem numérica para execução do fluxo em forma de DAG.
-  - **`utils.py`**: (Se existir) Funções e regras DRY compartilhadas entre os scripts.
+  - **Scripts de Processamento**: (ex: `analise_completa_linhas.py`, `taxas_desembarque.py`, `distancia_entre_pontos.py`) - Executados conforme o fluxo de dependência de dados (DAG).
+  - **`old/`**: Arquivos antigos ou backups.
 
 - **`docs/`**: Documentação de apoio.
+  - **`adr/`**: Registro de decisões de arquitetura e lógica (Architecture Decision Records).
   - **`matheusbarros.md`**: Referência teórica e matemática sobre a otimização.
+  - **`dicionario_mega_planilha.md`**: Dicionário de dados da consolidação.
+  - **`pipeline_dados.md`**: Explica e mostra viualmente o pipeline de pré-processamento dos dados.
