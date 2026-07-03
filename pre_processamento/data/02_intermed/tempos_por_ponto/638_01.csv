@@ -1,0 +1,32 @@
+Rota;PED_Origem;PED_Destino;Endereco_Origem;Endereco_Destino;Distancia_Trecho_m;Tempo_Seg_Util;Tempo_Seg_Sabado;Tempo_Seg_Domingo
+Pc1->Pc2;1;2;AVE VILARINHO 36                                                      ;AVE VILARINHO 1050                                                    ;707.72;189.01;178.0;188.73
+Pc1->Pc2;2;3;AVE VILARINHO 1050                                                    ;AVE VILARINHO 1420                                                    ;425.49;113.64;107.02;113.47
+Pc1->Pc2;3;4;AVE VILARINHO 1420                                                    ;AVE VILARINHO 1616                                                    ;213.73;57.08;53.76;57.0
+Pc1->Pc2;4;5;AVE VILARINHO 1616                                                    ;AVE VILARINHO 1900                                                    ;244.87;65.4;61.59;65.3
+Pc1->Pc2;5;6;AVE VILARINHO 1900                                                    ;RUA EDGARD TORRES 354                                                 ;143.82;38.41;36.17;38.35
+Pc1->Pc2;6;7;RUA EDGARD TORRES 354                                                 ;RUA EDGARD TORRES 180                                                 ;303.35;81.02;76.3;80.9
+Pc1->Pc2;7;8;RUA EDGARD TORRES 180                                                 ;RUA EDGARD TORRES 720                                                 ;125.8;33.6;31.64;33.55
+Pc1->Pc2;8;9;RUA EDGARD TORRES 720                                                 ;RUA CAPITAO SERGIO PIRES 94                                           ;260.21;69.5;65.45;69.39
+Pc1->Pc2;9;10;RUA CAPITAO SERGIO PIRES 94                                           ;RUA MANOEL CUNHA 100                                                  ;237.24;63.36;59.67;63.27
+Pc1->Pc2;10;11;RUA MANOEL CUNHA 100                                                  ;RUA WILSON ABRAO ABDO 30                                              ;127.33;34.01;32.03;33.96
+Pc1->Pc2;11;12;RUA WILSON ABRAO ABDO 30                                              ;RUA WILSON ABRAO ABDO 110                                             ;109.11;29.14;27.44;29.1
+Pc1->Pc2;12;13;RUA WILSON ABRAO ABDO 110                                             ;RUA CARMELITO MOREIRA DOS REIS 50                                     ;235.44;62.88;59.22;62.79
+Pc1->Pc2;13;14;RUA CARMELITO MOREIRA DOS REIS 50                                     ;RUA CARMELITO MOREIRA DOS REIS 220                                    ;220.01;58.76;55.34;58.67
+Pc1->Pc2;14;15;RUA CARMELITO MOREIRA DOS REIS 220                                    ;AVE SALAMANCA 750                                                     ;221.73;59.22;55.77;59.13
+Pc1->Pc2;15;16;AVE SALAMANCA 750                                                     ;AVE SALAMANCA 900                                                     ;127.37;34.02;32.04;33.97
+Pc1->Pc2;16;17;AVE SALAMANCA 900                                                     ;AVE LEONTINO FRANCISCO ALVES 489                                      ;371.0;99.08;93.31;98.94
+Pc1->Pc2;17;18;AVE LEONTINO FRANCISCO ALVES 489                                      ;AVE LEONTINO FRANCISCO ALVES 275                                      ;263.93;70.49;66.38;70.38
+Pc1->Pc2;18;19;AVE LEONTINO FRANCISCO ALVES 275                                      ;RUA RODRIGO FERNANDES SANTOS 150                                      ;277.44;74.1;69.78;73.99
+Pc1->Pc2;19;20;RUA RODRIGO FERNANDES SANTOS 150                                      ;AVE SALAMANCA 863                                                     ;804.03;214.74;202.23;214.41
+Pc1->Pc2;20;21;AVE SALAMANCA 863                                                     ;RUA CARMELITO MOREIRA DOS REIS 291                                    ;325.03;86.81;81.75;86.68
+Pc1->Pc2;21;22;RUA CARMELITO MOREIRA DOS REIS 291                                    ;RUA CARMELITO MOREIRA DOS REIS 39                                     ;270.27;72.18;67.98;72.07
+Pc1->Pc2;22;23;RUA CARMELITO MOREIRA DOS REIS 39                                     ;RUA WILSON ABRAO ABDO 81                                              ;261.61;69.87;65.8;69.76
+Pc1->Pc2;23;24;RUA WILSON ABRAO ABDO 81                                              ;RUA WILSON ABRAO ABDO 41                                              ;50.22;13.41;12.63;13.39
+Pc1->Pc2;24;25;RUA WILSON ABRAO ABDO 41                                              ;RUA CAPITAO SERGIO PIRES 85                                           ;409.6;109.39;103.02;109.23
+Pc1->Pc2;25;26;RUA CAPITAO SERGIO PIRES 85                                           ;RUA EDGARD TORRES 727                                                 ;236.5;63.16;59.48;63.07
+Pc1->Pc2;26;27;RUA EDGARD TORRES 727                                                 ;RUA EDGARD TORRES 117                                                 ;182.42;48.72;45.88;48.65
+Pc1->Pc2;27;28;RUA EDGARD TORRES 117                                                 ;RUA EDGARD TORRES 385                                                 ;240.29;64.18;60.44;64.08
+Pc1->Pc2;28;29;RUA EDGARD TORRES 385                                                 ;AVE VILARINHO 1755                                                    ;321.82;85.95;80.94;85.82
+Pc1->Pc2;29;30;AVE VILARINHO 1755                                                    ;AVE VILARINHO 1621                                                    ;310.16;82.84;78.01;82.71
+Pc1->Pc2;30;31;AVE VILARINHO 1621                                                    ;AVE VILARINHO 1051                                                    ;393.13;104.99;98.88;104.84
+Pc1->Pc2;31;32;AVE VILARINHO 1051                                                    ;AVE VILARINHO 677                                                     ;429.97;114.83;108.14;114.66
