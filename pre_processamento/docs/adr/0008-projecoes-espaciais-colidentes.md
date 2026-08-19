@@ -11,5 +11,8 @@ Foi decidido **agrupar PEDs que colidem na mesma projeção espacial (`Distancia
 2. Assim como no ADR 0007, a demanda desses pontos será agregada ao nó sobrevivente através do arquivo de mapeamento "De/Para".
 
 ## Consequências
-- **Positivas:** Garante que toda aresta válida no grafo de roteamento possua uma distância estritamente positiva (`> 0`). Previne inconsistências matemáticas onde ônibus supostamente viajariam trechos sem gastar combustível/tempo. A massa de passageiros é preservada.
 - **Negativas:** Pode haver pequenos deslocamentos lógicos de onde os passageiros subiram. Na prática, como a colisão geralmente ocorre nos pontos terminais (início/fim), os passageiros são logicamente empurrados para o "portão" mais próximo da rota oficial, o que é plenamente aceitável para o propósito macroscópico da simulação NSGA-II.
+
+## Nota Técnica sobre a Variável "PED"
+Como decorrência natural das sucessivas compactações de nós (ADR 0007 e 0008) e do descompasso de planilhas (ADR 0003), os buracos e repetições nas sequências de pontos brutos foram eliminados via software. 
+A variável denominada `Sequencia_PED` (ou apenas `Seq`) utilizada internamente pelos scripts de pré-processamento (`extrair_estimativas.py`, `demanda_viagem_knn.py`, gráficos, etc.) **NÃO representa o ID físico** do ponto de ônibus na cidade (ex: Ponto 3034), nem a sequência literal crua da BHTrans com buracos (ex: pular do 19 pro 21). Ela atua estritamente como um **Índice Topológico Contínuo (1..N)** que define a posição relativa, ordenada e ininterrupta da parada ao longo do trajeto matemático final.
