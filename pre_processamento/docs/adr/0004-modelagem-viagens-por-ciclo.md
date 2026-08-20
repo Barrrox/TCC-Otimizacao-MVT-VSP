@@ -1,4 +1,4 @@
-# ADR 0004: Modelagem Operacional das Viagens por Ciclo Fechado (Trip Chaining)
+# ADR 0004: Modelagem Operacional das Viagens por Ciclo Fechado (Encadeamento das viagens)
 
 ## Status
 Aceito
@@ -16,4 +16,4 @@ Foi definido que o pré-processamento agrupará os dados em **ciclos operacionai
 ## Consequências
 - Maior precisão no cálculo do custo do operador (f1), refletindo com fidelidade a alocação do ativo físico (veículo).
 - Mitiga o viés analítico que poderia descartar linhas baseadas apenas em desbalanceamento de sentido.
-- Adiciona um passo computacional à etapa de pré-processamento: a necessidade de aplicar a lógica de *trip chaining* antes da exportação da matriz final.
+- Adiciona um passo computacional à etapa de pré-processamento: a necessidade de aplicar a lógica de *Encadeamento das viagens* antes da exportação da matriz final.

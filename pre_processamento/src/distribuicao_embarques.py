@@ -42,7 +42,7 @@ def processar_distribuicao():
             if not rotas_ordem:
                 rotas_ordem = rotas_existentes
                 
-            carga_atual = 0.0  # Estado contínuo para o dia todo (Trip Chaining)
+            carga_atual = 0.0  # Estado contínuo para o dia todo (Encadeamento das viagens)
             
             for hora in range(24):
                 hora_str = str(hora)
