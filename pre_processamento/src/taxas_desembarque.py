@@ -42,12 +42,11 @@ def calcular_taxas(df, tipo_dia, linha_id):
     print(freq_horarios.to_string())
     print("  " + "-"*40)
     
-    # 1. Ordenar dataframe por ['Hora Viagem', 'Sequencia do PED']
-    df = df.sort_values(by=['Hora Viagem', 'Sequencia do PED'])
+    # 1. Ordenar dataframe para respeitar o encadeamento físico de cada viagem individual
+    df = df.sort_values(by=['Data Pesquisa', 'Rota', 'Hora Viagem', 'Sequencia do PED'])
     
-    # 2. Criar coluna 'Saldo_Anterior'
-    # O Saldo_Anterior é o Saldo do ponto anterior da MESMA 'Hora Viagem'
-    df['Saldo_Anterior'] = df.groupby('Hora Viagem')['Saldo'].shift(1).fillna(0)
+    # 2. Criar coluna 'Saldo_Anterior' isolando cada viagem exata
+    df['Saldo_Anterior'] = df.groupby(['Data Pesquisa', 'Rota', 'Hora Viagem'])['Saldo'].shift(1).fillna(0)
     
     # 3. Agrupar por 'Hora Viagem', 'Rota' e 'Sequencia do PED'
     agrupado = df.groupby(['Hora Viagem', 'Rota', 'Sequencia do PED']).agg({

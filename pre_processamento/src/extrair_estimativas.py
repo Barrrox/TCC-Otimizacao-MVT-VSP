@@ -71,6 +71,10 @@ def main():
                 
             df_linha['Rota'] = df_linha['PC'].apply(padroniza_rota)
             
+            # Força o 'Seq' a ser contínuo 1..N por rota, alinhando com a base de Sobe/Desce
+            df_linha = df_linha.sort_values(['Rota', 'Seq'])
+            df_linha['Seq'] = df_linha.groupby('Rota').cumcount() + 1
+            
             # Aplica conservação de passageiros nos pontos
             if dict_mapa:
                 def aplica_mapa(row):
