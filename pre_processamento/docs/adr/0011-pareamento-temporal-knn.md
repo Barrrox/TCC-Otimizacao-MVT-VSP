@@ -1,5 +1,7 @@
 # 0011 - Pareamento Temporal via K-Nearest Neighbors (KNN)
 
+## Status
+Obsoleto (Substituído pelo ADR 0016)
 ## Contexto
 O algoritmo genético (NSGA-II) requer a lotação por trecho de viagens reais do sistema para otimizar o tamanho dos veículos. O Quadro de Horários oficial com as viagens despachadas está na Matriz Consolidada Operacional (MCO). No entanto, os perfis de subida e descida de passageiros são extraídos de bases de pesquisa históricas ("Sobe e Desce") que são amostrais e raramente ocorrem no exato mesmo minuto dos despachos atuais do MCO.
 

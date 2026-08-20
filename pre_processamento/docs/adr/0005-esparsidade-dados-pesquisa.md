@@ -1,7 +1,7 @@
 # ADR 0005: Esparsidade e Singularidade Temporal dos Dados de Pesquisa (Embarque/Desembarque)
 
 ## Status
-Proposto / Em análise (Pendente de aprovação pela banca)
+Resolvido Definitivamente (via ADRs 0015 e 0016)
 
 ## Contexto
 Durante a implementação do agrupamento granular de taxas de desembarque por `Hora Viagem` (para as linhas selecionadas no ADR 0001), identificou-se que a base de dados bruta da SUMOB ("Sobe/Desce" - Pesquisa de Embarque e Desembarque) possui uma esparsidade temporal severa. Ao inspecionar os dados de horários específicos (ex: viagem das 07:59 da linha 4802A_05), verificou-se que esses horários contam com observações referentes a **um único dia do ano** (ex: um único dia útil, um único sábado, um único domingo observados). 

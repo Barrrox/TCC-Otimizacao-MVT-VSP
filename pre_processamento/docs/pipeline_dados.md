@@ -34,6 +34,7 @@ flowchart TD
     R3 --> S4
     I1 --> S4
     I3 --> S4
+    R2 --> S4
     S4 --> I4
 ```
 
@@ -125,17 +126,19 @@ Sintetização das matrizes de embarque/desembarque horário para o veículo vir
 **Script:** `src/extrair_estimativas.py`
 Filtra as planilhas brutas de estimativa da Prefeitura (todas as linhas) retendo apenas as rotas-alvo. Aglutina colunas horárias (0-23) aplicando o mapa `De/Para`.
 
-### 4.3. Simulação de Distribuição Ponto a Ponto
+### 4.3. Simulação de Distribuição Ponto a Ponto (Ancorada no MCO)
 **Script:** `src/distribuicao_embarques.py`
 
-**Objetivo:** Integrar os embarques estimados horários com as taxas de desembarque. Modela-se matematicamente o saldo a bordo a cada nó geográfico. 
+**Objetivo:** Distribuir os embarques estimados da Prefeitura (que têm granularidade horária) entre as viagens exatas do MCO, gerando a lotação física de cada veículo individual despachado.
 
 <details>
 <summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
 
-- Aplicação unificada do Dicionário De/Para logo na etapa de leitura, agregando matematicamente o volume de passageiros.
-- Se o histórico não possuir a taxa exata para a hora `H`, o algoritmo engatilha um *fallback* para a média diária daquele respectivo Ponto.
-- Intervenção algébrica para forçar a premissa de `Carga >= 0` (prevenção contra saldo negativo gerado por aproximações de taxa).
+- **ADR 0016:** Os embarques da hora são divididos proporcionalmente entre as viagens daquela mesma hora utilizando a catraca real (`TOTAL USUARIOS`) do MCO como peso.
+- O cálculo inclui um multiplicador (`n_dias`) para normalizar o volume de um mês do MCO com o único "dia típico" fornecido pelas estimativas.
+- Se o histórico do Sobe/Desce não possuir a taxa de desembarque exata para a hora `H`, o algoritmo engatilha um *fallback* para a média diária daquele respectivo Ponto.
+- O ônibus é obrigatoriamente esvaziado no PC (`carga_atual = 0` no início de cada viagem). Ninguém "vira" a viagem.
+- Intervenção algébrica para forçar a premissa de `Carga >= 0` em todos os nós.
 </details>
 
-**Saída Final:** `data/02_intermed/linha_linha/carga_ponto_a_ponto/{linha}/{tipo_dia}.csv`
+**Saída Final:** `data/03_processed/{linha}/{tipo_dia}_viagens.csv`
