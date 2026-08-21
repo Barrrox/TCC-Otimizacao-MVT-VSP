@@ -1,3 +1,28 @@
+""" Varredura e ranqueamento (fitness) das centenas de linhas da Prefeitura para escolha do TCC.
+
+Dependências:
+  Nenhuma (script de análise global isolado).
+
+Entradas:
+  data/01_raw/MCO_20240502_20240531.csv
+  data/01_raw/ITINERARIO_LINHA.csv
+  data/01_raw/embarque_por_ped-siu-sublinha_*.csv
+  data/02_intermed/sobe_desce_linha/*.csv
+
+Saídas:
+  data/02_intermed/megadados_linhas.csv
+
+Schema da Saída:
+  [Linha, Tipo, Tem_3_Dias_Tipicos, Qtd_Viagens_MCO, Taxa_Completude_MCO, Taxa_Correspondencia_Pontos, Fator_Pico, Score_Final_Qualidade, Motivo_Poda...]
+
+Filtros/Premissas:
+  - Threshold de poda: Linhas devem ter pelo menos 1 dia útil, sábado e domingo na base de Sobe/Desce
+  - MCO deve conter no mínimo 10 viagens produtivas para a linha
+  - É obrigatório que a linha possua dados em TODAS as bases (Sobe/Desce, MCO, Estimativas, Itinerário)
+
+Metodologia (ADRs relacionados):
+  Lê simultaneamente todas as bases brutas do sistema de transporte da Prefeitura e cruza as informações para encontrar as "melhores" linhas para serem usadas no TCC (ADR 0001). Linhas que falham nos critérios mínimos são podadas. As sobreviventes recebem um `Score_Final_Qualidade` baseado em completude do MCO (falhas nas viagens), alinhamento topológico (quantos % dos pontos do Sobe/Desce batem com a Estimativa) e fator de pico de embarque. O resultado foi usado manualmente para decidir as LINHAS_ALVO do PARAMETROS.py.
+"""
 import pandas as pd
 import os
 import glob

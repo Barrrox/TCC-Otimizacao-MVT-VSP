@@ -1,3 +1,26 @@
+""" Extrai e consolida as estimativas horárias de embarque da Prefeitura.
+
+Dependências:
+  Nenhuma script antecedente obrigatório, mas consome saídas de Map Matching (distancia_entre_pontos.py).
+
+Entradas:
+  data/01_raw/embarque_por_ped-siu-sublinha_*.csv (Estimativas de 1 dia típico por tipo de dia)
+  data/02_intermed/linha_linha/distancias_pontos/mapa_peds_<linha>.csv
+
+Saídas:
+  data/02_intermed/linha_linha/estimativas_linha/<linha>/<tipo_dia>.csv
+  
+Schema da Saída:
+  [Rota, Seq, 0, 1, 2, ..., 23, Total_Geral]  (Onde 0..23 são as horas do dia, valores = embarques)
+
+Filtros/Premissas:
+  - Consome o dicionário "De/Para" de PEDs (Map Matching)
+  - Transfere embarques do último PED para o primeiro (ADR 0017)
+  - Ignora colunas não numéricas nas estimativas horárias
+
+Metodologia (ADRs relacionados):
+  Lê os embarques estimados por ponto (PED). Aplica a correção topológica agrupando PEDs colidentes e fundindo suas demandas (ADR 0006/0007). Em seguida, move a demanda marginal registrada no terminal de chegada para o terminal de partida (ADR 0017), garantindo que passageiros aguardando a próxima viagem não gerem um pico de carga no fim da viagem atual. O resultado é agrupado por rota e PED corrigido.
+"""
 import pandas as pd
 import os
 from PARAMETROS import CAMINHOS, LINHAS_ALVO

@@ -1,3 +1,26 @@
+""" Calcula o tempo de viagem entre pontos adjacentes (arestas) via rateio espacial.
+
+Dependências:
+  distancia_entre_pontos.py
+
+Entradas:
+  data/01_raw/MCO_20240502_20240531.csv
+  data/02_intermed/linha_linha/distancias_pontos/<linha>.csv
+
+Saídas:
+  data/02_intermed/linha_linha/tempos_por_ponto/<linha>.csv
+
+Schema da Saída:
+  [Rota, PED_Origem, PED_Destino, Endereco_Origem, Endereco_Destino, Distancia_Trecho_m, Tempo_Seg_Util, Tempo_Seg_Sabado, Tempo_Seg_Domingo]
+
+Filtros/Premissas:
+  - Viagens com ocorrências, vazias (catraca=0) ou improdutivas (PC=0,3) são ignoradas no MCO
+  - Tempos negativos decorrentes da virada de meia-noite são corrigidos (+24h)
+  - Se um tipo de dia não tem viagens, faz fallback para a média geral da Rota
+
+Metodologia (ADRs relacionados):
+  A base MCO não possui registro de tempo por ponto, apenas saída e chegada da viagem completa. O código calcula a média de duração total das viagens de cada linha por sentido e tipo de dia. Em seguida, usando o grafo de distâncias físicas em metros (ADR 0010), ele rateia o tempo total sobre cada trecho (aresta) proporcionalmente ao seu comprimento físico em relação ao trajeto total, assumindo velocidade média constante por ciclo de viagem.
+"""
 import pandas as pd
 import os
 from PARAMETROS import CAMINHOS, LINHAS_ALVO

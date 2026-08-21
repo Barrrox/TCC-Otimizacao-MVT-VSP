@@ -1,32 +1,28 @@
-"""
-distribuicao_embarques.py
---------------------------
-Calcula a carga (passageiros) ponto-a-ponto para cada viagem real do MCO.
+""" Calcula a lotação (passageiros) ponto-a-ponto para cada viagem real do MCO.
 
-Metodologia (ADR 0016):
-  Para cada hora H e sentido S, o total de embarques estimados pela Prefeitura
-  no PED X (coluna H do arquivo de estimativas) é distribuído entre as viagens
-  reais do MCO proporcionalmente ao TOTAL USUARIOS de cada corrida:
-
-      peso_i = TOTAL_USUARIOS_i / soma(TOTAL_USUARIOS em H e S)
-      embarques_viagem_i_ped_x = estimativa[H][X] * peso_i
-
-  A taxa de desembarque usada é a média histórica por (Hora, PED, Rota)
-  extraída do Sobe/Desce. Fallback: média diária do PED.
-
-  Cada viagem começa com carga_atual = 0 (terminal esvazia o ônibus — ADR TBD).
+Dependências:
+  filtrar_mco.py
+  extrair_estimativas.py
+  taxas_desembarque.py
 
 Entradas:
-  data/02_intermed/mco_linhas/{linha}/{tipo_dia}.csv
-  data/02_intermed/linha_linha/estimativas_linha/{linha}/{tipo_dia}.csv
-  data/02_intermed/linha_linha/taxas_desembarque/{linha}/{tipo_dia}.csv
+  data/02_intermed/mco_linhas/<linha>/<tipo_dia>.csv
+  data/02_intermed/linha_linha/estimativas_linha/<linha>/<tipo_dia>.csv
+  data/02_intermed/linha_linha/taxas_desembarque/<linha>/<tipo_dia>.csv
 
-Saída:
-  data/03_processed/{linha}/{tipo_dia}_viagens.csv
+Saídas:
+  data/03_processed/<linha>/<tipo_dia>_viagens.csv
 
-Colunas da saída:
-  VIAGEM, SAIDA, SENTIDO, VEICULO, TOTAL_USUARIOS_MCO,
-  Sequencia_PED, Embarques, Desembarques, Carga_Veiculo
+Schema da Saída:
+  [VIAGEM, SAIDA, SENTIDO, VEICULO, TOTAL_USUARIOS_MCO, Sequencia_PED, Embarques, Desembarques, Carga_Veiculo]
+
+Filtros/Premissas:
+  - Foco exclusivo em Dias Úteis (ADR 0015)
+  - Viagens individuais simuladas em isolamento absoluto (ADR 0014)
+  - Carga do ônibus é resetada para 0 ao início de toda viagem
+
+Metodologia (ADRs relacionados):
+  O código faz o rateio da demanda consolidada para as viagens individuais registradas (ADR 0016). Para cada hora e sentido, o total de embarques do ponto (das estimativas) é distribuído entre as viagens que passaram ali naquela hora, proporcionalmente ao peso daquela viagem ("TOTAL USUARIOS"). Após calcular o embarque rateado, aplica-se a taxa de desembarque histórica sobre a lotação do momento, gerando as colunas finais de sobe, desce e carga contínua veículo-a-veículo. Essa é a base do simulador NSGA-II.
 """
 
 import os

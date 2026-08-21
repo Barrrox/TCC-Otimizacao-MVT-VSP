@@ -1,22 +1,25 @@
-"""
-filtrar_mco.py
---------------
-Lê o MCO bruto (77MB) e salva subconjuntos filtrados em:
-    data/02_intermed/mco_linhas/<linha_id>/<tipo_dia>.csv
+""" Filtra o MCO (Movimento de Catraca) extraindo apenas viagens produtivas válidas.
 
-Critério de viagem produtiva:
-  - PC ∈ {1, 2}  (viagens normais; exclui ociosas PC=0 e transferências PC=3)
-  - TOTAL USUARIOS > 0
-  - OCORRENCIA vazia (sem interrupção registrada)
+Dependências:
+  Nenhuma (ponto de partida do pipeline MCO).
 
-Tipo de dia mapeado conforme Anexo 01 do dicionário:
-  TIPO DIA = 1  → 'domingo'
-  TIPO DIA = 7  → 'sabado'
-  TIPO DIA = 8  → 'util'
+Entradas:
+  data/01_raw/MCO_20240502_20240531.csv (ou similar definido em PARAMETROS.py)
 
-Colunas retidas no intermediário:
-  VIAGEM, LINHA, SUBLINHA, PC, SAIDA, CHEGADA,
-  TIPO DIA, TOTAL USUARIOS, VEICULO
+Saídas:
+  data/02_intermed/mco_linhas/<linha_id>/<tipo_dia>.csv
+  
+Schema da Saída:
+  [VIAGEM, LINHA, SUBLINHA, PC, SAIDA, CHEGADA, TIPO DIA, TOTAL USUARIOS, VEICULO, SENTIDO]
+
+Filtros/Premissas:
+  - Mantém apenas PC ∈ {1, 2} (Ignora viagens ociosas e transferências)
+  - Ignora viagens com catraca zerada (TOTAL USUARIOS = 0)
+  - Ignora viagens com ocorrências/falhas registradas
+  - Datas em formato completo na coluna SAIDA
+
+Metodologia (ADRs relacionados):
+  Lê o dump massivo da Prefeitura e segmenta apenas os registros vitais para a otimização. O código limpa os dados, cria a coluna de SENTIDO baseada no PC, e fatia o dataset em arquivos menores agrupados por Linha e Tipo de Dia (útil, sábado, domingo). Isso reduz o uso de memória e viabiliza a execução isolada por escopo.
 """
 
 import os

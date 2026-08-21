@@ -1,6 +1,25 @@
-"""
-Arquivo para calcular as distâncias reais entre os pontos de cada linha usando geometria (LineString).
-Aplica ordenação espacial para corrigir erros de sequência do órgão gestor.
+""" Calcula as distâncias reais entre os pontos (Map Matching) e corrige sequências.
+
+Dependências:
+  Nenhuma script antecedente (pode rodar de forma independente após download do geojson).
+
+Entradas:
+  data/01_raw/ITINERARIO_LINHA.csv (Geometria WKT das rotas reais)
+  data/02_intermed/sobe_desce_linha/<linha>.csv (Para extrair coordenadas lat/lon dos PEDs)
+
+Saídas:
+  data/02_intermed/linha_linha/distancias_pontos/<linha>.csv (Grafo de distâncias PED a PED)
+  data/02_intermed/linha_linha/distancias_pontos/mapa_peds_<linha>.csv (Dicionário De/Para)
+
+Schema da Saída (Mapa):
+  [Rota, PED_Original, PED_Final]
+
+Filtros/Premissas:
+  - Baseia-se no sistema de coordenadas UTM (EPSG:31983) para conversão métrica real
+  - Pontos com mesma coordenada exata ou mesma projeção espacial na geometria são unidos
+
+Metodologia (ADRs relacionados):
+  Projeta as coordenadas GPS dos pontos oficiais sobre a curva paramétrica (LineString) real da rota dos ônibus. Este processo (Map Matching espacial) garante duas coisas vitais: 1) calcula a distância exata em metros que o ônibus percorre entre um ponto e outro, 2) corrige a sequência oficial da Prefeitura que muitas vezes vem embaralhada na base tabular (ADR 0006). Quando dois pontos caem no exato mesmo metro ao longo do fio da rota, o código os funde gerando um "mapa_peds" (ADR 0007 / ADR 0008) para conservação de embarques nas etapas seguintes.
 """
 
 import os

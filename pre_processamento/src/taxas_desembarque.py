@@ -1,6 +1,25 @@
-"""
-Script para calcular as taxas de desembarque por ponto e por tipo de dia (Útil, Sábado, Domingo).
-Aplica a lógica de média ponderada de desembarque.
+""" Calcula as taxas históricas de desembarque por ponto, rota e faixa horária.
+
+Dependências:
+  Nenhuma script antecedente obrigatório, mas consome saídas de Map Matching (distancia_entre_pontos.py).
+
+Entradas:
+  data/02_intermed/sobe_desce_linha/<linha>.csv (Base histórica de Sobe/Desce)
+  data/02_intermed/linha_linha/distancias_pontos/mapa_peds_<linha>.csv
+
+Saídas:
+  data/02_intermed/linha_linha/taxas_desembarque/<linha>/<tipo_dia>.csv
+
+Schema da Saída:
+  [Hora Viagem, Rota, Sequencia do PED, Endereco do PED, Taxa_Desembarque, Desembarque, Saldo_Anterior]
+
+Filtros/Premissas:
+  - Consome dicionário "De/Para" de PEDs (Map Matching)
+  - Taxa limitada ao teto de 1.0 (100% de esvaziamento)
+  - Divisões por zero resultam em taxa 0.0
+
+Metodologia (ADRs relacionados):
+  Lê a base amostral de passageiros (Sobe/Desce). Aplica a correção topológica agrupando PEDs (ADR 0006/0007). Em seguida, calcula a probabilidade de um passageiro descer no ponto X dado que ele já estava no ônibus (Saldo Anterior). A agregação é feita somando todos os eventos do mesmo ponto na mesma hora histórica antes de dividir, criando uma média ponderada robusta contra pontos com poucas amostras.
 """
 
 import pandas as pd
