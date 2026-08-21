@@ -11,7 +11,7 @@ Para detalhes visuais do fluxo e da arquitetura do pipeline, consulte o diagrama
 - **`data/`**: Diretório exclusivo para dados (planilhas). NUNCA insira código aqui.
   - **`01_raw/`**: Dados originais intocados baixados dos Dados Abertos (MCO, Sobe/Desce, Itinerários, Estimativas). Apenas leitura.
   - **`02_intermed/`**: Arquivos temporários gerados pelas etapas de limpeza, recortes por linha e junções topológicas (como o grafo de distâncias e as taxas parciais).
-  - **`03_processed/`**: Saída final do pipeline. Tabelas consolidadas `.csv` contendo a simulação contínua de lotação (Carga do Veículo) embarque a embarque para cada viagem produtiva registrada, prontas para ingestão no Simulador Genético.
+  - **`03_processed/`**: Saída final do pipeline. Tabelas consolidadas `.csv` (a serem recriadas) agregando embarques rateados e taxas de desembarque, prontas para ingestão no Simulador Genético NSGA-II (responsável por simular a carga em tempo real).
 
 - **`src/`**: Diretório exclusivo para código fonte Python.
   - **`PARAMETROS.py`**: Definição das constantes globais, caminhos de sistema e da lista de sublinhas ativas do projeto (`LINHAS_ALVO`).
