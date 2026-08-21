@@ -81,6 +81,17 @@ def main():
                     return dict_mapa.get(key, row['Seq'])
                 df_linha['Seq'] = df_linha.apply(aplica_mapa, axis=1)
                 
+            # Transferir embarques do último PED para o primeiro por rota.
+            # O terminal de chegada é fisicamente o terminal de partida;
+            # embarques registrados lá pertencem ao início da viagem.
+            for rota in df_linha['Rota'].unique():
+                mask_rota = df_linha['Rota'] == rota
+                seqs = df_linha.loc[mask_rota, 'Seq']
+                ultimo = seqs.max()
+                primeiro = seqs.min()
+                if ultimo != primeiro:
+                    df_linha.loc[mask_rota & (df_linha['Seq'] == ultimo), 'Seq'] = primeiro
+                
             for col in colunas_horas:
                 if col in df_linha.columns:
                     # Tratar valores que podem ter vírgula no BR
