@@ -21,7 +21,7 @@ def main():
     os.makedirs(OUTPUT_BASE_DIR, exist_ok=True)
     print("Iniciando extração de estimativas por linha...")
     
-    dfs_brutos = {}
+    dfs_brutos : dict[str, pd.DataFrame] = {}
     for tipo_dia, path in FILE_ESTIMATIVAS.items():
         if os.path.exists(path):
             print(f"Lendo base bruta: {tipo_dia}")
@@ -55,7 +55,7 @@ def main():
         
         for tipo_dia, df_bruto in dfs_brutos.items():
             mask = (df_bruto['LINHA'] == linha_base) & (df_bruto['SUBLINHA'] == sublinha_num)
-            df_linha = df_bruto[mask].copy()
+            df_linha : pd.DataFrame = df_bruto[mask].copy()
             
             if df_linha.empty:
                 print(f"  [{tipo_dia}] Sem dados de estimativa.")
@@ -71,9 +71,8 @@ def main():
                 
             df_linha['Rota'] = df_linha['PC'].apply(padroniza_rota)
             
-            # Força o 'Seq' a ser contínuo 1..N por rota, alinhando com a base de Sobe/Desce
+            # Ordena
             df_linha = df_linha.sort_values(['Rota', 'Seq'])
-            df_linha['Seq'] = df_linha.groupby('Rota').cumcount() + 1
             
             # Aplica conservação de passageiros nos pontos
             if dict_mapa:
