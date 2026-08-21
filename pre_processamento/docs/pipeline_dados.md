@@ -64,21 +64,6 @@ flowchart TD
 
     R2 --> S3a --> S3b --> S3c --> I3
 
-    R4 --> S4a
-    I1 --> S4a --> S4b --> S4c --> I4
-
-    R3 --> S5a
-    I1 --> S5a --> S5b --> S5c --> I5
-
-    I3 --> D1
-    I4 --> D1
-    I5 --> D1
-
-    D1 --> NSGA
-    I1 -.->|distancias| NSGA
-    I2 -.->|tempos| NSGA
-```
-
 > [!IMPORTANT]
 > A ordem de execução é fundamental. O módulo de demanda exige a topologia tratada (Dicionário De/Para) para conservar passageiros de pontos aglutinados e manter a coerência nas chaves.
 
