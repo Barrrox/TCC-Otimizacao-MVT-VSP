@@ -51,7 +51,7 @@ flowchart TD
     I5[("Estimativas por Linha\n02_intermed/estimativas_linha/")]:::intermed
 
     %% Integrador Final
-    D1["Simulador Viagem-a-Viagem\nRateio Proporcional MCO (ADR 0016)\nTrip Chaining (ADR 0014)\n(distribuicao_embarques.py)"]:::script
+    D1["Rateio Proporcional MCO (ADR 0016)\nTrip Chaining (ADR 0014)\n(distribuicao_embarques.py)"]:::script
     
     %% NSGA-II
     NSGA[("Output Final (.csv)\nPara o NSGA-II\n03_processed/")]:::final
@@ -63,6 +63,21 @@ flowchart TD
     I1 --> S2a --> S2b --> S2c --> I2
 
     R2 --> S3a --> S3b --> S3c --> I3
+
+    R4 --> S4a
+    I1 --> S4a --> S4b --> S4c --> I4
+
+    R3 --> S5a
+    I1 --> S5a --> S5b --> S5c --> I5
+
+    I3 --> D1
+    I5 --> D1
+
+    D1 --> NSGA
+    I4 -.->|taxas| NSGA
+    I1 -.->|distancias| NSGA
+    I2 -.->|tempos| NSGA
+```
 
 > [!IMPORTANT]
 > A ordem de execução é fundamental. O módulo de demanda exige a topologia tratada (Dicionário De/Para) para conservar passageiros de pontos aglutinados e manter a coerência nas chaves.
@@ -135,15 +150,12 @@ Filtra as planilhas brutas de estimativa da Prefeitura. Aplica o mapa `De/Para` 
 ### 4.3. Simulação de Distribuição Ponto a Ponto (Ancorada no MCO)
 **Script:** `src/distribuicao_embarques.py`
 
-**Objetivo:** Distribuir os embarques estimados da Prefeitura entre as viagens exatas do MCO, gerando a lotação física de cada veículo individual despachado.
+**Objetivo:** Distribuir os embarques estimados da Prefeitura entre as viagens exatas do MCO. O cálculo real de lotação (Carga do Veículo) é delegado para a fase de simulação no NSGA-II.
 
 <details>
 <summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
 
 - **ADR 0016:** Os embarques da hora são rateados proporcionalmente entre as viagens daquela hora utilizando a catraca real (`TOTAL USUARIOS`) como peso.
-- Se o histórico do Sobe/Desce não possuir a taxa exata para a hora `H`, engatilha *fallback* para a média diária do PED.
-- O ônibus é obrigatoriamente esvaziado no PC (`carga_atual = 0` no início de cada viagem). O último PED é forçado a ter taxa de desembarque de 100%. Ninguém "vira" a viagem (ADR 0014).
-- Intervenção algébrica para forçar a premissa de `Carga >= 0` em todos os nós.
 </details>
 
-**Saída Final:** `data/03_processed/{linha}/{tipo_dia}_viagens.csv`
+**Saída Final:** `data/03_processed/{linha}/{tipo_dia}_viagens.csv` (a consolidar)
