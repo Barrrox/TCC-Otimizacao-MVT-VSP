@@ -4,7 +4,7 @@ Este diretório contém o pipeline de engenharia de dados responsável por extra
 
 A modelagem de transporte assume o conceito de **Viagens Cíclicas Indivisíveis** (Trip Chaining isolado — ADR 0014) com ordenação espacial estrita por Map Matching (ADR 0006).
 
-Para detalhes visuais do fluxo e da arquitetura do pipeline, consulte o diagrama em [pipeline_dados.md](pipeline_dados.md) (caso disponível na documentação).
+Para detalhes visuais do fluxo e da arquitetura do pipeline, consulte o diagrama em [docs/pipeline_dados.md](docs/pipeline_dados.md).
 
 ## Estrutura do Repositório
 
@@ -22,4 +22,5 @@ Para detalhes visuais do fluxo e da arquitetura do pipeline, consulte o diagrama
 - **`docs/`**: Documentação de apoio.
   - **`adr/`**: Registro estrito de decisões de arquitetura e metodologias físicas (Architecture Decision Records) - **Leitura Obrigatória** para manutenção.
   - **`matheusbarros.md`**: Referência teórica e matemática sobre as restrições de otimização (MVT-VSP).
-
+  - **`pipeline_dados.md`**: Mapeamento do fluxo de tratamento de dados bruto em formato DAG (Mermaid).
+  - **`dicionario_mega_planilha.md`**: Dicionário de dados da consolidação.

@@ -4,7 +4,7 @@ Dependências:
   Nenhuma (ponto de partida do pipeline MCO).
 
 Entradas:
-  data/01_raw/MCO_20240502_20240531.csv (ou similar definido em PARAMETROS.py)
+  CAMINHOS.FILE_MCO (MCO bruto, definido em PARAMETROS.py)
 
 Saídas:
   data/02_intermed/mco_linhas/<linha_id>/<tipo_dia>.csv

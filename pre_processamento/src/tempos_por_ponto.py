@@ -4,8 +4,8 @@ Dependências:
   distancia_entre_pontos.py
 
 Entradas:
-  data/01_raw/MCO_20240502_20240531.csv
-  data/02_intermed/linha_linha/distancias_pontos/<linha>.csv
+  CAMINHOS.FILE_MCO (MCO bruto, definido em PARAMETROS.py)
+  CAMINHOS.DIR_DISTANCIAS_PONTOS/<linha>.csv (Grafo de distâncias)
 
 Saídas:
   data/02_intermed/linha_linha/tempos_por_ponto/<linha>.csv

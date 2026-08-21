@@ -4,8 +4,8 @@ Dependências:
   Nenhuma script antecedente obrigatório, mas consome saídas de Map Matching (distancia_entre_pontos.py).
 
 Entradas:
-  data/01_raw/embarque_por_ped-siu-sublinha_*.csv (Estimativas de 1 dia típico por tipo de dia)
-  data/02_intermed/linha_linha/distancias_pontos/mapa_peds_<linha>.csv
+  CAMINHOS.DIR_ESTIMATIVAS/embarque_por_ped-siu-sublinha_*.csv (1 dia típico por tipo de dia)
+  CAMINHOS.DIR_DISTANCIAS_PONTOS/mapa_peds_<linha>.csv (Dicionário De/Para)
 
 Saídas:
   data/02_intermed/linha_linha/estimativas_linha/<linha>/<tipo_dia>.csv

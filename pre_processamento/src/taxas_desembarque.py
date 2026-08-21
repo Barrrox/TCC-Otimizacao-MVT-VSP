@@ -4,8 +4,8 @@ Dependências:
   Nenhuma script antecedente obrigatório, mas consome saídas de Map Matching (distancia_entre_pontos.py).
 
 Entradas:
-  data/02_intermed/sobe_desce_linha/<linha>.csv (Base histórica de Sobe/Desce)
-  data/02_intermed/linha_linha/distancias_pontos/mapa_peds_<linha>.csv
+  CAMINHOS.DIR_PEDS_LINHA/<linha>.csv (Base histórica de Sobe/Desce)
+  CAMINHOS.DIR_DISTANCIAS_PONTOS/mapa_peds_<linha>.csv (Dicionário De/Para)
 
 Saídas:
   data/02_intermed/linha_linha/taxas_desembarque/<linha>/<tipo_dia>.csv

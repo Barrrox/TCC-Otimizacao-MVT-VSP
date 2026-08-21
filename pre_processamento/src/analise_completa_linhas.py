@@ -4,13 +4,13 @@ Dependências:
   Nenhuma (script de análise global isolado).
 
 Entradas:
-  data/01_raw/MCO_20240502_20240531.csv
-  data/01_raw/ITINERARIO_LINHA.csv
-  data/01_raw/embarque_por_ped-siu-sublinha_*.csv
-  data/02_intermed/sobe_desce_linha/*.csv
+  CAMINHOS.FILE_MCO (MCO bruto)
+  CAMINHOS.INPUT_ITINERARIO (Geometria das rotas)
+  CAMINHOS.DIR_ESTIMATIVAS/embarque_por_ped-siu-sublinha_*.csv
+  CAMINHOS.DIR_PEDS_LINHA/*.csv (Base Sobe/Desce por linha)
 
 Saídas:
-  data/02_intermed/megadados_linhas.csv
+  CAMINHOS.FILE_MEGA_PLANILHA (megadados_linhas.csv)
 
 Schema da Saída:
   [Linha, Tipo, Tem_3_Dias_Tipicos, Qtd_Viagens_MCO, Taxa_Completude_MCO, Taxa_Correspondencia_Pontos, Fator_Pico, Score_Final_Qualidade, Motivo_Poda...]

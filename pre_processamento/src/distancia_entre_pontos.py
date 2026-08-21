@@ -4,8 +4,8 @@ Dependências:
   Nenhuma script antecedente (pode rodar de forma independente após download do geojson).
 
 Entradas:
-  data/01_raw/ITINERARIO_LINHA.csv (Geometria WKT das rotas reais)
-  data/02_intermed/sobe_desce_linha/<linha>.csv (Para extrair coordenadas lat/lon dos PEDs)
+  CAMINHOS.INPUT_ITINERARIO (Geometria WKT das rotas reais)
+  CAMINHOS.DIR_PEDS_LINHA/<linha>.csv (Coordenadas lat/lon dos PEDs)
 
 Saídas:
   data/02_intermed/linha_linha/distancias_pontos/<linha>.csv (Grafo de distâncias PED a PED)
