@@ -4,14 +4,14 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import sys
 sys.path.append("src")
-from PARAMETROS import LINHAS_ALVO
+from PARAMETROS import LINHAS_ALVO, CAMINHOS
 
-INPUT_DIR = "data/03_processed"
-OUTPUT_DIR = "output/heatmap"
+INPUT_DIR = CAMINHOS.DIR_EMBARQUES_RATEADOS
+OUTPUT_DIR = "output/heatmap_embarque"
 TIPOS_DIA = ["util", "sabado", "domingo"]
 
 def plot_heatmap(linha, tipo_dia):
-    file_path = os.path.join(INPUT_DIR, linha, f"{tipo_dia}_viagens.csv")
+    file_path = os.path.join(INPUT_DIR, linha, f"{tipo_dia}.csv")
     if not os.path.exists(file_path):
         return
 
@@ -33,10 +33,10 @@ def plot_heatmap(linha, tipo_dia):
     df["Seq_Ciclo"] = df.apply(calc_seq_ciclo, axis=1)
     
     # Agora gera um único Heatmap consolidado (Ida + Volta)
-    pivot = df.pivot_table(index="Seq_Ciclo", columns="Hora", values="Carga_Veiculo", aggfunc="mean").fillna(0)
+    pivot = df.pivot_table(index="Seq_Ciclo", columns="Hora", values="Embarques_Rateados", aggfunc="mean").fillna(0)
     
     plt.figure(figsize=(14, 8))
-    ax = sns.heatmap(pivot, cmap="YlOrRd", cbar_kws={'label': 'Carga Média'})
+    ax = sns.heatmap(pivot, cmap="YlOrRd", cbar_kws={'label': 'Embarque Médio'})
     
     # Marcar apenas o PC2 no eixo Y (ponto de virada entre Ida e Volta)
     if max_ida > 0 and max_ida < df["Seq_Ciclo"].max():
