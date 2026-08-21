@@ -160,14 +160,14 @@ def simular_viagem(viagem_row, df_est_rota, taxa_hora, taxa_dia, rota):
         else:
             embarques = 0.0
 
-        carga_atual += embarques
-
         # Taxa de desembarque: específica da hora, ou fallback do dia
         taxa = taxa_hora.get((hora, rota, seq),
                taxa_dia.get((rota, seq), 0.0))
 
         desembarques = carga_atual * taxa
         carga_atual  = max(0.0, carga_atual - desembarques)
+
+        carga_atual += embarques
 
         registros.append({
             "VIAGEM":             str(viagem_row["VIAGEM"]),
