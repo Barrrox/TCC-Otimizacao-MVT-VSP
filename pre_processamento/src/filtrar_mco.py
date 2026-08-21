@@ -10,9 +10,9 @@ Critério de viagem produtiva:
   - OCORRENCIA vazia (sem interrupção registrada)
 
 Tipo de dia mapeado conforme Anexo 01 do dicionário:
-  TIPO DIA = 1  → 'util'
+  TIPO DIA = 1  → 'domingo'
   TIPO DIA = 7  → 'sabado'
-  TIPO DIA = 8  → 'domingo'
+  TIPO DIA = 8  → 'util'
 
 Colunas retidas no intermediário:
   VIAGEM, LINHA, SUBLINHA, PC, SAIDA, CHEGADA,

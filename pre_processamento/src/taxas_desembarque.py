@@ -4,6 +4,7 @@ Aplica a lógica de média ponderada de desembarque.
 """
 
 import pandas as pd
+import numpy as np
 import os
 from PARAMETROS import CAMINHOS, LINHAS_ALVO
 
@@ -57,7 +58,11 @@ def calcular_taxas(df, tipo_dia, linha_id):
     
     # 4. Calcular a Taxa Final
     # Tratar divisão por zero usando numpy/pandas
-    agrupado['Taxa_Desembarque'] = (agrupado['Desembarque'] / agrupado['Saldo_Anterior']).fillna(0)
+    agrupado['Taxa_Desembarque'] = (
+        agrupado['Desembarque']
+        .div(agrupado['Saldo_Anterior'].replace(0, np.nan))
+        .fillna(0)
+    )
     
     # Arredondar para ficar apresentável (ex: 4 casas decimais)
     agrupado['Taxa_Desembarque'] = agrupado['Taxa_Desembarque'].round(4)
