@@ -2,46 +2,85 @@
 
 Este documento mapeia o fluxo de tratamento de dados bruto para o formato consumível pelo algoritmo NSGA-II. O objetivo é assegurar a integridade espacial, temporal e de demanda, eliminando inconsistências operacionais do mundo real.
 
-
-
 ## 1. Macro-Arquitetura do Pipeline
 
 O fluxo de dados é estruturado como um Grafo Acíclico Dirigido (DAG). O processamento é particionado em etapas sequenciais estritas.
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear"}} }%%
 flowchart TD
-    R1[Itinerário Bruto]
-    R2[MCO - Tempos Reais]
-    R3[Estimativas de Embarque]
-    R4[Pesquisa Sobe/Desce]
+    classDef raw      fill:#0d2137,stroke:#4a90d9,color:#cde8ff
+    classDef script   fill:#0d2b1a,stroke:#43a047,color:#c8f0c8
+    classDef intermed fill:#1e1035,stroke:#8e44ad,color:#ddb8f5
+    classDef final    fill:#002b1a,stroke:#00e676,color:#b9f6ca,stroke-width:3px
+
+    %% Fontes Brutas
+    R1(["Itinerario Bruto"]):::raw
+    R2(["MCO Bruto - 77 MB\nViagens despachadas - horario saida/chegada\ntotal de passageiros - PC - tipo de dia - veiculo"]):::raw
+    R3(["Estimativas de Embarque\nPrefeitura BH"]):::raw
+    R4(["Pesquisa Sobe/Desce\nSUMOB"]):::raw
+
+    %% Ramo 1: distancia_entre_pontos.py
+    S1a["Projecao UTM dos PEDs\nno tracado oficial da linha"]:::script
+    S1b["Aglutinacao de PEDs colidentes"]:::script
+    S1c["Calculo de distancia por trecho\ne geracao do Dicionario De/Para\n(distancia_entre_pontos.py)"]:::script
+    I1[("Distancias e De/Para\n02_intermed/distancias_pontos/")]:::intermed
+
+    %% Ramo 2: tempos_por_ponto.py
+    S2a["Filtra MCO: remove ociosas e trata virada de dia"]:::script
+    S2b["Calcula media de tempo total\npor rota e tipo de dia"]:::script
+    S2c["Rateio proporcional a distancia de cada trecho\n-> tempo em segundos por aresta\n(tempos_por_ponto.py)"]:::script
+    I2[("Tempos por Trecho\n02_intermed/tempos_por_ponto/")]:::intermed
+
+    %% Ramo 3: filtrar_mco.py
+    S3a["Filtra viagens produtivas\nPC em 1 ou 2 - sem ocorrencia - usuarios > 0"]:::script
+    S3b["Converte SAIDA em datetime completo\ne deriva coluna SENTIDO: Ida ou Volta"]:::script
+    S3c["Particiona por linha e tipo de dia\nordenado por SAIDA\n(filtrar_mco.py)"]:::script
+    I3[("MCO Filtrado\n02_intermed/mco_linhas/")]:::intermed
+
+    %% Ramo 4: taxas_desembarque.py
+    S4a["Aplica Dicionario De/Para\nnos PEDs da pesquisa Sobe/Desce"]:::script
+    S4b["Encadeia saldo por viagem individual\nData Pesquisa - Rota - Hora Viagem"]:::script
+    S4c["Taxa = Desembarque / Saldo_Anterior\npor PED e faixa horaria\n(taxas_desembarque.py)"]:::script
+    I4[("Taxas de Desembarque\n02_intermed/taxas_desembarque/")]:::intermed
+
+    %% Ramo 5: extrair_estimativas.py
+    S5a["Filtra linhas-alvo\nda base bruta"]:::script
+    S5b["Aplica De/Para topológico\nADR 0006"]:::script
+    S5c["Transfere embarques do Terminal\nFinal para a Origem (ADR 0017)\n(extrair_estimativas.py)"]:::script
+    I5[("Estimativas por Linha\n02_intermed/estimativas_linha/")]:::intermed
+
+    %% Integrador Final
+    D1["Simulador Viagem-a-Viagem\nRateio Proporcional MCO (ADR 0016)\nTrip Chaining (ADR 0014)\n(distribuicao_embarques.py)"]:::script
     
-    S1(Topologia: distancias)
-    S2(Temporal: tempos)
-    S3(Taxas: desembarque)
-    S4(Demanda: distribuicao)
-    
-    I1[(Distâncias & De/Para)]
-    I2[(Tempos Ponto a Ponto)]
-    I3[(Taxas de Desembarque)]
-    I4[(Matriz de Carga O-D)]
-    
-    R1 --> S1 --> I1
-    R2 --> S2
-    I1 --> S2 --> I2
-    
-    R4 --> S3 --> I3
-    
-    R3 --> S4
-    I1 --> S4
-    I3 --> S4
-    R2 --> S4
-    S4 --> I4
+    %% NSGA-II
+    NSGA[("Output Final (.csv)\nPara o NSGA-II\n03_processed/")]:::final
+
+    %% Fluxo
+    R1 --> S1a --> S1b --> S1c --> I1
+
+    R2 --> S2a
+    I1 --> S2a --> S2b --> S2c --> I2
+
+    R2 --> S3a --> S3b --> S3c --> I3
+
+    R4 --> S4a
+    I1 --> S4a --> S4b --> S4c --> I4
+
+    R3 --> S5a
+    I1 --> S5a --> S5b --> S5c --> I5
+
+    I3 --> D1
+    I4 --> D1
+    I5 --> D1
+
+    D1 --> NSGA
+    I1 -.->|distancias| NSGA
+    I2 -.->|tempos| NSGA
 ```
 
 > [!IMPORTANT]
-> A ordem de execução é fundamental. O módulo de demanda exige a topologia tratada (Dicionário De/Para) para conservar passageiros de pontos aglutinados.
-
-
+> A ordem de execução é fundamental. O módulo de demanda exige a topologia tratada (Dicionário De/Para) para conservar passageiros de pontos aglutinados e manter a coerência nas chaves.
 
 ## 2. Ciclo de Vida da Topologia Espacial
 
@@ -52,15 +91,10 @@ Transformação de coordenadas geográficas puras em um grafo unidirecional de d
 
 | Entrada | Tipo | Caminho |
 | :--- | :--- | :--- |
-| **Itinerário** | Base Bruta | [itinerario.csv](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/01_raw/Itinerario/20260504_itinerario_transp_coletivo.csv) |
-| **Sobe/Desce** | Intermediária | [data/02_intermed/geral/sobe_desce_linha/](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/02_intermed/geral/sobe_desce_linha/) |
+| **Itinerário** | Base Bruta | `data/01_raw/Itinerario/20260504_itinerario_transp_coletivo.csv` |
+| **Sobe/Desce** | Intermediária | `data/02_intermed/geral/sobe_desce_linha/` |
 
 **Objetivo:** Projetar as coordenadas GPS no traçado oficial da linha utilizando conversão UTM (SIRGAS 2000), calcular a métrica de distância sequencial e mapear PEDs colidentes para aglutinação.
-
-**Execução:**
-```bash
-python src/distancia_entre_pontos.py
-```
 
 <details>
 <summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
@@ -74,8 +108,6 @@ python src/distancia_entre_pontos.py
 
 **Saída:** `data/02_intermed/linha_linha/distancias_pontos/{linha}.csv`
 
-
-
 ## 3. Ciclo de Vida da Dinâmica de Veículos
 
 Transformação de registros operacionais em tempos de viagem por aresta do grafo.
@@ -85,15 +117,10 @@ Transformação de registros operacionais em tempos de viagem por aresta do graf
 
 | Entrada | Tipo | Caminho |
 | :--- | :--- | :--- |
-| **MCO** | Base Bruta | [mco-09-2025.csv](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/01_raw/MatrizConsolidadaOperacional/CONVENCIONAL/mco-09-2025.csv) |
-| **Topologia** | Intermediária | [data/02_intermed/linha_linha/distancias_pontos/](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/02_intermed/linha_linha/distancias_pontos/) |
+| **MCO** | Base Bruta | `data/01_raw/MatrizConsolidadaOperacional/CONVENCIONAL/mco-09-2025.csv` |
+| **Topologia** | Intermediária | `data/02_intermed/linha_linha/distancias_pontos/` |
 
 **Objetivo:** Abandonar tabelas planejadas teóricas e extrair a velocidade real do tráfego. O tempo total médio das viagens produtivas é rateado pelo comprimento do trecho físico.
-
-**Execução:**
-```bash
-python src/tempos_por_ponto.py
-```
 
 <details>
 <summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
@@ -106,8 +133,6 @@ python src/tempos_por_ponto.py
 
 **Saída:** `data/02_intermed/linha_linha/tempos_por_ponto/{linha}.csv`
 
-
-
 ## 4. Ciclo de Vida da Demanda (Carga O-D)
 
 Sintetização das matrizes de embarque/desembarque horário para o veículo virtual.
@@ -115,29 +140,24 @@ Sintetização das matrizes de embarque/desembarque horário para o veículo vir
 ### 4.1. Taxas de Desembarque Históricas
 **Script:** `src/taxas_desembarque.py`
 
-| Entrada | Tipo | Caminho |
-| :--- | :--- | :--- |
-| **Sobe/Desce** | Intermediária | [data/02_intermed/geral/sobe_desce_linha/](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/02_intermed/geral/sobe_desce_linha/) |
-| **De/Para** | Mapa | [mapa_peds](file:///C:/Users/mathe/OneDrive%20-%20UNIOESTE/TCC/_Implementacao/pre_processamento/data/02_intermed/linha_linha/distancias_pontos/) |
-
-**Objetivo:** Definir o percentual de passageiros que descem do ônibus em cada parada para cada faixa de horário, baseando-se no histórico.
+**Objetivo:** Definir o percentual de passageiros que descem do ônibus em cada parada para cada faixa de horário, baseando-se no histórico, pós-aplicação do mapa topológico De/Para.
 
 ### 4.2. Extração de Estimativas
 **Script:** `src/extrair_estimativas.py`
-Filtra as planilhas brutas de estimativa da Prefeitura (todas as linhas) retendo apenas as rotas-alvo. Aglutina colunas horárias (0-23) aplicando o mapa `De/Para`.
+
+Filtra as planilhas brutas de estimativa da Prefeitura. Aplica o mapa `De/Para` topológico e implementa a regra de Trip Chaining (ADR 0017) transferindo embarques registrados no PED final para o PED de origem, evitando falsos repiques de lotação.
 
 ### 4.3. Simulação de Distribuição Ponto a Ponto (Ancorada no MCO)
 **Script:** `src/distribuicao_embarques.py`
 
-**Objetivo:** Distribuir os embarques estimados da Prefeitura (que têm granularidade horária) entre as viagens exatas do MCO, gerando a lotação física de cada veículo individual despachado.
+**Objetivo:** Distribuir os embarques estimados da Prefeitura entre as viagens exatas do MCO, gerando a lotação física de cada veículo individual despachado.
 
 <details>
 <summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
 
-- **ADR 0016:** Os embarques da hora são divididos proporcionalmente entre as viagens daquela mesma hora utilizando a catraca real (`TOTAL USUARIOS`) do MCO como peso.
-- O cálculo inclui um multiplicador (`n_dias`) para normalizar o volume de um mês do MCO com o único "dia típico" fornecido pelas estimativas.
-- Se o histórico do Sobe/Desce não possuir a taxa de desembarque exata para a hora `H`, o algoritmo engatilha um *fallback* para a média diária daquele respectivo Ponto.
-- O ônibus é obrigatoriamente esvaziado no PC (`carga_atual = 0` no início de cada viagem). Ninguém "vira" a viagem.
+- **ADR 0016:** Os embarques da hora são rateados proporcionalmente entre as viagens daquela hora utilizando a catraca real (`TOTAL USUARIOS`) como peso.
+- Se o histórico do Sobe/Desce não possuir a taxa exata para a hora `H`, engatilha *fallback* para a média diária do PED.
+- O ônibus é obrigatoriamente esvaziado no PC (`carga_atual = 0` no início de cada viagem). O último PED é forçado a ter taxa de desembarque de 100%. Ninguém "vira" a viagem (ADR 0014).
 - Intervenção algébrica para forçar a premissa de `Carga >= 0` em todos os nós.
 </details>
 
