@@ -21,6 +21,8 @@ class CaminhosGlobais:
     DIR_PEDS_LINHA: str = "data/02_intermed/geral/sobe_desce_linha"
     DIR_DISTANCIAS_PONTOS: str = "data/02_intermed/linha_linha/distancias_pontos"
     DIR_TEMPOS_PONTOS: str = "data/02_intermed/linha_linha/tempos_por_ponto"
+    DIR_HEADWAYS: str = "data/02_intermed/linha_linha/headways"
+    DIR_EMBARQUES_RATEADOS: str = "data/02_intermed/linha_linha/embarques_rateados"
     FILE_MEGA_PLANILHA: str = "data/02_intermed/geral/megadados_linhas.csv"
     
 CAMINHOS = CaminhosGlobais()
