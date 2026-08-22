@@ -50,6 +50,11 @@ flowchart TD
     S5c["Transfere embarques do Terminal\nFinal para a Origem (ADR 0017)\n(extrair_estimativas.py)"]:::script
     I5[("Estimativas por Linha\n02_intermed/estimativas_linha/")]:::intermed
 
+    %% Ramo 6: calcular_headways.py
+    S6a["Filtra viagens produtivas de dias úteis"]:::script
+    S6b["Parea PC1 e PC2 em Ciclos\n(calcular_headways.py)"]:::script
+    I6[("Headways\n02_intermed/headways/")]:::intermed
+
     %% Integrador Final
     D1["Rateio Proporcional MCO (ADR 0016)\nTrip Chaining (ADR 0014)\n(distribuicao_embarques.py)"]:::script
     
@@ -70,6 +75,8 @@ flowchart TD
     R3 --> S5a
     I1 --> S5a --> S5b --> S5c --> I5
 
+    R2 --> S6a --> S6b --> I6
+
     I3 --> D1
     I5 --> D1
 
@@ -77,6 +84,7 @@ flowchart TD
     I4 -.->|taxas| NSGA
     I1 -.->|distancias| NSGA
     I2 -.->|tempos| NSGA
+    I6 -.->|headways| NSGA
 ```
 
 > [!IMPORTANT]
@@ -110,9 +118,9 @@ Transformação de coordenadas geográficas puras em um grafo unidirecional de d
 
 ## 3. Ciclo de Vida da Dinâmica de Veículos
 
-Transformação de registros operacionais em tempos de viagem por aresta do grafo.
+Transformação de registros operacionais em tempos de viagem por aresta do grafo e intervalos de atendimento.
 
-### Rateio de Tempo Real por Ponto
+### 3.1. Rateio de Tempo Real por Ponto
 **Script:** `src/tempos_por_ponto.py`
 
 | Entrada | Tipo | Caminho |
@@ -132,6 +140,27 @@ Transformação de registros operacionais em tempos de viagem por aresta do graf
 </details>
 
 **Saída:** `data/02_intermed/linha_linha/tempos_por_ponto/{linha}.csv`
+
+### 3.2. Cálculo de Headways
+**Script:** `src/calcular_headways.py`
+
+| Entrada | Tipo | Caminho |
+| :--- | :--- | :--- |
+| **MCO** | Base Bruta | `data/01_raw/MatrizConsolidadaOperacional/CONVENCIONAL/mco-09-2025.csv` |
+
+**Objetivo:** Medir o intervalo de tempo (headway) percebido pelos passageiros no início de cada ciclo (Saída do PC1) para alimentar a otimização do NSGA-II.
+
+<details>
+<summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
+
+- Foco exclusivo em Dias Úteis (ADR 0015).
+- Descarte de viagens com `OCORRENCIA` preenchida ou vazias (`TOTAL USUARIOS = 0`).
+- Viagens de PC=1 (Ida) e PC=2 (Volta) são ordenadas cronologicamente e pareadas para formar ciclos indivisíveis.
+- O headway é calculado unicamente pela diferença de tempo entre as saídas consecutivas do PC1.
+- Viradas de meia-noite são corrigidas para manter a continuidade cronológica.
+</details>
+
+**Saída:** `data/02_intermed/linha_linha/headways/{linha}.csv`
 
 ## 4. Ciclo de Vida da Demanda (Carga O-D)
 
