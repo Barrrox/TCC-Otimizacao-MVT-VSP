@@ -1,0 +1,30 @@
+{
+    "BRT ARTICULADO": {
+        "area_util_media": 15.6383,
+        "moda_assentos": 42.0,
+        "densidade_legal": 5,
+        "capacidade_passageiros_pe": 78,
+        "lotacao_maxima": 120.0
+    },
+    "BRT PADRON": {
+        "area_util_media": 9.8779,
+        "moda_assentos": 26.0,
+        "densidade_legal": 5,
+        "capacidade_passageiros_pe": 49,
+        "lotacao_maxima": 75.0
+    },
+    "CONVENCIONAL": {
+        "area_util_media": 6.749,
+        "moda_assentos": 37.0,
+        "densidade_legal": 5,
+        "capacidade_passageiros_pe": 33,
+        "lotacao_maxima": 70.0
+    },
+    "MINIÔNIBUS": {
+        "area_util_media": 4.0097,
+        "moda_assentos": 18.0,
+        "densidade_legal": 4,
+        "capacidade_passageiros_pe": 16,
+        "lotacao_maxima": 34.0
+    }
+}
