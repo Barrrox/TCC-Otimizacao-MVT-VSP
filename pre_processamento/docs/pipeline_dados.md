@@ -19,6 +19,7 @@ flowchart TD
     R2(["MCO Bruto - 77 MB\nViagens despachadas - horario saida/chegada\ntotal de passageiros - PC - tipo de dia - veiculo"]):::raw
     R3(["Estimativas de Embarque\nPrefeitura BH"]):::raw
     R4(["Pesquisa Sobe/Desce\nSUMOB"]):::raw
+    R5(["Cadastro de Frota\nSUMOB"]):::raw
 
     %% Ramo 1: distancia_entre_pontos.py
     S1a["Projecao UTM dos PEDs\nno tracado oficial da linha"]:::script
@@ -55,6 +56,12 @@ flowchart TD
     S6b["Parea PC1 e PC2 em Ciclos\n(calcular_headways.py)"]:::script
     I6[("Headways\n02_intermed/headways/")]:::intermed
 
+    %% Ramo 7: gerar_parametros_frota.py
+    S7a["Filtra padroes validos (ABNT)\nremove outliers (area > 30, assentos < 5)"]:::script
+    S7b["Agrega area util (media)\ne assentos (moda)"]:::script
+    S7c["Calcula capacidade em pe\ne lotacao maxima\n(gerar_parametros_frota.py)"]:::script
+    I7[("Parametros Frota (JSON)\n02_intermed/geral/")]:::intermed
+
     %% Integrador Final
     D1["Rateio Proporcional MCO (ADR 0016)\nTrip Chaining (ADR 0014)\n(distribuicao_embarques.py)"]:::script
     
@@ -77,6 +84,8 @@ flowchart TD
 
     R2 --> S6a --> S6b --> I6
 
+    R5 --> S7a --> S7b --> S7c --> I7
+
     I3 --> D1
     I5 --> D1
 
@@ -85,6 +94,7 @@ flowchart TD
     I1 -.->|distancias| NSGA
     I2 -.->|tempos| NSGA
     I6 -.->|headways| NSGA
+    I7 -.->|capacidades| NSGA
 ```
 
 > [!IMPORTANT]
@@ -188,3 +198,27 @@ Filtra as planilhas brutas de estimativa da Prefeitura. Aplica o mapa `De/Para` 
 </details>
 
 **Saída Final:** `data/03_processed/{linha}/{tipo_dia}_viagens.csv` (a consolidar)
+
+## 5. Ciclo de Vida dos Parâmetros Físicos da Frota
+
+Consolidação das características técnicas (capacidade e lote) dos diferentes padrões de veículos urbanos para a simulação do NSGA-II.
+
+### 5.1. Extração de Capacidades
+**Script:** `src/gerar_parametros_frota.py`
+
+| Entrada | Tipo | Caminho |
+| :--- | :--- | :--- |
+| **Cadastro de Frota** | Base Bruta | `data/01_raw/Frota/cadastro_frota_abril_2025.xlsx` |
+
+**Objetivo:** Obter valores realistas de Área Útil (m²) e Assentos (moda) direto da base cadastral em operação real (SUMOB) e aplicar densidades legais (ABNT NBR 15570) para calcular as capacidades operacionais dinâmicas.
+
+<details>
+<summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
+
+- Apenas os 4 padrões regulamentados (Miniônibus, Convencional, BRT Padron e BRT Articulado) são mantidos. O padrão "86" é ignorado.
+- Remoção de linhas sem Área Útil reportada.
+- Remoção de *outliers* na malha fina (veículos cadastrados com erro de digitação: área > 30 m² ou assentos < 5).
+- Densidade legal definida estatisticamente via `PARAMETROS.py` (4 ou 5 passageiros por m² livre).
+</details>
+
+**Saída Final:** `data/02_intermed/geral/parametros_frota.json`

@@ -14,8 +14,8 @@ Para detalhes visuais do fluxo e da arquitetura do pipeline, consulte o diagrama
   - **`03_processed/`**: Saída final do pipeline. Tabelas consolidadas `.csv` (a serem recriadas) agregando embarques rateados e taxas de desembarque, prontas para ingestão no Simulador Genético NSGA-II (responsável por simular a carga em tempo real).
 
 - **`src/`**: Diretório exclusivo para código fonte Python.
-  - **`PARAMETROS.py`**: Definição das constantes globais, caminhos de sistema e da lista de sublinhas ativas do projeto (`LINHAS_ALVO`).
-  - **Scripts de Processamento**: (ex: `analise_completa_linhas.py`, `taxas_desembarque.py`, `distancia_entre_pontos.py`, `calcular_headways.py`) — Projetados em padrão DAG modular (ordem lógica de execução explícita nos docstrings).
+  - **`PARAMETROS.py`**: Definição das constantes globais, caminhos de sistema, parâmetros de frota e custos, e lista de sublinhas ativas (`LINHAS_ALVO`).
+  - **Scripts de Processamento**: (ex: `gerar_parametros_frota.py`, `analise_completa_linhas.py`, `taxas_desembarque.py`, `distancia_entre_pontos.py`, `calcular_headways.py`) — Projetados em padrão DAG modular (ordem lógica de execução explícita nos docstrings).
   - **`plots/`**: Scripts dedicados a extrair perfis e gráficos analíticos sobre os dados pós-processamento.
   - **`old/`**: Arquivos antigos ou rotinas de exploração prévia.
 
