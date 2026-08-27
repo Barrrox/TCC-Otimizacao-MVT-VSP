@@ -16,7 +16,7 @@ Para detalhes visuais do fluxo e da arquitetura do pipeline, consulte o diagrama
 - **`src/`**: Diretório exclusivo para código fonte Python.
   - **`PARAMETROS.py`**: Definição das constantes globais, caminhos de sistema, parâmetros de frota e custos, e lista de sublinhas ativas (`LINHAS_ALVO`).
   - **Scripts de Processamento**: (ex: `gerar_parametros_frota.py`, `analise_completa_linhas.py`, `taxas_desembarque.py`, `distancia_entre_pontos.py`, `calcular_headways.py`) — Projetados em padrão DAG modular (ordem lógica de execução explícita nos docstrings).
-  - **`plots/`**: Scripts dedicados a extrair perfis e gráficos analíticos sobre os dados pós-processamento.
+  - **`plots/`**: Scripts dedicados a extrair perfis e gráficos analíticos sobre os dados pós-processamento (ex: `plot_taxa_desembarque.py`).
   - **`old/`**: Arquivos antigos ou rotinas de exploração prévia.
 
 - **`docs/`**: Documentação de apoio.

@@ -42,7 +42,8 @@ flowchart TD
     %% Ramo 4: taxas_desembarque.py
     S4a["Aplica Dicionario De/Para\nnos PEDs da pesquisa Sobe/Desce"]:::script
     S4b["Encadeia saldo por viagem individual\nData Pesquisa - Rota - Hora Viagem"]:::script
-    S4c["Taxa = Desembarque / Saldo_Anterior\npor PED e faixa horaria\n(taxas_desembarque.py)"]:::script
+    S4c["Agregaçao via Janela Deslizante\n(Rolling Window - ADR 0019)"]:::script
+    S4d["Taxa = Desembarque / Saldo_Anterior\n(taxas_desembarque.py)"]:::script
     I4[("Taxas de Desembarque\n02_intermed/taxas_desembarque/")]:::intermed
 
     %% Ramo 5: extrair_estimativas.py
@@ -77,7 +78,7 @@ flowchart TD
     R2 --> S3a --> S3b --> S3c --> I3
 
     R4 --> S4a
-    I1 --> S4a --> S4b --> S4c --> I4
+    I1 --> S4a --> S4b --> S4c --> S4d --> I4
 
     R3 --> S5a
     I1 --> S5a --> S5b --> S5c --> I5
@@ -180,6 +181,12 @@ Sintetização das matrizes de embarque/desembarque horário para o veículo vir
 **Script:** `src/taxas_desembarque.py`
 
 **Objetivo:** Definir o percentual de passageiros que descem do ônibus em cada parada para cada faixa de horário, baseando-se no histórico, pós-aplicação do mapa topológico De/Para.
+
+<details>
+<summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
+
+- **ADR 0019:** Agrupamento via *Rolling Window* (Janela Deslizante). Para resolver o problema de esparsidade de dados (Data Sparsity) da base amostral de 2018 e ainda permitir o cruzamento com o tempo de despacho exato do MCO, as taxas não são calculadas para a "hora cheia" isolada. O cálculo varre o dia a cada 10 minutos (passo), buscando passageiros em uma janela centralizada de 60 minutos (tamanho).
+</details>
 
 ### 4.2. Extração de Estimativas
 **Script:** `src/extrair_estimativas.py`

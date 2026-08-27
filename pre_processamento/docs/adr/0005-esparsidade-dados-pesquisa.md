@@ -1,7 +1,7 @@
 # ADR 0005: Esparsidade e Singularidade Temporal dos Dados de Pesquisa (Embarque/Desembarque)
 
 ## Status
-Resolvido Definitivamente (via ADRs 0015 e 0016)
+Resolvido Definitivamente (via ADRs 0015, 0016 e 0019)
 
 ## Contexto
 Durante a implementação do agrupamento granular de taxas de desembarque por `Hora Viagem` (para as linhas selecionadas no ADR 0001), identificou-se que a base de dados bruta da SUMOB ("Sobe/Desce" - Pesquisa de Embarque e Desembarque) possui uma esparsidade temporal severa. Ao inspecionar os dados de horários específicos (ex: viagem das 07:59 da linha 4802A_05), verificou-se que esses horários contam com observações referentes a **um único dia do ano** (ex: um único dia útil, um único sábado, um único domingo observados). 
@@ -16,5 +16,5 @@ O impacto da singularidade temporal nos dados exige alinhamento com a banca aval
 3. **Agrupamento por Faixas Horárias (Clustering):** Agrupar as viagens por períodos do dia (ex: Pico Manhã 06:00-08:59, Vale, Pico Tarde). Isso agrega mais amostras (viagens adjacentes) para compor a taxa, diluindo erros e mantendo certa fidelidade temporal, sendo um meio-termo matemático viável.
 
 ## Consequências
-- A continuidade do pipeline de modelagem e consumo das "taxas de desembarque" no simulador aguardará a diretriz da banca.
-- Caso a banca decida pelas opções 2 ou 3, o módulo de pré-processamento `src/taxas_desembarque.py` deverá ser refatorado para implementar as lógicas de médias agregadas ou criação de "bins" horários.
+- A diretriz adotada acabou sendo a **Opção 3** (agrupamento por faixas temporais estendidas), implementada e formalizada oficialmente através do **ADR 0019 (Janela Deslizante)**, que calcula a taxa em bins de 10 minutos utilizando uma amostra móvel de 1 hora.
+- O script `src/taxas_desembarque.py` foi devidamente refatorado para esta nova lógica.

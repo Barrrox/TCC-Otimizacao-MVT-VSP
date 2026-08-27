@@ -11,7 +11,7 @@ Saídas:
   data/02_intermed/linha_linha/taxas_desembarque/<linha>/<tipo_dia>.csv
 
 Schema da Saída:
-  [Hora Viagem, Rota, Sequencia do PED, Endereco do PED, Taxa_Desembarque, Desembarque, Saldo_Anterior]
+  [Faixa_Horaria, Rota, Sequencia do PED, Endereco do PED, Taxa_Desembarque, Desembarque, Saldo_Anterior]
 
 Filtros/Premissas:
   - Consome dicionário "De/Para" de PEDs (Map Matching)
@@ -68,12 +68,56 @@ def calcular_taxas(df, tipo_dia, linha_id):
     # 2. Criar coluna 'Saldo_Anterior' isolando cada viagem exata
     df['Saldo_Anterior'] = df.groupby(['Data Pesquisa', 'Rota', 'Hora Viagem'])['Saldo'].shift(1).fillna(0)
     
-    # 3. Agrupar por 'Hora Viagem', 'Rota' e 'Sequencia do PED'
-    agrupado = df.groupby(['Hora Viagem', 'Rota', 'Sequencia do PED']).agg({
-        'Desembarque': 'sum',
-        'Saldo_Anterior': 'sum',
-        'Endereco do PED': 'first'  # Pega o nome do endereço para referência
-    }).reset_index()
+    # Converter 'Hora Viagem' para minutos absolutos
+    def parse_time(time_str):
+        parts = str(time_str).strip().split(':')
+        if len(parts) >= 2:
+            return int(parts[0]) * 60 + int(parts[1])
+        return 0
+        
+    df['Minuto_Absoluto'] = df['Hora Viagem'].apply(parse_time)
+    
+    from PARAMETROS import TAXA_PASSO_MINUTOS, TAXA_JANELA_MINUTOS
+    passo = TAXA_PASSO_MINUTOS
+    janela = TAXA_JANELA_MINUTOS
+    
+    resultados_janelas = []
+    min_time = int(df['Minuto_Absoluto'].min())
+    max_time = int(df['Minuto_Absoluto'].max())
+    
+    start_key = (min_time // passo) * passo
+    end_key = (max_time // passo) * passo + passo
+    
+    for key_min in range(start_key, end_key + 1, passo):
+        # Limites da janela (centrada)
+        lim_inf = key_min - (janela / 2)
+        lim_sup = key_min + (janela / 2)
+        
+        # Filtra viagens que caem nessa janela
+        df_janela = df[(df['Minuto_Absoluto'] >= lim_inf) & (df['Minuto_Absoluto'] <= lim_sup)]
+        
+        if df_janela.empty:
+            continue
+            
+        # Agrupa por Rota e Sequencia do PED (somando passageiros para compor a taxa ponderada)
+        agrupado_janela = df_janela.groupby(['Rota', 'Sequencia do PED']).agg({
+            'Desembarque': 'sum',
+            'Saldo_Anterior': 'sum',
+            'Endereco do PED': 'first'
+        }).reset_index()
+        
+        # Formata a chave para HH:MM
+        hh = f"{key_min // 60:02d}"
+        mm = f"{key_min % 60:02d}"
+        agrupado_janela['Faixa_Horaria'] = f"{hh}:{mm}"
+        
+        resultados_janelas.append(agrupado_janela)
+        
+    if not resultados_janelas:
+        print(f"  [{linha_id} - {tipo_dia}] -> Sem dados após aplicar janelas.")
+        return
+        
+    agrupado = pd.concat(resultados_janelas, ignore_index=True)
     
     # 4. Calcular a Taxa Final
     # Tratar divisão por zero usando numpy/pandas
@@ -94,7 +138,7 @@ def calcular_taxas(df, tipo_dia, linha_id):
     os.makedirs(out_dir, exist_ok=True)
     
     out_file = os.path.join(out_dir, f'{tipo_dia}.csv')
-    cols_out = ['Hora Viagem', 'Rota', 'Sequencia do PED', 'Endereco do PED', 'Taxa_Desembarque', 'Desembarque', 'Saldo_Anterior']
+    cols_out = ['Faixa_Horaria', 'Rota', 'Sequencia do PED', 'Endereco do PED', 'Taxa_Desembarque', 'Desembarque', 'Saldo_Anterior']
     agrupado[cols_out].to_csv(out_file, sep=';', index=False, encoding='utf-8-sig')
     
     print(f"  [{linha_id} - {tipo_dia}] -> Salvo com {len(agrupado)} pontos.")

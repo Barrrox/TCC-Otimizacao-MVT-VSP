@@ -27,6 +27,10 @@ class CaminhosGlobais:
     
 CAMINHOS = CaminhosGlobais()
 
+# Configuração da Janela Deslizante (Rolling Window) para Taxas Históricas
+TAXA_PASSO_MINUTOS = 10   # Granularidade da saída (ex: 07:00, 07:10, 07:20)
+TAXA_JANELA_MINUTOS = 60  # Tamanho da janela de busca centrada (ex: ±30 minutos)
+
 
 # =============================================================================
 # --- Parâmetros Físicos da Frota ---
