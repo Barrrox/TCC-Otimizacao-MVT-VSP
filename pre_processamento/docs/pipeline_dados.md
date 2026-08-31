@@ -70,9 +70,10 @@ flowchart TD
 
     %% Integrador Final
     D1["Rateio Proporcional MCO (ADR 0016)\nTrip Chaining (ADR 0014)\n(distribuicao_embarques.py)"]:::script
+    D2["Montagem da Estrutura de Entrada\n(montar_estrutura_entrada.py)"]:::script
     
     %% NSGA-II
-    NSGA[("Output Final (.csv)\nPara o NSGA-II\n03_processed/")]:::final
+    NSGA[("Output Final (.pkl)\nPara o NSGA-II\n03_processed/estrutura_nsga2.pkl")]:::final
 
     %% Fluxo
     R1 --> S1a --> S1b --> S1c --> I1
@@ -97,13 +98,15 @@ flowchart TD
     I3 --> D1
     I5 --> D1
 
-    D1 --> NSGA
-    I4 -.->|taxas| NSGA
-    I1 -.->|distancias| NSGA
-    I2 -.->|tempos| NSGA
-    I6 -.->|headways| NSGA
-    I7 -.->|capacidades| NSGA
-    I8 -.->|CV_km| NSGA
+    D1 --> D2
+    I4 -.->|taxas| D2
+    I1 -.->|distancias| D2
+    I2 -.->|tempos| D2
+    I6 -.->|headways| D2
+    I7 -.->|capacidades| D2
+    I8 -.->|CV_km| D2
+    
+    D2 --> NSGA
 ```
 
 > [!IMPORTANT]
@@ -212,7 +215,14 @@ Filtra as planilhas brutas de estimativa da Prefeitura. Aplica o mapa `De/Para` 
 - **ADR 0016:** Os embarques da hora são rateados proporcionalmente entre as viagens daquela hora utilizando a catraca real (`TOTAL USUARIOS`) como peso.
 </details>
 
-**Saída Final:** `data/03_processed/{linha}/{tipo_dia}_viagens.csv` (a consolidar)
+**Saída:** `data/02_intermed/linha_linha/embarques_rateados/{linha}/{tipo_dia}.csv`
+
+### 4.4. Montagem da Estrutura de Entrada
+**Script:** `src/montar_estrutura_entrada.py`
+
+**Objetivo:** Consolidar todos os outputs intermediários (embarques rateados, taxas históricas, distâncias, tempos, headways, parâmetros de frota e custos) em uma única estrutura otimizada (`.pkl`) para rápido consumo em memória pelo NSGA-II.
+
+**Saída Final:** `data/03_processed/estrutura_nsga2.pkl`
 
 ## 5. Ciclo de Vida dos Parâmetros Físicos da Frota
 

@@ -1,5 +1,6 @@
 {
-  "mini": {
+  "MINIÔNIBUS": {
+    "tipo_interno": "mini",
     "CMB": 1.725,
     "CLB": 0.050025,
     "CAR": 0.0324,
@@ -8,7 +9,8 @@
     "CAB": 0.027247,
     "CV_km": 2.203669
   },
-  "basico": {
+  "CONVENCIONAL": {
+    "tipo_interno": "basico",
     "CMB": 2.28393,
     "CLB": 0.066234,
     "CAR": 0.05346,
@@ -17,7 +19,8 @@
     "CAB": 0.027247,
     "CV_km": 2.982854
   },
-  "padron": {
+  "BRT PADRON": {
+    "tipo_interno": "padron",
     "CMB": 2.777628,
     "CLB": 0.080551,
     "CAR": 0.065016,
@@ -26,7 +29,8 @@
     "CAB": 0.027247,
     "CV_km": 3.626705
   },
-  "articulado": {
+  "BRT ARTICULADO": {
+    "tipo_interno": "articulado",
     "CMB": 4.01418,
     "CLB": 0.116411,
     "CAR": 0.09396,

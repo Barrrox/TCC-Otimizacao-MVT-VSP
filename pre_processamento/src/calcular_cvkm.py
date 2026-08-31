@@ -60,6 +60,16 @@ PRECO_DIESEL_POR_TIPO: dict[str, float] = {
 
 TIPOS = ["mini", "basico", "padron", "articulado"]
 
+# Mapeamento nome interno → nome ABNT (NBR 15570).
+# Garante que cvkm_por_tipo.json use a mesma nomenclatura do avaliador NSGA-II
+# e de parametros_frota.json. ADR: decisão registrada em ADR 0020.
+NOME_ABNT: dict[str, str] = {
+    "mini":       "MINI\u00d4NIBUS",      # MINIÔNIBUS
+    "basico":     "CONVENCIONAL",
+    "padron":     "BRT PADRON",
+    "articulado": "BRT ARTICULADO",
+}
+
 
 # ---------------------------------------------------------------------------
 # Funções de cálculo por componente
@@ -96,7 +106,13 @@ def calcular_cpa_km(tipo: str) -> float:
 # ---------------------------------------------------------------------------
 
 def calcular_cvkm_todos() -> dict:
-    """Retorna dict com componentes e CV_km total por tipo."""
+    """
+    Retorna dict com componentes e CV_km total por tipo.
+
+    Chaves do dicionário de saída são os nomes ABNT (NBR 15570), alinhados com
+    parametros_frota.json e com o avaliador NSGA-II. O nome interno é preservado
+    no campo 'tipo_interno' para rastreabilidade.
+    """
     resultado = {}
     for tipo in TIPOS:
         cmb    = calcular_cmb(tipo)
@@ -107,7 +123,9 @@ def calcular_cvkm_todos() -> dict:
         cab    = CAB
         cv_km  = cmb + clb + car + crd + cpa_km + cab
 
-        resultado[tipo] = {
+        nome = NOME_ABNT[tipo]  # chave canônica ABNT
+        resultado[nome] = {
+            "tipo_interno": tipo,          # rastreabilidade: mini/basico/padron/articulado
             "CMB":    round(cmb,    6),
             "CLB":    round(clb,    6),
             "CAR":    round(car,    6),
@@ -125,10 +143,11 @@ def calcular_cvkm_todos() -> dict:
 
 def imprimir_tabela(dados: dict) -> None:
     componentes = ["CMB", "CLB", "CAR", "CRD", "CPA_km", "CAB", "CV_km"]
-    col_w = 12
+    nomes_abnt = list(dados.keys())   # MINIÔNIBUS, CONVENCIONAL, BRT PADRON, BRT ARTICULADO
+    col_w = 14
 
-    # Cabeçalho
-    header = f"{'Componente':<10}" + "".join(f"{t:>{col_w}}" for t in TIPOS)
+    # Cabeçalho (nomes ABNT abreviados para caber na tabela)
+    header = f"{'Componente':<10}" + "".join(f"{n:>{col_w}}" for n in nomes_abnt)
     separador = "-" * len(header)
     print("\n=== CV_km por Tipo de Veículo (R$/km) ===")
     print(separador)
@@ -139,14 +158,14 @@ def imprimir_tabela(dados: dict) -> None:
         if comp == "CV_km":
             print(separador)
         linha = f"{comp:<10}"
-        for tipo in TIPOS:
-            val = dados[tipo][comp]
+        for nome in nomes_abnt:
+            val = dados[nome][comp]
             linha += f"{val:>{col_w}.4f}"
         print(linha)
 
     print(separador)
     print(f"\nCAB global = R$ {CAB:.6f}/km  (R$ {CAB_ANUAL_TOTAL:,.2f} / {PROD_KM_ANUAL_CONV:,.2f} km/ano)")
-    print(f"Tipos de veículo: {TIPOS}")
+    print(f"Chaves ABNT: {nomes_abnt}")
     print()
 
 
