@@ -11,6 +11,7 @@ Fontes consumidas (data/02_intermed/)
     linha_linha/taxas_desembarque/{linha}/util.csv
     linha_linha/tempos_por_ponto/{linha}.csv   ← superset de distancias_pontos
     geral/cvkm_por_tipo.json
+    geral/parametros_frota.json
 
 Saída
 -----
@@ -18,15 +19,19 @@ Saída
 
 Hierarquia Python gerada
 ------------------------
-    estrutura: dict = {
-        'util': {
-            '638_01':   LinhaData,
-            '4802A_05': LinhaData,
-            '3030_01':  LinhaData,
-            '8350_02':  LinhaData,
+    estrutura_final: dict = {
+        'dias': {
+            'util': {
+                '638_01':   LinhaData,
+                '4802A_05': LinhaData,
+                ...
+            }
+        },
+        'parametros_frota': {
+            'MINIÔNIBUS': { ... },
+            'CONVENCIONAL': { ... },
+            ...
         }
-        # 'sabado': { ... }   -- excluídos; ADR 0015: esparsidade ~95% domingos
-        # 'domingo': { ... }  -- excluídos
     }
 
 ADRs referenciados
@@ -553,13 +558,18 @@ def main() -> None:
         cvkm = json.load(f)
     log.info(f"CV_km carregado: { {k: v['CV_km'] for k, v in cvkm.items()} }")
 
-    estrutura: dict = {}
+    FROTA_PATH = os.path.join(_base, "data", "02_intermed", "geral", "parametros_frota.json")
+    with open(FROTA_PATH, encoding="utf-8") as f:
+        frota = json.load(f)
+    log.info("Parâmetros de frota carregados.")
+
+    estrutura_dias: dict = {}
     for tipo_dia in DIAS_ATIVOS:
         log.info(f"\nMontando tipo_dia='{tipo_dia}'...")
-        estrutura[tipo_dia] = {}
+        estrutura_dias[tipo_dia] = {}
         for linha in LINHAS_ALVO:
             try:
-                estrutura[tipo_dia][linha] = montar_linha(
+                estrutura_dias[tipo_dia][linha] = montar_linha(
                     linha=linha,
                     base_intermed=BASE_INTERMED,
                     cvkm=cvkm,
@@ -571,11 +581,16 @@ def main() -> None:
                 log.error(f"  ERRO ao processar linha [{linha}]: {exc}")
                 raise
 
-    _validar_e_relatar(estrutura)
+    _validar_e_relatar(estrutura_dias)
+
+    estrutura_final = {
+        "dias": estrutura_dias,
+        "parametros_frota": frota
+    }
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "wb") as f:
-        pickle.dump(estrutura, f, protocol=pickle.HIGHEST_PROTOCOL)
+        pickle.dump(estrutura_final, f, protocol=pickle.HIGHEST_PROTOCOL)
 
     kb = os.path.getsize(OUTPUT_PATH) / 1024
     log.info(f"\n✓ Arquivo salvo: {OUTPUT_PATH}  ({kb:.1f} KB)")
