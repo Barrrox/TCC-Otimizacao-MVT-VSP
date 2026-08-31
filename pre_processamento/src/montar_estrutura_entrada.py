@@ -35,8 +35,7 @@ ADRs referenciados
     - Nomenclatura ABNT em custo_por_tipo (MINIÔNIBUS, CONVENCIONAL, BRT PADRON, BRT ARTICULADO)
     - Linhas circulares (638_01, 3030_01): tabela_mestre contém apenas PEDs_Ida
     - Último PED de cada sentido: taxa_desembarque=1.0 (ônibus esvazia no terminal)
-    - cvkm_por_tipo.json usa chaves internas (mini/basico/padron/articulado);
-      renomear para ABNT no JSON é backlog pendente
+    - cvkm_por_tipo.json usa chaves ABNT nativamente (calcular_cvkm.py atualizado)
 """
 
 from __future__ import annotations
@@ -393,11 +392,10 @@ def montar_linha(linha: str, base_intermed: str, cvkm: dict) -> LinhaData:
 
     # [1.5] Custo por tipo — pré-calculado, constante para todos os ciclos
     # CustoTotal[tipo] = CV_km[tipo] × dist_total_linha_m / 1000
+    # cvkm.keys() já são nomes ABNT desde a atualização de calcular_cvkm.py (ADR 0020)
     custo_por_tipo: dict[str, float] = {
-        MAPA_CVKM_PARA_ABNT[tk]: round(
-            cvkm[tk]["CV_km"] * dist_total_linha_m / 1000.0, 4
-        )
-        for tk in MAPA_CVKM_PARA_ABNT
+        nome_abnt: round(info["CV_km"] * dist_total_linha_m / 1000.0, 4)
+        for nome_abnt, info in cvkm.items()
     }
 
     # [1.7] Montagem dos ciclos
