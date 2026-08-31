@@ -77,17 +77,12 @@ from PARAMETROS import LINHAS_ALVO, TAXA_PASSO_MINUTOS  # noqa: E402
 # ADR (pendente): ±20 min de tolerância para nearest-match Ciclo_ID ↔ viagem real.
 TOLERANCIA_MATCH_MIN: float = 20.0
 
-# ADR: nomenclatura canônica ABNT para custo_por_tipo no avaliador NSGA-II.
-# Chave interna (cvkm_por_tipo.json)  →  Nome ABNT (parametros_frota.json / avaliador)
-MAPA_CVKM_PARA_ABNT: dict[str, str] = {
-    "mini":       "MINI\u00d4NIBUS",      # MINIÔNIBUS
-    "basico":     "CONVENCIONAL",
-    "padron":     "BRT PADRON",
-    "articulado": "BRT ARTICULADO",
-}
+# cvkm_por_tipo.json usa chaves ABNT (MINIÔNIBUS, CONVENCIONAL, BRT PADRON, BRT ARTICULADO)
+# desde a atualização de calcular_cvkm.py (backlog ADR 0020). Não há necessidade de mapeamento.
 
 # Somente dias úteis no NSGA-II (ADR 0015: sábado/domingo metodologicamente inválidos)
 DIAS_ATIVOS: list[str] = ["util"]
+
 
 
 # =============================================================================
