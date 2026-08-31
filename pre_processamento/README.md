@@ -15,7 +15,8 @@ Para detalhes visuais do fluxo e da arquitetura do pipeline, consulte o diagrama
 
 - **`src/`**: Diretório exclusivo para código fonte Python.
   - **`PARAMETROS.py`**: Definição das constantes globais, caminhos de sistema, parâmetros de frota e custos, e lista de sublinhas ativas (`LINHAS_ALVO`).
-  - **Scripts de Processamento**: (ex: `gerar_parametros_frota.py`, `analise_completa_linhas.py`, `taxas_desembarque.py`, `distancia_entre_pontos.py`, `calcular_headways.py`) — Projetados em padrão DAG modular (ordem lógica de execução explícita nos docstrings).
+  - **Scripts de Processamento**: (ex: `gerar_parametros_frota.py`, `analise_completa_linhas.py`, `taxas_desembarque.py`, `distancia_entre_pontos.py`, `calcular_headways.py`, `calcular_cvkm.py`) — Projetados em padrão DAG modular (ordem lógica de execução explícita nos docstrings).
+  - **`calcular_cvkm.py`**: Calcula o Custo Variável por km (CV_km) para cada tipo de veículo (`mini`, `basico`, `padron`, `articulado`) decomposto em CMB, CLB, CAR, CRD, CPA_km e CAB. Lê exclusivamente de `PARAMETROS.py`. Saída: `data/02_intermed/geral/cvkm_por_tipo.json`.
   - **`plots/`**: Scripts dedicados a extrair perfis e gráficos analíticos sobre os dados pós-processamento (ex: `plot_taxa_desembarque.py`).
   - **`old/`**: Arquivos antigos ou rotinas de exploração prévia.
 

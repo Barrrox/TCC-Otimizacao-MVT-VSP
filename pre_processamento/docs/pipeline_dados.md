@@ -63,6 +63,11 @@ flowchart TD
     S7c["Calcula capacidade em pe\ne lotacao maxima\n(gerar_parametros_frota.py)"]:::script
     I7[("Parametros Frota (JSON)\n02_intermed/geral/")]:::intermed
 
+    %% Ramo 8: calcular_cvkm.py
+    S8a["Calcula CMB, CLB, CAR, CRD\nCPA_km e CAB por tipo de veículo"]:::script
+    S8b["Exibe tabela de conferência\ne serializa resultado\n(calcular_cvkm.py)"]:::script
+    I8[("CV_km por Tipo (JSON)\n02_intermed/geral/cvkm_por_tipo.json")]:::intermed
+
     %% Integrador Final
     D1["Rateio Proporcional MCO (ADR 0016)\nTrip Chaining (ADR 0014)\n(distribuicao_embarques.py)"]:::script
     
@@ -87,6 +92,8 @@ flowchart TD
 
     R5 --> S7a --> S7b --> S7c --> I7
 
+    S8a --> S8b --> I8
+
     I3 --> D1
     I5 --> D1
 
@@ -96,6 +103,7 @@ flowchart TD
     I2 -.->|tempos| NSGA
     I6 -.->|headways| NSGA
     I7 -.->|capacidades| NSGA
+    I8 -.->|CV_km| NSGA
 ```
 
 > [!IMPORTANT]
@@ -229,3 +237,40 @@ Consolidação das características técnicas (capacidade e lote) dos diferentes
 </details>
 
 **Saída Final:** `data/02_intermed/geral/parametros_frota.json`
+
+## 6. Custo Variável por Quilômetro (CV_km)
+
+Cálculo analítico do custo operacional variável por km para cada tipo de veículo, sem dependência de dados tabulares externos — alimentado exclusivamente por `PARAMETROS.py`.
+
+### 6.1. Cálculo de CV_km por Tipo
+**Script:** `src/calcular_cvkm.py`
+
+| Entrada | Tipo | Caminho |
+| :--- | :--- | :--- |
+| **Parâmetros de custo** | Constantes Python | `src/PARAMETROS.py` |
+
+**Objetivo:** Decompor o custo variável por km em seus seis componentes (CMB, CLB, CAR, CRD, CPA_km, CAB) para cada um dos quatro tipos de veículo do TCC (`mini`, `basico`, `padron`, `articulado`), exibir tabela de conferência no terminal e persistir o resultado.
+
+**Fórmula:**
+```
+CV_km(tipo) = CMB + CLB + CAR + CRD + CPA_km + CAB
+
+CMB     = consumo_diesel(tipo) × preco_diesel(sistema)
+CLB     = CMB × coef_lubrificante                        # 2,9% do custo combustível — ANTP 2017
+CAR     = consumo_diesel(tipo) × coef_arla × preco_arla  # 5% do volume diesel — ANTP 2017
+CRD     = ((preco_pneu + n_recap × preco_recap) × n_pneus) / VDU
+CPA_km  = CPA_mensal(tipo) / km_veiculo_mes(sistema)     # Opção B2 — IT SUMOB 005/2025
+CAB     = CAB_anual_total / prod_km_anual_conv            # constante global
+```
+
+<details>
+<summary><b>🛠 Decisões de Modelagem</b></summary>
+
+- **Midiônibus excluído:** TCC opera com 4 tipos (`mini`, `basico`, `padron`, `articulado`). Ver GEMINI.md seção 6.
+- **Preço diesel diferenciado:** `mini` usa preço do Sistema Suplementar (R$ 5,750/L); demais usam Sistema Convencional (R$ 4,614/L) — IT SUMOB 005/2025.
+- **Conversão CPA (Opção B2):** km/veíc/mês provém da IT SUMOB 005/2025, separado por sistema — `mini` usa 4.483,73 km/veíc/mês (Suplementar); demais usam 4.871,63 km/veíc/mês (Convencional).
+- **CAB:** rateado pela produção km anual do sistema convencional (157.957.845,84 km/ano), resultando em R$ 0,0272/km para todos os tipos.
+
+</details>
+
+**Saída Final:** `data/02_intermed/geral/cvkm_por_tipo.json`
