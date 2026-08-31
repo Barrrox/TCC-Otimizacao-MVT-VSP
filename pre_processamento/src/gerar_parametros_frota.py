@@ -134,6 +134,7 @@ def agregar_por_padrao(df: pd.DataFrame) -> pd.DataFrame:
     agg = df.groupby(COL_PADRAO).agg(
         media_area_util=(COL_AREA,     "mean"),
         moda_assentos  =(COL_ASSENTOS, lambda x: int(x.mode().iloc[0])),
+        media_assentos =(COL_ASSENTOS, lambda x: int(x.mean())),
     )
     return agg
 
@@ -167,19 +168,23 @@ def calcular_capacidades(agg: pd.DataFrame) -> dict:
 
         media_area   = linha["media_area_util"]
         moda_assentos = linha["moda_assentos"]
+        media_assentos = linha["media_assentos"]
 
         cap_pe       = math.floor(media_area * densidade)
         lotacao_max  = moda_assentos + cap_pe
+        media_capacidade = media_assentos + cap_pe
 
         resultado[padrao] = {
             # --- Agregados brutos ---
             "area_util_media":       round(media_area, 4),
             "moda_assentos":            moda_assentos,
+            "media_assentos":       media_assentos,
             # --- Parâmetro base utilizado ---
             "densidade_legal":  densidade,
             # --- Valores derivados ---
             "capacidade_passageiros_pe": cap_pe,
             "lotacao_maxima":            lotacao_max,
+            "media_capacidade":          media_capacidade,
         }
 
         print(
@@ -188,7 +193,9 @@ def calcular_capacidades(agg: pd.DataFrame) -> dict:
             f"Densidade={densidade} pass/m²  |  "
             f"Cap.Pé={cap_pe}  |  "
             f"Assentos(moda)={moda_assentos}  |  "
-            f"Lotação máx={lotacao_max}"
+            f"Assentos(media)={media_assentos}  |  "
+            f"Lotação máx={lotacao_max}  |  "
+            f"Capacidade Média={media_capacidade}"
         )
 
     return resultado
