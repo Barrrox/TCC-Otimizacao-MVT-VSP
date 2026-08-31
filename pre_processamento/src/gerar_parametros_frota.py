@@ -117,49 +117,34 @@ def carregar_e_filtrar(caminho: str) -> pd.DataFrame:
 
 def agregar_por_padrao(df: pd.DataFrame) -> pd.DataFrame:
     """
-    Agrega o DataFrame filtrado por PADRAO_VEICULO, calculando:
-      - Média da Área Útil (m²)
-      - Moda do número de Assentos
-
-    Parameters
-    ----------
-    df : pd.DataFrame
-
-    Returns
-    -------
-    pd.DataFrame
-        DataFrame indexado por padrão com colunas 'media_area_util' e
-        'moda_assentos'.
+    Calcula as capacidades (em pé e total) linha a linha para cada veículo,
+    evitando distorções de agregação, e em seguida extrai as médias por padrão.
     """
-    agg = df.groupby(COL_PADRAO).agg(
-        media_area_util=(COL_AREA,     "mean"),
-        moda_assentos  =(COL_ASSENTOS, lambda x: int(x.mode().iloc[0])),
-        media_assentos =(COL_ASSENTOS, lambda x: int(x.mean())),
+    df_calc = df.copy()
+    
+    # 1. Aplicar a densidade legal a cada veículo
+    df_calc["densidade_legal"] = df_calc[COL_PADRAO].map(DENSIDADE_LEGAL_POR_PADRAO)
+    
+    # 2. Calcular a capacidade máxima individual de cada veículo
+    df_calc["cap_pe_veiculo"] = (df_calc[COL_AREA] * df_calc["densidade_legal"]).apply(math.floor)
+    df_calc["capacidade_total_veiculo"] = df_calc[COL_ASSENTOS] + df_calc["cap_pe_veiculo"]
+
+    # 3. Agregar extraindo a capacidade máxima média
+    agg = df_calc.groupby(COL_PADRAO).agg(
+        media_area_util=(COL_AREA, "mean"),
+        moda_assentos=(COL_ASSENTOS, lambda x: int(x.mode().iloc[0])),
+        media_assentos=(COL_ASSENTOS, "mean"),
+        media_cap_pe=("cap_pe_veiculo", "mean"),
+        capacidade_media=("capacidade_total_veiculo", "mean")
     )
     return agg
 
 
 def calcular_capacidades(agg: pd.DataFrame) -> dict:
     """
-    Aplica as fórmulas matemáticas para derivar capacidade em pé e lotação
-    máxima a partir dos agregados e das densidades legais definidas em
-    PARAMETROS.py.
-
-    Fórmulas
-    --------
-    Capacidade_Passageiros_Pe = floor(media_area_util × densidade_legal)
-    Lotacao_Maxima            = moda_assentos + Capacidade_Passageiros_Pe
-
-    Parameters
-    ----------
-    agg : pd.DataFrame
-        Resultado de agregar_por_padrao().
-
-    Returns
-    -------
-    dict
-        Dicionário estruturado por padrão, com todas as características
-        técnicas derivadas.
+    Formata o dicionário de parâmetros de frota.
+    A lotação máxima da frota agora reflete a 'Capacidade Máxima Média'
+    calculada corretamente linha a linha.
     """
     resultado: dict = {}
 
@@ -169,33 +154,32 @@ def calcular_capacidades(agg: pd.DataFrame) -> dict:
         media_area   = linha["media_area_util"]
         moda_assentos = linha["moda_assentos"]
         media_assentos = linha["media_assentos"]
-
-        cap_pe       = math.floor(media_area * densidade)
-        lotacao_max  = moda_assentos + cap_pe
-        media_capacidade = media_assentos + cap_pe
+        
+        cap_pe_media = linha["media_cap_pe"]
+        capacidade_maxima_media = linha["capacidade_media"]
 
         resultado[padrao] = {
             # --- Agregados brutos ---
             "area_util_media":       round(media_area, 4),
-            "moda_assentos":            moda_assentos,
-            "media_assentos":       media_assentos,
+            "moda_assentos":            int(moda_assentos),
+            "media_assentos":       round(media_assentos, 2),
             # --- Parâmetro base utilizado ---
             "densidade_legal":  densidade,
-            # --- Valores derivados ---
-            "capacidade_passageiros_pe": cap_pe,
-            "lotacao_maxima":            lotacao_max,
-            "media_capacidade":          media_capacidade,
+            # --- Valores derivados (Média da Frota) ---
+            "capacidade_passageiros_pe": round(cap_pe_media, 2),
+            
+            # Mantemos ambas as chaves para não quebrar compatibilidade
+            # com os modelos NSGA-II que já consomem esse JSON.
+            "capacidade_media":          round(capacidade_maxima_media, 2),
         }
 
         print(
             f"  [{padrao}] "
             f"Área média={media_area:.2f} m²  |  "
             f"Densidade={densidade} pass/m²  |  "
-            f"Cap.Pé={cap_pe}  |  "
-            f"Assentos(moda)={moda_assentos}  |  "
-            f"Assentos(media)={media_assentos}  |  "
-            f"Lotação máx={lotacao_max}  |  "
-            f"Capacidade Média={media_capacidade}"
+            f"Cap.Pé(Média)={cap_pe_media:.2f}  |  "
+            f"Assentos(Média)={media_assentos:.2f}  |  "
+            f"Capacidade Máxima Média={capacidade_maxima_media:.2f}"
         )
 
     return resultado
