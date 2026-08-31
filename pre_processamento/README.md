@@ -11,12 +11,12 @@ Para detalhes visuais do fluxo e da arquitetura do pipeline, consulte o diagrama
 - **`data/`**: Diretório exclusivo para dados (planilhas). NUNCA insira código aqui.
   - **`01_raw/`**: Dados originais intocados baixados dos Dados Abertos (MCO, Sobe/Desce, Itinerários, Estimativas). Apenas leitura.
   - **`02_intermed/`**: Arquivos temporários gerados pelas etapas de limpeza, recortes por linha e junções topológicas (como o grafo de distâncias e as taxas parciais).
-  - **`03_processed/`**: Saída final do pipeline. Tabelas consolidadas `.csv` (a serem recriadas) agregando embarques rateados e taxas de desembarque, prontas para ingestão no Simulador Genético NSGA-II (responsável por simular a carga em tempo real).
+  - **`03_processed/`**: Saída final do pipeline. Contém o arquivo serializado `estrutura_nsga2.pkl` (única fonte da verdade), agregando embarques, topologia, taxas, custos e capacidades de frota, pronto para ingestão no Simulador Genético NSGA-II.
 
 - **`src/`**: Diretório exclusivo para código fonte Python.
   - **`PARAMETROS.py`**: Definição das constantes globais, caminhos de sistema, parâmetros de frota e custos, e lista de sublinhas ativas (`LINHAS_ALVO`).
   - **Scripts de Processamento**: (ex: `gerar_parametros_frota.py`, `analise_completa_linhas.py`, `taxas_desembarque.py`, `distancia_entre_pontos.py`, `calcular_headways.py`, `calcular_cvkm.py`) — Projetados em padrão DAG modular (ordem lógica de execução explícita nos docstrings).
-  - **`calcular_cvkm.py`**: Calcula o Custo Variável por km (CV_km) para cada tipo de veículo (`mini`, `basico`, `padron`, `articulado`) decomposto em CMB, CLB, CAR, CRD, CPA_km e CAB. Lê exclusivamente de `PARAMETROS.py`. Saída: `data/02_intermed/geral/cvkm_por_tipo.json`.
+  - **`calcular_cvkm.py`**: Calcula o Custo Variável por km (CV_km) para cada tipo de veículo (`MINIÔNIBUS`, `CONVENCIONAL`, `BRT PADRON`, `BRT ARTICULADO`) decomposto em CMB, CLB, CAR, CRD, CPA_km e CAB. Lê exclusivamente de `PARAMETROS.py`. Saída: `data/02_intermed/geral/cvkm_por_tipo.json`.
   - **`plots/`**: Scripts dedicados a extrair perfis e gráficos analíticos sobre os dados pós-processamento (ex: `plot_taxa_desembarque.py`, `informacao_por_tipo.py`).
   - **`old/`**: Arquivos antigos ou rotinas de exploração prévia.
 

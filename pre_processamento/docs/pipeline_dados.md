@@ -2,6 +2,16 @@
 
 Este documento mapeia o fluxo de tratamento de dados bruto para o formato consumível pelo algoritmo NSGA-II. O objetivo é assegurar a integridade espacial, temporal e de demanda, eliminando inconsistências operacionais do mundo real.
 
+## 0. Etapa Pré-Filtro (Offline)
+
+Processo de execução única para determinar quais rotas são viáveis matematicamente para o NSGA-II.
+
+### Análise e Poda de Linhas
+**Script:** `src/analise_completa_linhas.py`
+
+**Objetivo:** Avaliar todas as centenas de linhas de BH, cruzar sua presença nas 4 bases brutas (MCO, Itinerário, Estimativas, Sobe/Desce) e aplicar regras de poda restritas (ADR 0001).
+Gera a "Mega Planilha" (`megadados_linhas.csv`) documentada no dicionário de dados, que fundamentou a escolha final das 4 linhas do TCC.
+
 ## 1. Macro-Arquitetura do Pipeline
 
 O fluxo de dados é estruturado como um Grafo Acíclico Dirigido (DAG). O processamento é particionado em etapas sequenciais estritas.
@@ -13,6 +23,12 @@ flowchart TD
     classDef script   fill:#0d2b1a,stroke:#43a047,color:#c8f0c8
     classDef intermed fill:#1e1035,stroke:#8e44ad,color:#ddb8f5
     classDef final    fill:#002b1a,stroke:#00e676,color:#b9f6ca,stroke-width:3px
+
+    
+    %% Etapa 0: Pre-Filtro (Offline)
+    S0a["Poda de linhas invalidas<br>e ranqueamento (ADR 0001)<br>(analise_completa_linhas.py)"]:::script
+    I0[("Mega Planilha<br>megadados_linhas.csv")]:::intermed
+    S0a --> I0
 
     %% Fontes Brutas
     R1(["Itinerario Bruto"]):::raw
@@ -100,8 +116,7 @@ flowchart TD
 
     D1 --> D2
     I4 -.->|taxas| D2
-    I1 -.->|distancias| D2
-    I2 -.->|tempos| D2
+    I2 -.->|distancias e tempos| D2
     I6 -.->|headways| D2
     I7 -.->|capacidades| D2
     I8 -.->|CV_km| D2
