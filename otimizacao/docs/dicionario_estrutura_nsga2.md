@@ -9,24 +9,39 @@ Ao carregar o arquivo `.pkl` usando `pickle.load()`, você recebe um `dict` (Dic
 | Chave | Tipo | Descrição |
 |---|---|---|
 | `dias` | `dict` | Dicionário contendo a hierarquia operacional separada por tipo de dia (ex: `'util'`). |
-| `parametros_frota` | `dict` | Dicionário contendo os dados técnicos de cada tipo de veículo (MINIÔNIBUS, CONVENCIONAL, etc), lido diretamente do `parametros_frota.json`. |
+| `parametros_frota` | `dict` | Dicionário contendo os dados técnicos de cada tipo de veículo, lido diretamente do `parametros_frota.json`. |
 
 > **Exemplo de acesso:**
 > ```python
 > dados = pickle.load(open('estrutura_nsga2.pkl', 'rb'))
 > dados_uteis = dados['dias']['util']
-> capacidade_convencional = dados['parametros_frota']['CONVENCIONAL']['Capacidade_Total']
+> capacidade_conv = dados['parametros_frota']['CONVENCIONAL']['capacidade_media']
 > ```
 
 ---
 
-## 2. Hierarquia de Operação (`dias`)
+## 2. Parâmetros de Frota (`parametros_frota`)
+
+O dicionário de frota utiliza os padrões da ABNT como chave principal (ex: `'MINIÔNIBUS'`, `'CONVENCIONAL'`, `'BRT PADRON'`, `'BRT ARTICULADO'`). Para cada padrão, os seguintes dados estão disponíveis:
+
+| Atributo | Tipo | Descrição |
+|---|---|---|
+| `area_util_media` | `float` | Área livre do piso do ônibus (m²), descontando caixas de roda, catracas e áreas restritas. |
+| `moda_assentos` | `int` | Número mais frequente (Moda) de assentos disponíveis na frota real deste padrão. |
+| `media_assentos` | `float` | Média estatística exata de assentos na frota. |
+| `densidade_legal` | `int` | Limite normativo (pass/m²) para passageiros em pé (4 para Miniônibus, 5 para o restante). |
+| `capacidade_passageiros_pe` | `float` | Capacidade máxima de passageiros em pé (`area_util_media` × `densidade_legal`). |
+| `capacidade_media` | `float` | Lotação máxima total do veículo (`media_assentos` + `capacidade_passageiros_pe`). |
+
+---
+
+## 3. Hierarquia de Operação (`dias`)
 
 O dicionário `dias` contém as linhas indexadas pelo código, estruturadas através de **Dataclasses**.
 
 **Caminho de acesso:** `dados['dias']['util']['638_01']` → Retorna um objeto `LinhaData`.
 
-### 2.1 Objeto `LinhaData`
+### 3.1 Objeto `LinhaData`
 Representa os atributos globais de uma linha e contém todos os seus ciclos.
 
 | Atributo | Tipo | Descrição |
@@ -37,7 +52,7 @@ Representa os atributos globais de uma linha e contém todos os seus ciclos.
 | `custo_por_tipo` | `dict[str, float]` | Dicionário contendo o custo fixo despachado para cada ciclo, calculado por tipo de ônibus (ex: `{'MINIÔNIBUS': 35.50, 'CONVENCIONAL': 42.10}`). Ideal para cálculo de O(1) da função F1. |
 | `ciclos` | `list[CicloData]` | Lista ordenada cronologicamente contendo todos os ciclos (viagens) operados pela linha. |
 
-### 2.2 Objeto `CicloData`
+### 3.2 Objeto `CicloData`
 Representa uma viagem de ciclo completo (Ida e Volta). É análogo ao "Gene" base do seu Algoritmo Genético.
 
 | Atributo | Tipo | Descrição |
@@ -48,7 +63,7 @@ Representa uma viagem de ciclo completo (Ida e Volta). É análogo ao "Gene" bas
 | `headway_min` | `float` | Tempo de espera (Headway) em **minutos** até a partida do próximo ciclo. Útil para penalidades de espera na F2. |
 | `tabela_mestre` | `list[PEDData]` | A sequência topológica de todos os PEDs que o ônibus percorrerá no ciclo (sendo `[Ida]` para circulares e `[Ida] + [Volta]` para lineares). |
 
-### 2.3 Objeto `PEDData`
+### 3.3 Objeto `PEDData`
 Representa as métricas exatas do momento que o ônibus para em um Ponto de Embarque/Desembarque (PED) em um ciclo específico.
 
 | Atributo | Tipo | Descrição |
@@ -61,7 +76,7 @@ Representa as métricas exatas do momento que o ônibus para em um Ponto de Emba
 
 ---
 
-## 3. Lógica Prática no NSGA-II
+## 4. Lógica Prática no NSGA-II
 
 Ao projetar sua função de lotação (F2), o fluxo de acesso ficará elegantemente simples:
 
