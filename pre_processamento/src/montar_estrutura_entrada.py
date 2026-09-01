@@ -523,13 +523,21 @@ def main() -> None:
     with open(FROTA_PATH, encoding="utf-8") as f:
         frota_dict = json.load(f)
     
-    # Converter para lista indexada pelo ID do gene no NSGA-II (0, 1, 2, 3)
-    frota = [
-        frota_dict.get("MINIÔNIBUS", {}),
-        frota_dict.get("CONVENCIONAL", {}),
-        frota_dict.get("BRT PADRON", {}),
-        frota_dict.get("BRT ARTICULADO", {})
-    ]
+    # Converter para lista indexada pelo ID do gene no NSGA-II (0, 1, 2, 3) e renomear chaves
+    tipos_ordenados = ["MINIÔNIBUS", "CONVENCIONAL", "BRT PADRON", "BRT ARTICULADO"]
+    frota = []
+    for tipo in tipos_ordenados:
+        orig = frota_dict.get(tipo, {})
+        if orig:
+            frota.append({
+                "area_util": orig["area_util_media"],
+                "assentos": orig["moda_assentos"],
+                "densidade": orig["densidade_legal"],
+                "capacidade_pe": orig["capacidade_passageiros_pe"],
+                "capacidade": orig["capacidade_media"]
+            })
+        else:
+            frota.append({})
     log.info("Parâmetros de frota convertidos para lista indexada.")
 
     estrutura_dias: dict = {}
