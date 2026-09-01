@@ -521,8 +521,16 @@ def main() -> None:
 
     FROTA_PATH = os.path.join(_base, "data", "02_intermed", "geral", "parametros_frota.json")
     with open(FROTA_PATH, encoding="utf-8") as f:
-        frota = json.load(f)
-    log.info("Parâmetros de frota carregados.")
+        frota_dict = json.load(f)
+    
+    # Converter para lista indexada pelo ID do gene no NSGA-II (0, 1, 2, 3)
+    frota = [
+        frota_dict.get("MINIÔNIBUS", {}),
+        frota_dict.get("CONVENCIONAL", {}),
+        frota_dict.get("BRT PADRON", {}),
+        frota_dict.get("BRT ARTICULADO", {})
+    ]
+    log.info("Parâmetros de frota convertidos para lista indexada.")
 
     estrutura_dias: dict = {}
     for tipo_dia in DIAS_ATIVOS:
