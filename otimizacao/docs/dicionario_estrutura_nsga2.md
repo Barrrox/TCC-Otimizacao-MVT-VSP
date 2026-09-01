@@ -15,7 +15,7 @@ Ao carregar o arquivo `.pkl` usando `pickle.load()`, você recebe um `dict` (Dic
 > ```python
 > dados = pickle.load(open('estrutura_nsga2.pkl', 'rb'))
 > dados_uteis = dados['dias']['util']
-> capacidade_conv = dados['parametros_frota'][1]['capacidade_media']
+> capacidade_conv = dados['parametros_frota'][1]['capacidade']
 > ```
 
 ---
@@ -32,12 +32,11 @@ Para cada padrão, os seguintes dados estão disponíveis no dicionário interno
 
 | Atributo | Tipo | Descrição |
 |---|---|---|
-| `area_util_media` | `float` | Área livre do piso do ônibus (m²), descontando caixas de roda, catracas e áreas restritas. |
-| `moda_assentos` | `int` | Número mais frequente (Moda) de assentos disponíveis na frota real deste padrão. |
-| `media_assentos` | `float` | Média estatística exata de assentos na frota. |
-| `densidade_legal` | `int` | Limite normativo (pass/m²) para passageiros em pé (4 para Miniônibus, 5 para o restante). |
-| `capacidade_passageiros_pe` | `float` | Capacidade máxima de passageiros em pé (`area_util_media` × `densidade_legal`). |
-| `capacidade_media` | `float` | Lotação máxima total do veículo (`media_assentos` + `capacidade_passageiros_pe`). |
+| `area_util` | `float` | Área livre do piso do ônibus (m²), descontando caixas de roda, catracas e áreas restritas. |
+| `assentos` | `int` | Número mais frequente (Moda) de assentos disponíveis na frota real deste padrão. |
+| `densidade` | `int` | Limite normativo (pass/m²) para passageiros em pé (4 para Miniônibus, 5 para o restante). |
+| `capacidade_pe` | `float` | Capacidade máxima de passageiros em pé (`area_util` × `densidade`). |
+| `capacidade` | `float` | Lotação máxima total do veículo (`assentos` + `capacidade_pe`). |
 
 ---
 
