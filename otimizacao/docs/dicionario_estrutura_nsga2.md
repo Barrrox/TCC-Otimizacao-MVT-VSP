@@ -65,7 +65,7 @@ Representa uma viagem de ciclo completo (Ida e Volta). É análogo ao "Gene" bas
 | `ciclo_id` | `int` | ID do ciclo (inicia em 1), alinhado com o arquivo original de headways. |
 | `hora_saida_min` | `float` | Horário de saída do PC1 em **minutos** desde a meia-noite (ex: `420.5` para 07:00:30). |
 | `faixa_horaria_key` | `str` | A chave de faixa de horário truncada usada nas taxas (ex: `'07:10'`). |
-| `headway_min` | `float` | Tempo de espera (Headway) em **minutos** até a partida do próximo ciclo. Útil para penalidades de espera na F2. |
+| `headway_seg` | `float` | Tempo de espera (Headway) em **segundos** até a partida do próximo ciclo. Útil para penalidades de espera na F2. |
 | `tabela_mestre` | `list[PEDData]` | A sequência topológica de todos os PEDs que o ônibus percorrerá no ciclo (sendo `[Ida]` para circulares e `[Ida] + [Volta]` para lineares). |
 
 ### 3.3 Objeto `PEDData`
