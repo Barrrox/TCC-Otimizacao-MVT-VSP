@@ -9,20 +9,26 @@ Ao carregar o arquivo `.pkl` usando `pickle.load()`, você recebe um `dict` (Dic
 | Chave | Tipo | Descrição |
 |---|---|---|
 | `dias` | `dict` | Dicionário contendo a hierarquia operacional separada por tipo de dia (ex: `'util'`). |
-| `parametros_frota` | `dict` | Dicionário contendo os dados técnicos de cada tipo de veículo, lido diretamente do `parametros_frota.json`. |
+| `parametros_frota` | `list` | Lista contendo os dados técnicos de cada tipo de veículo (índice 0 = MINIÔNIBUS, 1 = CONVENCIONAL, 2 = BRT PADRON, 3 = BRT ARTICULADO). |
 
 > **Exemplo de acesso:**
 > ```python
 > dados = pickle.load(open('estrutura_nsga2.pkl', 'rb'))
 > dados_uteis = dados['dias']['util']
-> capacidade_conv = dados['parametros_frota']['CONVENCIONAL']['capacidade_media']
+> capacidade_conv = dados['parametros_frota'][1]['capacidade_media']
 > ```
 
 ---
 
 ## 2. Parâmetros de Frota (`parametros_frota`)
 
-O dicionário de frota utiliza os padrões da ABNT como chave principal (ex: `'MINIÔNIBUS'`, `'CONVENCIONAL'`, `'BRT PADRON'`, `'BRT ARTICULADO'`). Para cada padrão, os seguintes dados estão disponíveis:
+A lista de frota é indexada perfeitamente pelo valor numérico do Gene (variável de decisão) do NSGA-II. A ordem dos índices é:
+- **0**: MINIÔNIBUS
+- **1**: CONVENCIONAL
+- **2**: BRT PADRON
+- **3**: BRT ARTICULADO
+
+Para cada padrão, os seguintes dados estão disponíveis no dicionário interno da lista:
 
 | Atributo | Tipo | Descrição |
 |---|---|---|
