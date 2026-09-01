@@ -21,12 +21,15 @@ def plot_headways(linha, tipo_dia):
         
     # Converter minutos totais para hora fracionária para o eixo X
     df["Hora_Saida"] = df["Saida_PC1_Min"] / 60.0
+    
+    # Converter headway para minutos apenas para visualização
+    df["Headway_Min_Plot"] = df["Headway_Seg"] / 60.0
 
     plt.figure(figsize=(10, 5))
-    sns.lineplot(data=df, x="Hora_Saida", y="Headway_Min", marker="o", linewidth=2, color="teal")
+    sns.lineplot(data=df, x="Hora_Saida", y="Headway_Min_Plot", marker="o", linewidth=2, color="teal")
     
     # Marcar média
-    media = df["Headway_Min"].mean()
+    media = df["Headway_Min_Plot"].mean()
     plt.axhline(media, color='red', linestyle='--', alpha=0.6, label=f"Média: {media:.1f} min")
     
     plt.title(f"Variação de Headway - {linha} ({tipo_dia.upper()})")

@@ -10,7 +10,7 @@ Saídas:
   data/02_intermed/linha_linha/headways/<linha>.csv
 
 Schema da Saída:
-  [Linha, Tipo_Dia, Ciclo_ID, Saida_PC1_Min, Saida_PC2_Min, Headway_Min]
+  [Linha, Tipo_Dia, Ciclo_ID, Saida_PC1_Min, Saida_PC2_Min, Headway_Seg]
   - Saida_PC2_Min = NaN para linhas circulares (apenas PC=1)
 
 Filtros/Premissas:
@@ -99,13 +99,13 @@ def _processar_dia_bidirecional(df_dia: pd.DataFrame) -> pd.DataFrame | None:
         return None
 
     pc1, pc2 = pc1[:n], pc2[:n]
-    headways = _headways_de_serie(pc1.tolist())
+    headways = [hw * 60 for hw in _headways_de_serie(pc1.tolist())]
 
     return pd.DataFrame({
         'Ciclo_ID': range(1, n + 1),
         'Saida_PC1_Min': pc1,
         'Saida_PC2_Min': pc2,
-        'Headway_Min': headways,
+        'Headway_Seg': headways,
     })
 
 
@@ -125,13 +125,13 @@ def _processar_dia_circular(df_dia: pd.DataFrame) -> pd.DataFrame | None:
     if n == 0:
         return None
 
-    headways = _headways_de_serie(pc1.tolist())
+    headways = [hw * 60 for hw in _headways_de_serie(pc1.tolist())]
 
     return pd.DataFrame({
         'Ciclo_ID': range(1, n + 1),
         'Saida_PC1_Min': pc1,
         'Saida_PC2_Min': np.nan,   # Circular: sem sentido de volta separado
-        'Headway_Min': headways,
+        'Headway_Seg': headways,
     })
 
 
@@ -211,7 +211,7 @@ def calcular_headways():
         # 6. Agregar: média por Ciclo_ID entre os dias
         agg = {
             'Saida_PC1_Min': 'mean',
-            'Headway_Min': 'mean',
+            'Headway_Seg': 'mean',
         }
         if eh_bidirecional:
             agg['Saida_PC2_Min'] = 'mean'
@@ -232,7 +232,7 @@ def calcular_headways():
         # Reordenar colunas
         df_resultado = df_resultado[[
             'Linha', 'Tipo_Dia', 'Ciclo_ID',
-            'Saida_PC1_Min', 'Saida_PC2_Min', 'Headway_Min'
+            'Saida_PC1_Min', 'Saida_PC2_Min', 'Headway_Seg'
         ]]
         df_resultado = df_resultado.round(2)
 
@@ -241,9 +241,9 @@ def calcular_headways():
         df_resultado.to_csv(out_file, sep=';', index=False)
 
         print(f"  [{linha_id}] {len(df_resultado)} ciclos × {n_dias} dias úteis → {out_file}")
-        print(f"  Headway médio: {df_resultado['Headway_Min'].mean():.1f} min | "
-              f"min: {df_resultado['Headway_Min'].min():.1f} | "
-              f"max: {df_resultado['Headway_Min'].max():.1f}")
+        print(f"  Headway médio: {df_resultado['Headway_Seg'].mean():.1f} seg | "
+              f"min: {df_resultado['Headway_Seg'].min():.1f} | "
+              f"max: {df_resultado['Headway_Seg'].max():.1f}")
 
 
 if __name__ == '__main__':

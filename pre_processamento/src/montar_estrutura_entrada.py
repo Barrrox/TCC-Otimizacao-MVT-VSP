@@ -410,7 +410,7 @@ def montar_linha(linha: str, base_intermed: str, cvkm: dict) -> LinhaData:
         ciclo_id = int(hw_row["Ciclo_ID"])
         hora_saida_min = float(hw_row["Saida_PC1_Min"])
         faixa_key_ida = _min_to_faixa_key(hora_saida_min)
-        headway_min = float(hw_row["Headway_Min"])
+        headway_seg = float(hw_row["Headway_Seg"])
 
         tabela: list[PEDData] = []
 
@@ -431,7 +431,7 @@ def montar_linha(linha: str, base_intermed: str, cvkm: dict) -> LinhaData:
             ciclo_id=ciclo_id,
             hora_saida_min=hora_saida_min,
             faixa_horaria_key=faixa_key_ida,
-            headway_min=headway_min,
+            headway_seg=headway_seg,
             tabela_mestre=tabela,
         ))
 
