@@ -359,10 +359,11 @@ def montar_linha(linha: str, base_intermed: str, cvkm: dict) -> LinhaData:
     # [1.5] Custo por tipo — pré-calculado, constante para todos os ciclos
     # CustoTotal[tipo] = CV_km[tipo] × dist_total_linha_m / 1000
     # cvkm.keys() já são nomes ABNT desde a atualização de calcular_cvkm.py (ADR 0020)
-    custo_por_tipo: dict[str, float] = {
-        nome_abnt: round(info["CV_km"] * dist_total_linha_m / 1000.0, 4)
-        for nome_abnt, info in cvkm.items()
-    }
+    tipos_ordenados = ["MINIÔNIBUS", "CONVENCIONAL", "BRT PADRON", "BRT ARTICULADO"]
+    custo_por_tipo: dict[int, float] = {}
+    for idx, nome_abnt in enumerate(tipos_ordenados):
+        if nome_abnt in cvkm:
+            custo_por_tipo[idx] = round(cvkm[nome_abnt]["CV_km"] * dist_total_linha_m / 1000.0, 4)
 
     # [1.7] Montagem dos ciclos
     def _build_peds(
