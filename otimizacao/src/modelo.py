@@ -22,6 +22,7 @@ class MVT_VSP(ElementwiseProblem):
         """
 
         self.ciclos = linhaData.ciclos
+        self.custo_por_tipo = linhaData.custo_por_tipo
         self.n_ciclos = len(linhaData.ciclos)
         self.frotaDados = frotaDados
         self.n_tipos = 4 # numero de tipos de onibus
@@ -32,7 +33,7 @@ class MVT_VSP(ElementwiseProblem):
                             n_constr=0,
                             xl=0,                # Limite inferior da variavel
                             xu=3,                # Limite superior da variavel
-                            vtype=int)           # Tipo da variável (opicional)
+                            vtype=int)           # Tipo da variável (opicional) 
 
     
     # def _evaluate(self, x : list[int], out, *args, **kwargs):
@@ -52,7 +53,7 @@ class MVT_VSP(ElementwiseProblem):
 
             ##### Calcula CUSTO da solução (f1) #####
             
-            custo_total += LinhaData.custo_por_tipo[tipo_onibus]
+            custo_total += self.custo_por_tipo[tipo_onibus]
     
             ##### Calcula DESCONFORTO da solução (f2) #####
 

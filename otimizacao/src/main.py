@@ -8,6 +8,7 @@ from pymoo.algorithms.moo.nsga2 import NSGA2
 from pymoo.operators.sampling.rnd import IntegerRandomSampling
 from pymoo.operators.crossover.pntx import TwoPointCrossover
 from pymoo.operators.mutation.rm import ChoiceRandomMutation
+from pymoo.operators.mutation.pm import PolynomialMutation
 
 otimizacao_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 raiz_repo = os.path.dirname(otimizacao_dir)
@@ -37,14 +38,16 @@ def main():
             pop_size=100,
             sampling=IntegerRandomSampling(),
             crossover=TwoPointCrossover(),
-            mutation=ChoiceRandomMutation(prob=1/problema.n_ciclos),
+            # mutation=ChoiceRandomMutation(prob=1/problema.n_ciclos),
+            mutation=PolynomialMutation(eta=20, vtype=int, prob=1.0/problema.n_ciclos),
             eliminate_duplicates=True
             )
 
         # Chama a interface da pymoo para realizar a otimização
-        minimize(problem=problema,
+        out = minimize(problem=problema,
                  algorithm=algoritmo)
 
+        print(out.exec_time)
 
 if __name__ == "__main__":
     main()
