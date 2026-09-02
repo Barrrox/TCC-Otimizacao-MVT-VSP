@@ -1,31 +1,40 @@
-from pymoo.core.problem import ElementwiseProblem
-import pickle
 import numpy as np
-from PARAMETROS import PENALIDADE_SOBRA
 
-# Importa as dataclasses para usar type hints e facilitar implementação
-import sys
-sys.path.append("../../")
+from pymoo.core.problem import ElementwiseProblem
+from pymoo.core.sampling import Sampling
+from pymoo.core.crossover import Crossover
+
+from src.PARAMETROS import PENALIDADE_SOBRA
 from shared.classes import LinhaData
 
 
 class MVT_VSP(ElementwiseProblem):
+    """Classe do Problema MVT_VSP. Herda da classe ElementwiseProblem da pymoo. Essa classe facilita a implementação e paralelização em relação a classe Problem.
+
+    """
 
     def __init__(self, linhaData : LinhaData, frotaDados: dict):
+        """Recebe os dados da linha e parâmetros dos tipos de ônibus para funcionamento
+
+        Args:
+            linhaData (LinhaData): dataClass da linha
+            frotaDados (dict): dicionário com os dados de cada tipo de ônibus
+        """
 
         self.ciclos = linhaData.ciclos
+        self.n_ciclos = len(linhaData.ciclos)
         self.frotaDados = frotaDados
+        self.n_tipos = 4 # numero de tipos de onibus
 
-        # Inicializa as variaveis requeridas pelo pymoo
-        super().__init__(n_var=1,       # numero de variaveis de decisão
-                         n_obj=2,       # numero de objetivos
-                         n_constr=0,    # numero de restrições
-                         xl=0,          # Limite inferior da variavel de decisão
-                         xu=3,          # Limite superior da variavel de decisão
-                         vtype=int)     # tipo da variavel de decisão (opinicional)
+        # Inicializa a classe base para um Problema Inteiro
+        super().__init__(n_var=self.n_ciclos, # numero de variaveis de decisão. Cada viagem eh uma variável independente.
+                            n_obj=2,             # Objetivos (Custo, Desconforto)
+                            n_constr=0,
+                            xl=0,                # Limite inferior da variavel
+                            xu=3,                # Limite superior da variavel
+                            vtype=int)           # Tipo da variável (opicional)
 
     
-
     # def _evaluate(self, x : list[int], out, *args, **kwargs):
     def _evaluate(self, x : list[int], out):
 
@@ -130,9 +139,3 @@ class MVT_VSP(ElementwiseProblem):
 
         # Guarda resultados finais (f1, f2)
         out["F"] = [custo_total, pass_min_total]
-
-
-
-
-
-        
