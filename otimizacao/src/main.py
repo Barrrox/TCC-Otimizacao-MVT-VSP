@@ -37,15 +37,12 @@ if otimizacao_dir not in sys.path:
     sys.path.insert(0, otimizacao_dir)
 
 from src.modelo import MVT_VSP
-from src.PARAMETROS import caminho_pkl, LINHAS
+from src.PARAMETROS import caminho_pkl, LINHAS, POP_SIZE, N_GEN
 from src.resultado_manager import criar_estrutura_out, salvar_metadata, salvar_raw_data
 from src.baseline import construir_cromossomo_base, avaliar_baseline, info_baseline
 from src.visualizacao import plot_pareto_front, plot_convergence_hv, plot_objectives_evol
 from src.relatorio import gerar_relatorio
 
-# ── Hiperparâmetros do NSGA-II ───────────────────────────────────────────────
-POP_SIZE = 200
-N_GEN    = 100
 
 
 def main():
