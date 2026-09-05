@@ -1,15 +1,33 @@
+"""
+main.py
+-------
+Ponto de entrada do pipeline de otimização MVT-VSP com NSGA-II.
+
+Fluxo de execução para cada linha:
+    1. Carrega dados do pkl.
+    2. Constrói a estrutura de output (out/YYYYMMDD_HHMMSS/).
+    3. Salva metadata.json com hiperparâmetros da run.
+    4. Para cada linha:
+        a. Configura e executa o NSGA-II.
+        b. Avalia o cromossomo baseline.
+        c. Salva raw_data.csv com X e F da Frente de Pareto.
+        d. Gera os 3 gráficos (Pareto, HV, Evolução).
+        e. Gera o report.md comparativo.
+    5. Exibe resumo final no terminal.
+"""
+
 import sys
 import os
 import pickle
-
+from datetime import datetime
 
 from pymoo.optimize import minimize
 from pymoo.algorithms.moo.nsga2 import NSGA2
 from pymoo.operators.sampling.rnd import IntegerRandomSampling
 from pymoo.operators.crossover.pntx import TwoPointCrossover
-from pymoo.operators.mutation.rm import ChoiceRandomMutation
 from pymoo.operators.mutation.pm import PolynomialMutation
 
+# Configuração de paths
 otimizacao_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 raiz_repo = os.path.dirname(otimizacao_dir)
 
@@ -20,48 +38,151 @@ if otimizacao_dir not in sys.path:
 
 from src.modelo import MVT_VSP
 from src.PARAMETROS import caminho_pkl, LINHAS
+from src.resultado_manager import criar_estrutura_out, salvar_metadata, salvar_raw_data
+from src.baseline import construir_cromossomo_base, avaliar_baseline, info_baseline
+from src.visualizacao import plot_pareto_front, plot_convergence_hv, plot_objectives_evol
+from src.relatorio import gerar_relatorio
+
+# ── Hiperparâmetros do NSGA-II ───────────────────────────────────────────────
+POP_SIZE = 200
+N_GEN    = 100
 
 
 def main():
+    inicio_run = datetime.now()
+    print(f"\n{'='*60}")
+    print(f" NSGA-II MVT-VSP — Run iniciada em {inicio_run.strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"{'='*60}\n")
 
-    # load dados
+    # ── 1. Carregar dados ────────────────────────────────────────────────────
+    print("[1/3] Carregando dados do pkl...")
     with open(caminho_pkl, "rb") as f:
         dados = pickle.load(f)
+    print(f"      Linhas disponíveis no pkl: {list(dados['dias']['util'].keys())}\n")
 
-    # Para cada linha, chama nsga
+    # ── 2. Criar estrutura de output ─────────────────────────────────────────
+    print("[2/3] Criando estrutura de output...")
+    caminhos = criar_estrutura_out(LINHAS, otimizacao_dir)
+    run_dir   = caminhos["__run_dir__"]
+    timestamp = os.path.basename(run_dir)
+
+    salvar_metadata(run_dir, {
+        "timestamp_inicio": inicio_run,
+        "linhas":           LINHAS,
+        "pop_size":         POP_SIZE,
+        "n_gen":            N_GEN,
+        "caminho_pkl":      caminho_pkl,
+    })
+    print()
+
+    # ── 3. Otimizar cada linha ───────────────────────────────────────────────
+    print("[3/3] Iniciando otimização...\n")
+
     for linha in LINHAS:
+        print(f"  {'-'*50}")
+        print(f"  Linha: {linha}")
+        print(f"  {'-'*50}")
 
-        problema = MVT_VSP(dados['dias']['util'][linha],
-                      dados['parametros_frota'])
 
+        dir_linha = caminhos[linha]
+
+        # Configura o problema
+        problema = MVT_VSP(
+            dados['dias']['util'][linha],
+            dados['parametros_frota']
+        )
+        n_ciclos = problema.n_ciclos
+        print(f"  Nº de ciclos (variáveis): {n_ciclos}")
+
+        # Configura o algoritmo
         algoritmo = NSGA2(
-            pop_size=100,
+            pop_size=POP_SIZE,
             sampling=IntegerRandomSampling(),
             crossover=TwoPointCrossover(),
-            # mutation=ChoiceRandomMutation(prob=1/problema.n_ciclos),
-            mutation=PolynomialMutation(eta=20, vtype=int, prob=1.0/problema.n_ciclos),
+            # TODO (Mutação): substituir por operador de mutação aleatória (random choice)
+            mutation=PolynomialMutation(eta=20, vtype=int, prob=1.0 / n_ciclos),
             eliminate_duplicates=True
-            )
+        )
 
-        # algoritmo = algoritmo.setup(problem=problema, verbose=True, progress=True)
+        # Executa o NSGA-II
+        print(f"\n  Executando NSGA-II ({POP_SIZE} indivíduos × {N_GEN} gerações)...")
+        resultado = minimize(
+            problem=problema,
+            algorithm=algoritmo,
+            termination=("n_gen", N_GEN),
+            verbose=True,
+            save_history=True
+        )
+
+        X = resultado.X   # Cromossomos da Frente de Pareto
+        F = resultado.F   # Objetivos da Frente de Pareto
+        print(f"\n  Soluções na Frente de Pareto: {len(F)}")
+        print(f"  Tempo de execução: {resultado.exec_time:.1f}s")
+
+        # ── a. Avaliar baseline ──────────────────────────────────────────────
+        print("\n  Avaliando baseline...")
+        cromossomo_base = construir_cromossomo_base(linha, n_ciclos)
+        f_baseline = avaliar_baseline(problema, cromossomo_base)
+        info_bl = info_baseline(linha, n_ciclos)
+        print(f"  Baseline — f1: R$ {f_baseline[0]:,.2f} | f2: {f_baseline[1]:,.0f} pass·seg")
+
+        # ── b. Salvar dados brutos ───────────────────────────────────────────
+        print("\n  Salvando outputs...")
+        salvar_raw_data(dir_linha, X, F)
+
+        # ── c. Calcular Knee Point para plots ────────────────────────────────
+        from src.relatorio import _calcular_knee_point
+        idx_knee = _calcular_knee_point(F)
+        f_knee = (float(F[idx_knee, 0]), float(F[idx_knee, 1]))
+
+        # ── d. Gerar gráficos ────────────────────────────────────────────────
+        plot_pareto_front(
+            dir_linha=dir_linha,
+            F=F,
+            f_baseline=f_baseline,
+            f_knee=f_knee,
+            titulo=f"Frente de Pareto — Linha {linha}"
+        )
+
+        hv_values = plot_convergence_hv(
+            dir_linha=dir_linha,
+            history=resultado.history,
+            titulo=f"Convergência (HV) — Linha {linha}"
+        )
+
+        plot_objectives_evol(
+            dir_linha=dir_linha,
+            history=resultado.history,
+            titulo=f"Evolução dos Objetivos — Linha {linha}"
+        )
+
+        # ── e. Gerar relatório ───────────────────────────────────────────────
+        gerar_relatorio(
+            dir_linha=dir_linha,
+            linha=linha,
+            timestamp_run=timestamp,
+            n_ciclos=n_ciclos,
+            F=F,
+            X=X,
+            f_baseline=f_baseline,
+            hv_values=hv_values,
+            exec_time=resultado.exec_time,
+            info_baseline_str=info_bl,
+            pop_size=POP_SIZE,
+            n_gen=N_GEN,
+        )
+
+        print(f"\n  [OK] Linha {linha} concluida. Output em: {dir_linha}\n")
 
 
-        # Chama a interface da pymoo para realizar a otimização
-        # Explicação verbose:
-        # n_gen  |  n_eval  | n_nds  |      eps      |   indicator
-        
-        # n_gen     = Numero de gerações até o momento
-        # n_val     = Número de vezes que chamou a função de evaluação
-        # n_nds     = Número de soluções não dominadas na fronte de Pareto
-        # eps       = Maior variação entre os 3 indicadores (nadir, ideal, f) comparando com a geração anterior
-        # indicator = indicador que mais sofreu variação (eps).
-            # Mais info sobre os indicadores ler docs/Metricas de Convergencia.md
-        out = minimize(problem=problema,
-                 algorithm=algoritmo,
-                 termination=("n_gen", 200),
-                 verbose=True)
+    # ── Resumo final ─────────────────────────────────────────────────────────
+    fim_run = datetime.now()
+    duracao = (fim_run - inicio_run).total_seconds()
+    print(f"{'='*60}")
+    print(f" Run concluída em {duracao:.1f}s")
+    print(f" Output: {run_dir}")
+    print(f"{'='*60}\n")
 
-        print(f"\nTempo de execução: {out.exec_time}")
 
 if __name__ == "__main__":
     main()
