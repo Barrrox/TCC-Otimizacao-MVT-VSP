@@ -43,11 +43,25 @@ def main():
             eliminate_duplicates=True
             )
 
-        # Chama a interface da pymoo para realizar a otimização
-        out = minimize(problem=problema,
-                 algorithm=algoritmo)
+        # algoritmo = algoritmo.setup(problem=problema, verbose=True, progress=True)
 
-        print(out.exec_time)
+
+        # Chama a interface da pymoo para realizar a otimização
+        # Explicação verbose:
+        # n_gen  |  n_eval  | n_nds  |      eps      |   indicator
+        
+        # n_gen     = Numero de gerações até o momento
+        # n_val     = Número de vezes que chamou a função de evaluação
+        # n_nds     = Número de soluções não dominadas na fronte de Pareto
+        # eps       = Maior variação entre os 3 indicadores (nadir, ideal, f) comparando com a geração anterior
+        # indicator = indicador que mais sofreu variação (eps).
+            # Mais info sobre os indicadores ler docs/Metricas de Convergencia.md
+        out = minimize(problem=problema,
+                 algorithm=algoritmo,
+                 termination=("n_gen", 200),
+                 verbose=True)
+
+        print(f"\nTempo de execução: {out.exec_time}")
 
 if __name__ == "__main__":
     main()
