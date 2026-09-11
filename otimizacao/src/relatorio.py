@@ -21,6 +21,15 @@ from datetime import datetime
 from src.baseline import LABEL_TIPO
 
 
+def fmt_num(val: float, decimals: int = 2) -> str:
+    """Formata número no padrão brasileiro: 13.001.094.002,28"""
+    if decimals == 0:
+        s = f"{int(round(val)):,}"
+    else:
+        s = f"{val:,.{decimals}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
 def _calcular_knee_point(F: np.ndarray) -> int:
     """
     Calcula o índice do Knee Point (cotovelo) da Frente de Pareto
@@ -94,8 +103,8 @@ def _formatar_delta(delta: float, unidade: str = "R$") -> str:
     """Formata variação com sinal e unidade."""
     sinal = "+" if delta >= 0 else ""
     if unidade == "R$":
-        return f"{sinal}R$ {delta:,.2f}"
-    return f"{sinal}{delta:,.0f}"
+        return f"{sinal}R$ {fmt_num(delta, 2)}"
+    return f"{sinal}{fmt_num(delta, 0)}"
 
 
 def _sinal_emoji(delta: float, menor_e_melhor: bool = True) -> str:
@@ -155,7 +164,7 @@ def gerar_relatorio(
     w(f"| Nº de Ciclos | {n_ciclos} |")
     w(f"| Tamanho da População | {pop_size} |")
     w(f"| Número de Gerações | {n_gen} |")
-    w(f"| Tempo de Execução | {exec_time:.1f}s |")
+    w(f"| Tempo de Execução | {fmt_num(exec_time, 1)}s |")
     w("")
 
     # ── Resumo da Fronteira ───────────────────────────────────────────────────
@@ -163,18 +172,18 @@ def gerar_relatorio(
     w("| Métrica | Valor |")
     w("|---------|-------|")
     w(f"| Soluções não-dominadas | {n_sol} |")
-    w(f"| Hypervolume final (HV) | {hv_final:,.2f} |")
-    w(f"| f₁ mínimo (Custo) | R$ {F[:, 0].min():,.2f} |")
-    w(f"| f₁ máximo (Custo) | R$ {F[:, 0].max():,.2f} |")
-    w(f"| f₂ mínimo (Desconforto) | {F[:, 1].min():,.0f} pass·seg |")
-    w(f"| f₂ máximo (Desconforto) | {F[:, 1].max():,.0f} pass·seg |")
+    w(f"| Hypervolume final (HV) | {fmt_num(hv_final, 2)} |")
+    w(f"| f₁ mínimo (Custo) | R$ {fmt_num(F[:, 0].min(), 2)} |")
+    w(f"| f₁ máximo (Custo) | R$ {fmt_num(F[:, 0].max(), 2)} |")
+    w(f"| f₂ mínimo (Desconforto) | {fmt_num(F[:, 1].min(), 0)} pass·seg |")
+    w(f"| f₂ máximo (Desconforto) | {fmt_num(F[:, 1].max(), 0)} pass·seg |")
     w("")
 
     # ── Baseline ─────────────────────────────────────────────────────────────
     w("## Linha de Base (Baseline Real)\n")
     w(f"| f₁ Custo Baseline | f₂ Desconforto Baseline |")
     w(f"|-------------------|-------------------------|")
-    w(f"| R$ {f_baseline[0]:,.2f} | {f_baseline[1]:,.0f} pass·seg |")
+    w(f"| R$ {fmt_num(f_baseline[0], 2)} | {fmt_num(f_baseline[1], 0)} pass·seg |")
     w("")
     w(f"> {info_baseline_str}\n")
 
@@ -187,11 +196,11 @@ def gerar_relatorio(
         w("| Objetivo | Valor NSGA-II | Baseline | Variação |")
         w("|----------|--------------|----------|----------|")
         w(
-            f"| f₁ Custo | R$ {sol['f1']:,.2f} | R$ {f_baseline[0]:,.2f} | "
+            f"| f₁ Custo | R$ {fmt_num(sol['f1'], 2)} | R$ {fmt_num(f_baseline[0], 2)} | "
             f"{_formatar_delta(sol['delta_f1'])} {_sinal_emoji(sol['delta_f1'])} |"
         )
         w(
-            f"| f₂ Desconforto | {sol['f2']:,.0f} pass·seg | {f_baseline[1]:,.0f} pass·seg | "
+            f"| f₂ Desconforto | {fmt_num(sol['f2'], 0)} pass·seg | {fmt_num(f_baseline[1], 0)} pass·seg | "
             f"{_formatar_delta(sol['delta_f2'], unidade='')} {_sinal_emoji(sol['delta_f2'])} |"
         )
         w("")
@@ -199,6 +208,7 @@ def gerar_relatorio(
         w(f"```")
         w(_formatar_cromossomo(sol["X"]))
         w(f"```\n")
+
 
     # ── Gráficos ──────────────────────────────────────────────────────────────
     w("## Gráficos\n")

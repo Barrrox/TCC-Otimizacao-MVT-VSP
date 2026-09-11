@@ -20,16 +20,16 @@ TODO:
 """
 
 import numpy as np
-from src.modelo import MVT_VSP
+from problema import MVT_VSP
 
 
 # Mapeamento do tipo de ônibus padrão por linha (proxy inicial)
 # Deve ser substituído por dados empíricos quando disponíveis.
 TIPO_PADRAO_POR_LINHA: dict[str, int] = {
-    "4802A_05": 1,  # Convencional
-    "638_01":   1,  # Convencional
-    "3030_01":  1,  # Convencional
-    "8350_02":  1,  # Convencional
+    "4802A_05": 3,  # Convencional
+    "638_01":   3,  # Convencional
+    "3030_01":  3,  # Convencional
+    "8350_02":  3,  # Convencional
 }
 
 # Labels dos tipos de ônibus para exibição

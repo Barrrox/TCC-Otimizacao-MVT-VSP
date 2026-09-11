@@ -36,7 +36,7 @@ if raiz_repo not in sys.path:
 if otimizacao_dir not in sys.path:
     sys.path.insert(0, otimizacao_dir)
 
-from src.modelo import MVT_VSP
+from problema import MVT_VSP
 from src.PARAMETROS import caminho_pkl, LINHAS, POP_SIZE, N_GEN
 from src.resultado_manager import criar_estrutura_out, salvar_metadata, salvar_raw_data
 from src.baseline import construir_cromossomo_base, avaliar_baseline, info_baseline
