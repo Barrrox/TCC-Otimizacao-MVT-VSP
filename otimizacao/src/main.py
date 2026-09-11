@@ -25,7 +25,6 @@ from pymoo.optimize import minimize
 from pymoo.algorithms.moo.nsga2 import NSGA2
 from pymoo.operators.sampling.rnd import IntegerRandomSampling
 from pymoo.operators.crossover.pntx import TwoPointCrossover
-from pymoo.operators.mutation.pm import PolynomialMutation
 
 # Configuração de paths
 otimizacao_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +34,8 @@ if raiz_repo not in sys.path:
     sys.path.insert(0, raiz_repo)
 if otimizacao_dir not in sys.path:
     sys.path.insert(0, otimizacao_dir)
+
+from src.mutacao import MutacaoAleatoriaInteira
 
 from problema import MVT_VSP
 from src.PARAMETROS import caminho_pkl, LINHAS, POP_SIZE, N_GEN
@@ -96,8 +97,7 @@ def main():
             pop_size=POP_SIZE,
             sampling=IntegerRandomSampling(),
             crossover=TwoPointCrossover(),
-            # TODO (Mutação): substituir por operador de mutação aleatória (random choice)
-            mutation=PolynomialMutation(eta=20, vtype=int, prob=1.0 / n_ciclos),
+            mutation=MutacaoAleatoriaInteira(probabilidade=1.0 / n_ciclos),
             eliminate_duplicates=True
         )
 
@@ -108,7 +108,8 @@ def main():
             algorithm=algoritmo,
             termination=("n_gen", N_GEN),
             verbose=True,
-            save_history=True
+            save_history=True,
+            seed=1
         )
 
         X = resultado.X   # Cromossomos da Frente de Pareto
