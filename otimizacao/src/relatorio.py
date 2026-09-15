@@ -1,7 +1,7 @@
 """
 relatorio.py
 ------------
-Geração do relatório Markdown (report.md) para cada linha processada.
+Geração do relatório Markdown (relatorio.md) para cada linha processada.
 
 Conteúdo do relatório:
     - Cabeçalho com informações da run e da linha.
@@ -122,7 +122,7 @@ def gerar_relatorio(
     n_gen: int,
 ) -> None:
     """
-    Gera o report.md para a linha com comparativo da Frente de Pareto vs Baseline.
+    Gera o relatorio.md para a linha com comparativo da Frente de Pareto vs Baseline.
 
     Args:
         dir_linha (str):        Diretório de output da linha.
@@ -219,7 +219,7 @@ def gerar_relatorio(
     w(f"*Gerado em: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*")
 
     # Salvar
-    caminho = os.path.join(dir_linha, "report.md")
+    caminho = os.path.join(dir_linha, "relatorio.md")
     with open(caminho, "w", encoding="utf-8") as f:
         f.write("\n".join(linhas_md))
-    print(f"  [Report] report.md salvo: {caminho}")
+    print(f"  [Relatorio] relatorio.md salvo: {caminho}")

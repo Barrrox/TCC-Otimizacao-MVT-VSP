@@ -12,7 +12,7 @@ Fluxo de execução para cada linha:
         b. Avalia o cromossomo baseline.
         c. Salva raw_data.csv com X e F da Frente de Pareto.
         d. Gera os 3 gráficos (Pareto, HV, Evolução).
-        e. Gera o report.md comparativo.
+        e. Gera o relatorio.md comparativo.
     5. Exibe resumo final no terminal.
 """
 
