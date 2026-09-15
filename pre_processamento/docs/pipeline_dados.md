@@ -84,6 +84,11 @@ flowchart TD
     S8b["Exibe tabela de conferência\ne serializa resultado\n(calcular_cvkm.py)"]:::script
     I8[("CV_km por Tipo (JSON)\n02_intermed/geral/cvkm_por_tipo.json")]:::intermed
 
+    %% Ramo 9: gerar_cromossomo_base.py
+    S9a["Agrupa viagens por Ciclo_ID e cruza Frota"]:::script
+    S9b["Extracao da Moda por posicao<br>(gerar_cromossomo_base.py)"]:::script
+    I9[("Baseline Empirico (JSON)<br>03_processed/cromossomo_base.json")]:::final
+
     %% Integrador Final
     D1["Rateio Proporcional MCO (ADR 0016)\nTrip Chaining (ADR 0014)\n(distribuicao_embarques.py)"]:::script
     D2["Montagem da Estrutura de Entrada\n(montar_estrutura_entrada.py)"]:::script
@@ -113,6 +118,9 @@ flowchart TD
 
     I3 --> D1
     I5 --> D1
+
+    R5 --> S9a
+    I3 --> S9a --> S9b --> I9
 
     D1 --> D2
     I4 -.->|taxas| D2
@@ -299,3 +307,28 @@ CAB     = CAB_anual_total / prod_km_anual_conv            # constante global
 </details>
 
 **Saída Final:** `data/02_intermed/geral/cvkm_por_tipo.json`
+
+## 7. Geração do Cromossomo Base Real
+
+Inferência da alocação empírica de frota observada na operação real para efeitos de comparação no espaço multiobjetivo.
+
+### 7.1. Extração do Baseline
+**Script:** `src/gerar_cromossomo_base.py`
+
+| Entrada | Tipo | Caminho |
+| :--- | :--- | :--- |
+| **MCO Filtrado** | Intermediária | `data/02_intermed/mco_linhas/` |
+| **Cadastro de Frota** | Base Bruta | `data/01_raw/Frota/cadastro_frota_abril_2025.xlsx` |
+
+**Objetivo:** Cruzar o veículo real que operou a viagem com o cadastro da frota para inferir o Padrão ABNT utilizado. Como a operação sofre flutuações, extrai-se a **Moda** estatística do tipo de ônibus para cada `Ciclo_ID` ao longo dos dias úteis.
+
+<details>
+<summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
+
+- **Sequenciamento Cronológico:** Utiliza a mesma base matemática de emparelhamento do script de headways. Em viagens bidirecionais, a quantidade de ciclos no dia é truncada pelo mínimo de viagens entre PC1 e PC2 para garantir pareamento estrito.
+- **Mapeamento de Frota:** O código do veículo é convertido no índice de domínio do NSGA-II (0 a 3). Veículos de padrões ignorados ativam um *fallback* seguro.
+- **Moda Agregada:** A matriz de `Ciclo_ID` vs. `Data` é condensada extraindo a moda, garantindo a intenção operacional majoritária para aquele horário, isolando quebras e desvios pontuais.
+
+</details>
+
+**Saída Final:** `data/03_processed/cromossomo_base.json`
