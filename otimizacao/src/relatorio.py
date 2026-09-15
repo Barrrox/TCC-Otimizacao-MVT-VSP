@@ -107,12 +107,6 @@ def _formatar_delta(delta: float, unidade: str = "R$") -> str:
     return f"{sinal}{fmt_num(delta, 0)}"
 
 
-def _sinal_emoji(delta: float, menor_e_melhor: bool = True) -> str:
-    """Retorna emoji ✅ ou 🔴 conforme a direção da melhora."""
-    melhora = delta < 0 if menor_e_melhor else delta > 0
-    return "✅" if melhora else "🔴"
-
-
 def gerar_relatorio(
     dir_linha: str,
     linha: str,
@@ -191,17 +185,17 @@ def gerar_relatorio(
     w("## Comparativo: 3 Representantes da Frente de Pareto\n")
     w("> Legenda do cromossomo: **M**=Mini · **C**=Convencional · **P**=Padron · **A**=Articulado\n")
 
-    for nome, sol in [("⬇️ Menor Custo", mc), ("😊 Menor Desconforto", md), ("🎯 Knee Point (Equilíbrio)", kp)]:
+    for nome, sol in [("Menor Custo", mc), ("Menor Desconforto", md), ("Knee Point (Equilíbrio)", kp)]:
         w(f"### {nome}\n")
         w("| Objetivo | Valor NSGA-II | Baseline | Variação |")
         w("|----------|--------------|----------|----------|")
         w(
             f"| f₁ Custo | R$ {fmt_num(sol['f1'], 2)} | R$ {fmt_num(f_baseline[0], 2)} | "
-            f"{_formatar_delta(sol['delta_f1'])} {_sinal_emoji(sol['delta_f1'])} |"
+            f"{_formatar_delta(sol['delta_f1'])} |"
         )
         w(
             f"| f₂ Desconforto | {fmt_num(sol['f2'], 0)} pass·seg | {fmt_num(f_baseline[1], 0)} pass·seg | "
-            f"{_formatar_delta(sol['delta_f2'], unidade='')} {_sinal_emoji(sol['delta_f2'])} |"
+            f"{_formatar_delta(sol['delta_f2'], unidade='')} |"
         )
         w("")
         w("**Cromossomo:**")
