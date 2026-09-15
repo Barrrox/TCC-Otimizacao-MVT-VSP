@@ -19,7 +19,7 @@ class MutacaoAleatoriaInteira(Mutation):
 
         Y = X.copy()
 
-        print(Y[0])
+        # print(Y[0])
 
         # Sorteia quais genes sofrerão mutação de forma vetorizada (matriz booleana)
         fazer_mutacao = np.random.random(Y.shape) < self.probabilidade
@@ -28,7 +28,7 @@ class MutacaoAleatoriaInteira(Mutation):
         lim_inf = problema.xl[0]
         lim_sup = problema.xu[0]
 
-        print(fazer_mutacao[0])
+        # print(fazer_mutacao[0])
 
         # Aplica a mutação usando operação vetorial do pymoo
         num_mutacoes = np.sum(fazer_mutacao) # sum conta True como 1 e False como 0
@@ -48,6 +48,6 @@ class MutacaoAleatoriaInteira(Mutation):
             # Injeta os novos valores
             Y[fazer_mutacao] = novos_valores
 
-        print(Y[0])
-        input()
+        # print(Y[0])
+        # input()
         return Y
