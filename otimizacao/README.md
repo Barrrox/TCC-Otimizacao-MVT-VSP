@@ -42,7 +42,7 @@ Dentro dessa pasta, o sistema salvará:
    - `plot_pareto_front.png`: Gráfico de dispersão da Frente de Pareto.
    - `plot_convergence_hv.png`: Gráfico de convergência pelo indicador Hypervolume.
    - `plot_objectives_evol.png`: Gráfico da evolução do Ideal e Nadir.
-   - `report.md`: Um relatório Markdown comparativo destacando os 3 representantes da fronteira (Menor Custo, Menor Desconforto e *Knee Point*) frente ao *baseline* da linha real.
+   - `relatorio.md`: Um relatório Markdown comparativo destacando os 3 representantes da fronteira (Menor Custo, Menor Desconforto e *Knee Point*) frente ao *baseline* da linha real.
 
 ## Parâmetros e Hiperparâmetros
 

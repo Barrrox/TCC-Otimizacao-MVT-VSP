@@ -88,15 +88,26 @@ Ao projetar sua função de lotação (F2), o fluxo de acesso ficará eleganteme
 ```python
 # Simulando a viagem para o primeiro ciclo da linha usando ônibus Convencional
 ciclo = dados_uteis['638_01'].ciclos[0]
-lotacao_atual = 0
+lotacao_anterior = 0
+sobras_anterior = np.zeros(len(ciclo.tabela_mestre))
 
-for ped in ciclo.tabela_mestre:
-    # 1. Quantas pessoas descem?
-    desceram = lotacao_atual * ped.taxa_desembarque
-    lotacao_atual -= desceram
+for i, ped in enumerate(ciclo.tabela_mestre):
+    # 1. Condições de contorno (embutidas na matemática dos dados)
+    # Primeiro ponto tem taxa_desembarque=0. Último ponto tem embarques=0 e taxa_desembarque=1.
     
-    # 2. Quantas tentam subir?
-    subiram_tentativa = ped.embarques
+    # 2. Desembarques
+    desceram = lotacao_anterior * ped.taxa_desembarque
     
-    # ... aqui entra sua regra de capacidade limite ...
+    # 3. Lotação Nominal e Lotação a Bordo (Capacidade)
+    lot_nominal = lotacao_anterior + ped.embarques - desceram + sobras_anterior[i]
+    pass_abordo = min(lot_nominal, capacidade_veiculo) # Restrição de Capacidade física
+    
+    # 4. Sobras (Restrição de não-negatividade e excedente)
+    sobra_atual = max(0, lot_nominal - capacidade_veiculo)
+    
+    # 5. Atualização de estado para o próximo ponto e próximo ciclo
+    lotacao_anterior = pass_abordo
+    sobras_anterior[i] = sobra_atual
 ```
+
+**Nota sobre Restrições:** Note que o modelo não necessita de restrições rígidas externas (inequality constraints $g(x) \le 0$) na interface do NSGA-II. O ciclo de vida dos passageiros é 100% "fechado" pela simulação física (equações de conservação de fluxo), onde o domínio das variáveis de decisão já impede extrapolações, e as penalidades de Desconforto (F2) englobam automaticamente as sobras.
