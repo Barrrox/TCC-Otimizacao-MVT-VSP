@@ -298,44 +298,43 @@ fig_macro.add_trace(go.Bar(
     y=df_resumo["total_embarques"],
     name="Total Atendidos",
     marker_color="#455a64", # Cinza/Azul neutro para destacar as linhas
+    opacity=0.6,
     customdata=custom_data,
     hovertemplate="<b>%{x}</b><br>Total Atendidos: %{y:.0f}<extra></extra>"
 ))
 
-# Lotação Nominal Máxima (Linha)
-fig_macro.add_trace(go.Scatter(
+# Lotação Nominal Máxima (Barra)
+fig_macro.add_trace(go.Bar(
     x=ciclos_x,
     y=df_resumo["lot_nominal_max"],
     name="Lot. Nominal Máx",
-    mode="lines+markers",
-    line=dict(color="#ffffff", width=2),
-    marker=dict(size=8, color=cores_barras, line=dict(width=1, color="white")),
+    marker=dict(color=cores_barras, line=dict(width=1, color="white")),
     customdata=custom_data,
     hovertemplate="<b>%{x}</b><br>Lot. Máxima: %{y:.1f}<extra></extra>"
 ))
 
-# Capacidade do ônibus escolhido (Step line)
+# Destaca a Superlotação (Ponta da barra que excedeu a capacidade)
+excesso = [max(0, lot - cap) for lot, cap in zip(df_resumo["lot_nominal_max"], df_resumo["capacidade"])]
+if any(v > 0 for v in excesso):
+    fig_macro.add_trace(go.Bar(
+        x=ciclos_x,
+        y=excesso,
+        base=df_resumo["capacidade"],
+        name="Superlotação",
+        marker=dict(color="rgba(255, 82, 82, 0.85)", line=dict(width=1, color="white"), pattern=dict(shape="/", fgcolor="#ffffff")),
+        hoverinfo="skip"
+    ))
+
+# Capacidade do ônibus escolhido (Step line por último para ficar em primeiro plano)
 fig_macro.add_trace(go.Scatter(
     x=ciclos_x,
     y=df_resumo["capacidade"],
     name="Capacidade",
     mode="lines",
-    line=dict(color="#b0bec5", width=2, dash="dot", shape="vh"),
+    line=dict(color=COR_ALERTA, width=3, dash="dash", shape="vh"),
     customdata=custom_data,
     hoverinfo="skip"
 ))
-
-# Marca viagens com sobra
-mask_sobra = df_resumo["tem_sobra"]
-if mask_sobra.any():
-    fig_macro.add_trace(go.Scatter(
-        x=[ciclos_x[i] for i, val in enumerate(mask_sobra) if val],
-        y=[df_resumo["lot_nominal_max"].iloc[i] for i, val in enumerate(mask_sobra) if val],
-        mode="markers",
-        name="Alerta Sobra",
-        marker=dict(symbol="star", size=14, color=COR_ALERTA, line=dict(width=1, color="white")),
-        hoverinfo="skip"
-    ))
 
 # Scroll horizontal via layout width
 largura = max(1000, len(df_resumo) * 50)
@@ -344,7 +343,7 @@ fig_macro.update_layout(
     paper_bgcolor="#1a1a2e",
     plot_bgcolor="#0f3460",
     font=dict(color="#ffffff"),
-    barmode="relative",
+    barmode="overlay",
     hovermode="x unified",
     legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
     margin=dict(l=10, r=10, t=60, b=10),
