@@ -44,12 +44,14 @@ class MVT_VSP(ElementwiseProblem):
 
         n_pontos = len(self.ciclos[0].tabela_mestre)
 
-        # Array com numero de sobras da viagem anterior
-        # O index i guarda a sobra do ponto i para o próximo ônibus
-        array_sobra_anterior = np.zeros(n_pontos)
+        
 
         # Para cada viagem (tipo de onibus escolhido)
         for v, tipo_onibus in enumerate(x):
+
+            # Array com numero de sobras da viagem anterior
+            # O index i guarda a sobra do ponto i para o próximo ônibus
+            array_sobra_anterior = np.zeros(n_pontos)
 
             ##### Calcula CUSTO da solução (f1) #####
             
