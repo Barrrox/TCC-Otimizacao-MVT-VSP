@@ -245,6 +245,12 @@ Filtra as planilhas brutas de estimativa da Prefeitura. Aplica o mapa `De/Para` 
 
 **Objetivo:** Consolidar todos os outputs intermediários (embarques rateados, taxas históricas, distâncias, tempos, headways, parâmetros de frota e custos) em uma única estrutura otimizada (`.pkl`) para rápido consumo em memória pelo NSGA-II.
 
+<details>
+<summary><b>🛠 Regras de Limpeza e Tratamento</b></summary>
+
+- **Imputação de Ciclos Órfãos (Fallback de Vizinhança):** Devido ao algoritmo de *nearest-match* (ADR 0020), viagens reais podem se acumular em ciclos adjacentes, deixando alguns ciclos teóricos sem associação (0 embarques). Para impedir que o NSGA-II receba viagens irrealisticamente vazias, o pipeline identifica esses ciclos órfãos e imputa a curva de embarques integral (PED a PED) copiada do ciclo válido cronologicamente mais próximo (ADR 0023).
+</details>
+
 **Saída Final:** `data/03_processed/estrutura_nsga2.pkl`
 
 ## 5. Ciclo de Vida dos Parâmetros Físicos da Frota

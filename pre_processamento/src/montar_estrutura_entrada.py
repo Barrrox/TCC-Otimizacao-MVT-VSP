@@ -437,6 +437,21 @@ def montar_linha(linha: str, base_intermed: str, cvkm: dict) -> LinhaData:
         ))
 
     ciclos.sort(key=lambda c: c.ciclo_id)
+
+    # [1.8] Imputação de Ciclos Órfãos (Fallback de vizinhança)
+    # Identifica ciclos zerados e copia embarques do ciclo válido mais próximo
+    validos = [c for c in ciclos if sum(p.embarques for p in c.tabela_mestre) > 0.0]
+    if validos and len(validos) < len(ciclos):
+        for ciclo in ciclos:
+            if sum(p.embarques for p in ciclo.tabela_mestre) == 0.0:
+                closest_valid = min(
+                    validos, 
+                    key=lambda vc: abs(vc.hora_saida_min - ciclo.hora_saida_min)
+                )
+                for ped_idx, ped in enumerate(ciclo.tabela_mestre):
+                    if ped_idx < len(closest_valid.tabela_mestre):
+                        ped.embarques = closest_valid.tabela_mestre[ped_idx].embarques
+
     log.info(
         f"    {len(ciclos)} ciclos montados | "
         f"{len(ciclos[0].tabela_mestre)} PEDs/ciclo"
