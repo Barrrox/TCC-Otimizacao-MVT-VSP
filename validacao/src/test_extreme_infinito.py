@@ -5,7 +5,10 @@ import pytest
 import math
 import copy
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'otimizacao')))
+otimizacao_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'otimizacao'))
+raiz_repo = os.path.abspath(os.path.join(otimizacao_dir, '..'))
+sys.path.insert(0, raiz_repo)
+sys.path.insert(0, otimizacao_dir)
 from src.problema import MVT_VSP
 from src.PARAMETROS import caminho_pkl
 
