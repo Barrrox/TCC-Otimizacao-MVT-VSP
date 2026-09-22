@@ -35,5 +35,3 @@ Fonte: VERIFICATION AND VALIDATION OF SIMULATION MODELS (Sargent)
 14. Rastros: Rastrear o comportamento de entidades no modelo.
 15. Testes de Turing: Indivíduos que tem conhecimento no domínio são questionados se conseguem distinguir as saídas do modelo e do sistema real.
 
-O que validar:  Comportamento de custo variável. Comportamento do desconforto -> validar comportamento de embarques e desembarques
-Como?

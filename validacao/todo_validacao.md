@@ -16,12 +16,6 @@ Abaixo, as tarefas estão ordenadas de forma lógica e sequencial. Não adianta 
 - [ ] **Extreme Condition (Demanda Zero):** Injetar 0 passageiros no dia. Validar se Custo = Fixo + Morta e Desconforto = 0.
 - [ ] **Extreme Condition (Demanda Infinita):** Injetar demanda além da capacidade da frota. Validar se o código acumula as sobras corretamente sem travar a memória.
 
-### 🟠 Prioridade 2: Validação de Parâmetros (Os Preços estão Certos?)
-*Se o custo do diesel e os multiplicadores de R$/Km estiverem fora da realidade, o NSGA-II vai priorizar os ônibus errados.*
-
-- [ ] **Historical Data Validation (Custos vs Realidade):** Alimentar o simulador com frota/demanda de um mês fechado. Comparar o *Custo Operacional Total* do Python com os balanços financeiros reportados pela SUMOB.
-- [ ] **Face Validity:** Submeter as equações de custo finais à revisão do Orientador.
-
 ### 🟡 Prioridade 3: Confiabilidade do NSGA-II (A Resposta é Sólida?)
 *Antes de celebrar os resultados, precisamos provar que o algoritmo convergiu e não achou a resposta "por sorte".*
 
