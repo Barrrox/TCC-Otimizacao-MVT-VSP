@@ -12,7 +12,8 @@ otimizacao/
 ├── src/                # Código-fonte principal da engine de otimização
 │   ├── PARAMETROS.py       # Configurações globais e hiperparâmetros do NSGA (FONTE DA VERDADE)
 │   ├── main.py             # Arquivo orquestrador e ponto de entrada da execução
-│   ├── modelo.py           # Definição matemática do Problema (MVT_VSP) no formato Pymoo
+│   ├── problema.py         # Definição matemática do Problema (MVT_VSP) no formato Pymoo
+│   ├── mutacao.py          # Operador de mutação customizado (Problemas Inteiros)
 │   ├── resultado_manager.py# Gerenciamento de persistência de dados (pastas, CSVs, metadata)
 │   ├── visualizacao.py     # Geração de gráficos (Frente de Pareto, Hypervolume, Evolução)
 │   ├── relatorio.py        # Geração automática de relatórios Markdown (.md)
