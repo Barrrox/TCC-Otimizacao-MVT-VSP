@@ -16,7 +16,6 @@ def setup_zero():
     linhaData = copy.deepcopy(dados['dias']['util']['638_01'])
     frotaDados = dados['parametros_frota']
     
-    # Forçar demanda zero
     for ciclo in linhaData.ciclos:
         for ponto in ciclo.tabela_mestre:
             ponto.embarques = 0.0
@@ -28,7 +27,6 @@ def test_demanda_zero(setup_zero):
     linhaData, frotaDados = setup_zero
     prob = MVT_VSP(linhaData, frotaDados)
     
-    # Todos Convencionais
     x = [1] * prob.n_ciclos
     out = {}
     prob._evaluate(x, out)

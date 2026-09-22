@@ -17,11 +17,10 @@ def setup_infinito():
     linhaData = copy.deepcopy(dados['dias']['util']['638_01'])
     frotaDados = dados['parametros_frota']
     
-    # Forçar demanda infinita
     for ciclo in linhaData.ciclos:
         for ponto in ciclo.tabela_mestre:
             ponto.embarques = 1000000.0
-            ponto.taxa_desembarque = 0.0 # Sem desembarque para maximizar lotação
+            ponto.taxa_desembarque = 0.0 
             
     return linhaData, frotaDados
 
@@ -29,20 +28,16 @@ def test_demanda_infinita(setup_infinito):
     linhaData, frotaDados = setup_infinito
     prob = MVT_VSP(linhaData, frotaDados)
     
-    # Executa com cromossomo [1, 1, 1...] (Convencional)
     x = [1] * prob.n_ciclos
     out = {}
     
-    # Assert 1: Deve rodar sem Crash/Exceção
     prob._evaluate(x, out)
     
     f1, f2 = out["F"]
     
-    # O fitness numérico deve se manter válido (sem overflow numpy/float64 gerando inf ou nan)
     assert not math.isnan(f1) and not math.isinf(f1), f"F1 inválido: {f1}"
     assert not math.isnan(f2) and not math.isinf(f2), f"F2 inválido: {f2}"
 
-    # Assert 2: Verificando vazamento de `array_sobra_anterior` (Crescimento descontrolado)
     prob_single = MVT_VSP(linhaData, frotaDados)
     prob_single.ciclos = [linhaData.ciclos[0]] 
     prob_single.n_ciclos = 1
@@ -57,9 +52,6 @@ def test_demanda_infinita(setup_infinito):
     prob_double._evaluate([1, 1], out_2)
     f2_double = out_2["F"][1]
 
-    # Se a sobra vaza de um ciclo pro outro (não reinicia a matriz), o Desconforto (f2) de 2 ciclos
-    # consecutivos e idênticos na mesma demanda infinita será exponencialmente maior, não apenas 2x.
-    # Tolerância para o linear: 2x + 10%
     if f2_double > (f2_single * 2.1):
         pytest.fail(f"BUG DETECTADO (Sargent - Logical Trace): array_sobra_anterior NÃO RESETA. "
                     f"F2(1 ciclo) = {f2_single:e}, F2(2 ciclos) = {f2_double:e} (Crescimento de {f2_double/f2_single:.2f}x)")
