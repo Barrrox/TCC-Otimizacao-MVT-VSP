@@ -28,7 +28,7 @@ _IMPL_DIR = os.path.dirname(_DASHBOARD_DIR)
 if _IMPL_DIR not in sys.path:
     sys.path.insert(0, _IMPL_DIR)
 
-_PKL_PATH = os.path.join(_IMPL_DIR, "otimizacao", "entrada", "estrutura_nsga2.pkl")
+_PKL_PATH = os.path.join(_IMPL_DIR, "pre_processamento", "data", "03_processed", "estrutura_nsga2.pkl")
 _BASELINE_PATH = os.path.join(
     _IMPL_DIR, "pre_processamento", "data", "03_processed", "cromossomo_base.json"
 )
