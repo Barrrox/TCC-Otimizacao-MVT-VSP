@@ -25,6 +25,7 @@ from pymoo.optimize import minimize
 from pymoo.algorithms.moo.nsga2 import NSGA2
 from pymoo.operators.sampling.rnd import IntegerRandomSampling
 from pymoo.operators.crossover.pntx import TwoPointCrossover
+from pymoo.termination.default import DefaultMultiObjectiveTermination
 
 # Configuração de paths
 otimizacao_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,7 +39,7 @@ if otimizacao_dir not in sys.path:
 from src.mutacao import MutacaoAleatoriaInteira
 
 from problema import MVT_VSP
-from src.PARAMETROS import caminho_pkl, LINHAS, POP_SIZE, N_GEN
+from src.PARAMETROS import caminho_pkl, LINHAS, POP_SIZE, N_GEN, FTOL, PERIOD
 from src.resultado_manager import criar_estrutura_out, salvar_metadata, salvar_raw_data
 from src.baseline import construir_cromossomo_base, avaliar_baseline, info_baseline
 from src.visualizacao import plot_pareto_front, plot_convergence_hv, plot_objectives_evol
@@ -101,12 +102,21 @@ def main():
             eliminate_duplicates=True
         )
 
+        # Configura a Política de Parada (Early Stopping)
+        termination = DefaultMultiObjectiveTermination(
+            xtol=1e-8,
+            cvtol=1e-6,
+            ftol=FTOL,
+            period=PERIOD,
+            n_max_gen=N_GEN
+        )
+
         # Executa o NSGA-II
-        print(f"\n  Executando NSGA-II ({POP_SIZE} indivíduos × {N_GEN} gerações)...")
+        print(f"\n  Executando NSGA-II (Pop: {POP_SIZE}, Max Gen: {N_GEN}, Early Stop: {PERIOD} gens)...")
         resultado = minimize(
             problem=problema,
             algorithm=algoritmo,
-            termination=("n_gen", N_GEN),
+            termination=termination,
             verbose=True,
             save_history=True,
             seed=1
