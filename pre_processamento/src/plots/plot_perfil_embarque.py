@@ -33,7 +33,7 @@ def plot_perfil(linha, tipo_dia):
     df_agg = df.groupby(["Seq_Ciclo", "SENTIDO"])["Embarques_Rateados"].mean().reset_index()
 
     plt.figure(figsize=(12, 6))
-    sns.lineplot(data=df_agg, x="Seq_Ciclo", y="Embarques_Rateados", hue="SENTIDO", marker="o", linewidth=2)
+    sns.barplot(data=df_agg, x="Seq_Ciclo", y="Embarques_Rateados", hue="SENTIDO")
     
     # Marcar apenas o PC2 (ponto de virada entre Ida e Volta)
     if max_ida > 0 and max_ida < df["Seq_Ciclo"].max():

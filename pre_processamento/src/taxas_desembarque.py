@@ -44,7 +44,7 @@ def determinar_tipo_dia(dia_str):
     if d in DIAS_DOM:  return 'domingo'
     return None
 
-def calcular_taxas(df, tipo_dia, linha_id):
+def calcular_taxas(df, tipo_dia, linha_id, terminais):
     # Converter colunas numéricas
     df['Sequencia do PED'] = pd.to_numeric(df['Sequencia do PED'], errors='coerce')
     df['Desembarque']      = pd.to_numeric(df['Desembarque'], errors='coerce').fillna(0)
@@ -130,7 +130,34 @@ def calcular_taxas(df, tipo_dia, linha_id):
     # Arredondar para ficar apresentável (ex: 4 casas decimais)
     agrupado['Taxa_Desembarque'] = agrupado['Taxa_Desembarque'].round(4)
     
-    # Garantir que a taxa não passe de 1.0 (anomalias de dados)
+    # Reindexar para garantir que o terminal existe em todas as faixas horárias daquela rota
+    faixas = agrupado['Faixa_Horaria'].unique()
+    rotas = agrupado['Rota'].unique()
+    novos_terminais = []
+    
+    for r in rotas:
+        t = terminais.get(r)
+        if t is not None:
+            for f in faixas:
+                mask = (agrupado['Faixa_Horaria'] == f) & (agrupado['Rota'] == r) & (agrupado['Sequencia do PED'] == t)
+                if not mask.any():
+                    # Obter endereço do terminal de algum registro, se possível
+                    ender_serie = df[(df['Rota'] == r) & (df['Sequencia do PED'] == t)]['Endereco do PED']
+                    ender = ender_serie.iloc[0] if not ender_serie.empty else 'Terminal Forcado'
+                    novos_terminais.append({
+                        'Faixa_Horaria': f,
+                        'Rota': r,
+                        'Sequencia do PED': t,
+                        'Endereco do PED': ender,
+                        'Desembarque': 0.0,
+                        'Saldo_Anterior': 0.0,
+                        'Taxa_Desembarque': 0.0 # Sem forcing, apenas preenchimento para garantir formato
+                    })
+                    
+    if novos_terminais:
+        agrupado = pd.concat([agrupado, pd.DataFrame(novos_terminais)], ignore_index=True)
+
+    # Garantir que a taxa não passe de 1.0 (anomalias de dados) para os demais pontos
     agrupado['Taxa_Desembarque'] = agrupado['Taxa_Desembarque'].clip(upper=1.0)
     
     # 5. Salvar resultado
@@ -161,6 +188,11 @@ def main():
         
         # Mapeamento de Agrupamento Espacial (ADR 0007 e 0008)
         mapa_file = os.path.join(CAMINHOS.DIR_DISTANCIAS_PONTOS, f"mapa_peds_{linha}.csv")
+        
+        # Encontrar terminal ANTES do mapeamento
+        terminais_orig = df_base.groupby('Rota')['Sequencia do PED'].max().to_dict()
+        terminais = terminais_orig.copy()
+        
         if os.path.exists(mapa_file):
             df_mapa = pd.read_csv(mapa_file, sep=';')
             df_mapa['Rota'] = df_mapa['Rota'].str.strip()
@@ -168,6 +200,9 @@ def main():
             df_mapa['PED_Final'] = pd.to_numeric(df_mapa['PED_Final'], errors='coerce')
             
             dict_mapa = df_mapa.set_index(['Rota', 'PED_Original'])['PED_Final'].to_dict()
+            
+            # Mapear os terminais originais para o PED_Final
+            terminais = {rota: dict_mapa.get((rota, max_seq), max_seq) for rota, max_seq in terminais_orig.items()}
             
             def map_ped(row):
                 key = (row['Rota'], row['Sequencia do PED'])
@@ -179,13 +214,13 @@ def main():
         # Mapear o tipo de dia
         df_base['Tipo_Dia'] = df_base['Dia Semana'].apply(determinar_tipo_dia)
         
-        # Iterar sobre cada tipo de dia disponível na base da linha
-        for tipo_dia in ['util', 'sabado', 'domingo']:
+        # Iterar sobre cada tipo de dia disponível na base da linha (apenas util)
+        for tipo_dia in ['util']:
             df_dia = df_base[df_base['Tipo_Dia'] == tipo_dia].copy()
             if df_dia.empty:
                 print(f"  [{linha} - {tipo_dia}] -> Sem dados.")
             else:
-                calcular_taxas(df_dia, tipo_dia, linha)
+                calcular_taxas(df_dia, tipo_dia, linha, terminais)
                 
     print("\nProcesso finalizado!")
 

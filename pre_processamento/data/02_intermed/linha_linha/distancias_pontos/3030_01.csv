@@ -40,8 +40,7 @@ Pc1->Pc2;38;39;AVE NOSSA SENHORA DO CARMO 350                                   
 Pc1->Pc2;39;40;AVE NOSSA SENHORA DO CARMO 624                                        ;AVE NOSSA SENHORA DO CARMO 900                                        ;307.67
 Pc1->Pc2;40;41;AVE NOSSA SENHORA DO CARMO 900                                        ;AVE NOSSA SENHORA DO CARMO 1356                                       ;323.63
 Pc1->Pc2;41;42;AVE NOSSA SENHORA DO CARMO 1356                                       ;AVE NOSSA SENHORA DO CARMO 1690                                       ;350.59
-Pc1->Pc2;42;43;AVE NOSSA SENHORA DO CARMO 1690                                       ;AVE NOSSA SENHORA DO CARMO 1900                                       ;129.59
-Pc1->Pc2;43;44;AVE NOSSA SENHORA DO CARMO 1900                                       ;AVE NOSSA SENHORA DO CARMO 2190                                       ;350.69
+Pc1->Pc2;42;44;AVE NOSSA SENHORA DO CARMO 1690                                       ;AVE NOSSA SENHORA DO CARMO 2190                                       ;480.28
 Pc1->Pc2;44;45;AVE NOSSA SENHORA DO CARMO 2190                                       ;ROD BR TREZENTOS E CINQUENTA E SEIS 2906                              ;526.15
 Pc1->Pc2;45;46;ROD BR TREZENTOS E CINQUENTA E SEIS 2906                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 2500                              ;772.04
 Pc1->Pc2;46;47;ROD BR TREZENTOS E CINQUENTA E SEIS 2500                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 2750                              ;696.42
@@ -55,9 +54,3 @@ Pc1->Pc2;55;56;RUA SAO PEDRO DA ALDEIA 300                                      
 Pc1->Pc2;56;57;RUA SAO PEDRO DA ALDEIA 730                                           ;RUA RIO DAS FLORES 125                                                ;155.68
 Pc1->Pc2;57;58;RUA RIO DAS FLORES 125                                                ;RUA TRES RIOS 270                                                     ;420.1
 Pc1->Pc2;58;59;RUA TRES RIOS 270                                                     ;RUA SAO JOAO DE MERITI 186                                            ;96.52
-Pc1->Pc2;59;60;RUA SAO JOAO DE MERITI 186                                            ;RUA RIO DAS FLORES 119                                                ;144.91
-Pc1->Pc2;60;62;RUA RIO DAS FLORES 119                                                ;RUA PROFESSOR OTILIO MACEDO 36                                        ;782.43
-Pc1->Pc2;62;63;RUA PROFESSOR OTILIO MACEDO 36                                        ;RUA PROFESSOR OTILIO MACEDO 236                                       ;246.74
-Pc1->Pc2;63;64;RUA PROFESSOR OTILIO MACEDO 236                                       ;RUA DOS MOICANOS 415                                                  ;102.8
-Pc1->Pc2;64;65;RUA DOS MOICANOS 415                                                  ;RUA JERONIMO MARCUCCI 352                                             ;111.67
-Pc1->Pc2;65;66;RUA JERONIMO MARCUCCI 352                                             ;RUA ALICE TERAIAMA 100                                                ;66.04

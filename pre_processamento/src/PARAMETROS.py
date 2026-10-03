@@ -49,7 +49,7 @@ PADRAO_EXCLUIDO = "86"
 DENSIDADE_LEGAL_MINIBUS: int = 4   # pass/m²  — aplicável ao padrão MINIÔNIBUS
 DENSIDADE_LEGAL_PADRAO:  int = 5   # pass/m²  — aplicável a CONVENCIONAL, BRT PADRON e BRT ARTICULADO
 
-# Mapeamento padrão → densidade legal, consumido por gerar_parametros_frota.py
+# Mapeamento padrão -> densidade legal, consumido por gerar_parametros_frota.py
 DENSIDADE_LEGAL_POR_PADRAO: dict = {
     "MINIÔNIBUS":      DENSIDADE_LEGAL_MINIBUS,
     "CONVENCIONAL":    DENSIDADE_LEGAL_PADRAO,
@@ -152,7 +152,7 @@ CPA_MENSAL = {
 KM_VEICULO_MES_SUPLE = 4_483.73   # km/veículo/mês — Sistema Suplementar (mini)
 KM_VEICULO_MES_CONV  = 4_871.63   # km/veículo/mês — Sistema Convencional (basico, padron, articulado)
 
-# Mapeamento tipo → km/veíc/mês (usado por calcular_cvkm.py)
+# Mapeamento tipo -> km/veíc/mês (usado por calcular_cvkm.py)
 KM_VEICULO_MES = {
     "mini":        KM_VEICULO_MES_SUPLE,
     "basico":      KM_VEICULO_MES_CONV,

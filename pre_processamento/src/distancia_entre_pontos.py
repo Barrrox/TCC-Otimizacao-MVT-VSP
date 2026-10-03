@@ -65,9 +65,13 @@ def calcular_distancias():
             
         df_peds = pd.read_csv(arquivo_peds, sep=';')
         df_peds.columns = df_peds.columns.str.strip()
-        df_peds['Sequencia do PED'] = pd.to_numeric(df_peds['Sequencia do PED'], errors='coerce')
-        df_peds = df_peds.dropna(subset=['Sequencia do PED', 'Latitude', 'Longitude'])
+        df_peds['Dia Semana'] = df_peds['Dia Semana'].astype(str).str.strip().str.lower()
         
+        # [Correção]: Filtrar apenas dias úteis para evitar mistura de itinerários de datas diferentes (fim de semana)
+        dias_uteis = {'segunda', 'terca', 'terça', 'quarta', 'quinta', 'sexta', 'util', 'útil'}
+        df_peds = df_peds[df_peds['Dia Semana'].isin(dias_uteis)]
+        
+        df_peds['Sequencia do PED'] = pd.to_numeric(df_peds['Sequencia do PED'], errors='coerce')
         df_peds = df_peds.dropna(subset=['Sequencia do PED', 'Latitude', 'Longitude'])
         
         peds_unicos = df_peds.groupby(['Rota', 'Sequencia do PED']).first().reset_index()

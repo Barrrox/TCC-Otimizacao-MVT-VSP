@@ -24,12 +24,12 @@ Pc1->Pc2;23;24;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11299                    
 Pc1->Pc2;24;25;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10871                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10371                         ;515.71
 Pc1->Pc2;25;26;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10371                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10121                         ;245.78
 Pc1->Pc2;26;27;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10121                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 9771                          ;353.41
-Pc1->Pc2;27;28;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 9771                          ;RUA FARIAS BRITO 193                                                  ;772.19
-Pc1->Pc2;28;29;RUA FARIAS BRITO 193                                                  ;RUA FARIAS BRITO 5                                                    ;270.73
+Pc1->Pc2;27;28;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 9771                          ;RUA FARIAS BRITO 199                                                  ;837.51
+Pc1->Pc2;28;29;RUA FARIAS BRITO 199                                                  ;RUA FARIAS BRITO 5                                                    ;205.42
 Pc1->Pc2;29;30;RUA FARIAS BRITO 5                                                    ;RUA LAFAIETE BRANDAO 315                                              ;405.4
-Pc1->Pc2;30;31;RUA LAFAIETE BRANDAO 315                                              ;AVE AMAZONAS 9400                                                     ;1117.31
-Pc1->Pc2;31;32;AVE AMAZONAS 9400                                                     ;AVE AMAZONAS 9610                                                     ;148.86
-Pc1->Pc2;32;33;AVE AMAZONAS 9610                                                     ;AVE GAL.DAVID SARNOFF 9407                                            ;1012.77
+Pc1->Pc2;30;31;RUA LAFAIETE BRANDAO 315                                              ;AVE AMAZONAS 9610                                                     ;1266.17
+Pc1->Pc2;31;32;AVE AMAZONAS 9610                                                     ;AVE CARDEAL EUGENIO PACELLI 230                                       ;267.6
+Pc1->Pc2;32;33;AVE CARDEAL EUGENIO PACELLI 230                                       ;AVE GAL.DAVID SARNOFF 9407                                            ;745.17
 Pc1->Pc2;33;34;AVE GAL.DAVID SARNOFF 9407                                            ;AVE GAL.DAVID SARNOFF 4123                                            ;227.01
 Pc1->Pc2;34;35;AVE GAL.DAVID SARNOFF 4123                                            ;AVE TITO FULGENCIO 250                                                ;440.62
 Pc1->Pc2;35;36;AVE TITO FULGENCIO 250                                                ;AVE TITO FULGENCIO 604                                                ;290.43
@@ -38,48 +38,45 @@ Pc1->Pc2;37;38;AVE TITO FULGENCIO 856                                           
 Pc1->Pc2;38;39;AVE TITO FULGENCIO 1136                                               ;AVE TERESA CRISTINA 29                                                ;623.86
 Pc1->Pc2;39;40;AVE TERESA CRISTINA 29                                                ;AVE TERESA CRISTINA 9908                                              ;169.72
 Pc1->Pc2;40;41;AVE TERESA CRISTINA 9908                                              ;AVE TERESA CRISTINA 10020                                             ;296.82
-Pc1->Pc2;41;42;AVE TERESA CRISTINA 10020                                             ;AVE TERESA CRISTINA 10152                                             ;113.46
-Pc1->Pc2;42;43;AVE TERESA CRISTINA 10152                                             ;RUA BOAVENTURA COSTA 7                                                ;658.07
 Pc2->Pc1;1;2;RUA BOAVENTURA COSTA 7                                                ;AVE TERESA CRISTINA 10105                                             ;517.04
 Pc2->Pc1;2;3;AVE TERESA CRISTINA 10105                                             ;AVE TERESA CRISTINA 10003                                             ;216.51
 Pc2->Pc1;3;4;AVE TERESA CRISTINA 10003                                             ;AVE TERESA CRISTINA 9931                                              ;214.64
 Pc2->Pc1;4;5;AVE TERESA CRISTINA 9931                                              ;AVE TERESA CRISTINA 21                                                ;191.49
-Pc2->Pc1;5;6;AVE TERESA CRISTINA 21                                                ;AVE TITO FULGENCIO 1165                                               ;2457.77
-Pc2->Pc1;6;7;AVE TITO FULGENCIO 1165                                               ;AVE TITO FULGENCIO 905                                                ;203.4
-Pc2->Pc1;7;8;AVE TITO FULGENCIO 905                                                ;AVE TITO FULGENCIO 345                                                ;578.22
-Pc2->Pc1;8;9;AVE TITO FULGENCIO 345                                                ;AVE GAL.DAVID SARNOFF 9406                                            ;682.63
-Pc2->Pc1;9;10;AVE GAL.DAVID SARNOFF 9406                                            ;AVE AMAZONAS 9615                                                     ;928.62
-Pc2->Pc1;10;11;AVE AMAZONAS 9615                                                     ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 8032                          ;853.22
-Pc2->Pc1;11;12;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 8032                          ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 8604                          ;542.74
-Pc2->Pc1;12;13;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 8604                          ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 9932                          ;1338.82
-Pc2->Pc1;13;14;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 9932                          ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10410                         ;476.66
-Pc2->Pc1;14;15;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10410                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10830                         ;419.08
-Pc2->Pc1;15;16;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10830                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11060                         ;229.38
-Pc2->Pc1;16;17;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11060                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11430                         ;370.05
-Pc2->Pc1;17;18;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11430                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11950                         ;549.29
-Pc2->Pc1;18;19;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11950                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 12188                         ;352.14
-Pc2->Pc1;19;20;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 12188                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 12768                         ;556.68
-Pc2->Pc1;20;21;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 12768                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 13390                         ;621.62
-Pc2->Pc1;21;22;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 13390                         ;AVE DOM PEDRO II 5001                                                 ;257.59
-Pc2->Pc1;22;23;AVE DOM PEDRO II 5001                                                 ;AVE DOM PEDRO II 4774                                                 ;415.26
-Pc2->Pc1;23;24;AVE DOM PEDRO II 4774                                                 ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 13530                         ;417.13
-Pc2->Pc1;24;25;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 13530                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 13750                         ;207.83
-Pc2->Pc1;25;26;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 13750                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14116                         ;375.16
-Pc2->Pc1;26;27;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14116                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14320                         ;226.51
-Pc2->Pc1;27;28;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14320                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14760                         ;405.27
-Pc2->Pc1;28;29;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14760                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 15160                         ;469.41
-Pc2->Pc1;29;30;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 15160                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16010                         ;815.06
-Pc2->Pc1;30;31;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16010                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16330                         ;380.36
-Pc2->Pc1;31;32;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16330                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16660                         ;267.48
-Pc2->Pc1;32;33;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16660                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 17430                         ;776.03
-Pc2->Pc1;33;34;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 17430                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 17890                         ;464.82
-Pc2->Pc1;34;35;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 17890                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 18460                         ;577.26
-Pc2->Pc1;35;36;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 18460                         ;RUA JOSE CLETO 1747                                                   ;804.32
-Pc2->Pc1;36;37;RUA JOSE CLETO 1747                                                   ;RUA JOSE CLETO 1261                                                   ;438.98
-Pc2->Pc1;37;38;RUA JOSE CLETO 1261                                                   ;RUA JOSE CLETO 1011                                                   ;287.11
-Pc2->Pc1;38;39;RUA JOSE CLETO 1011                                                   ;RUA JOSE CLETO 663                                                    ;257.9
-Pc2->Pc1;39;40;RUA JOSE CLETO 663                                                    ;RUA JOSE CLETO 511                                                    ;218.76
-Pc2->Pc1;40;41;RUA JOSE CLETO 511                                                    ;RUA JOSE CLETO 261                                                    ;241.83
-Pc2->Pc1;41;42;RUA JOSE CLETO 261                                                    ;RUA JOSE CLETO 69                                                     ;179.98
-Pc2->Pc1;42;43;RUA JOSE CLETO 69                                                     ;AVE CRISTIANO MACHADO 4000                                            ;607.71
-Pc2->Pc1;43;44;AVE CRISTIANO MACHADO 4000                                            ;AVE CRISTIANO MACHADO 5600                                            ;1257.57
+Pc2->Pc1;5;6;AVE TERESA CRISTINA 21                                                ;RUA GARCIA RODRIGUES 77                                               ;2145.13
+Pc2->Pc1;6;7;RUA GARCIA RODRIGUES 77                                               ;AVE TITO FULGENCIO 1165                                               ;312.63
+Pc2->Pc1;7;8;AVE TITO FULGENCIO 1165                                               ;AVE TITO FULGENCIO 905                                                ;203.4
+Pc2->Pc1;8;9;AVE TITO FULGENCIO 905                                                ;AVE TITO FULGENCIO 345                                                ;578.22
+Pc2->Pc1;9;10;AVE TITO FULGENCIO 345                                                ;AVE GAL.DAVID SARNOFF 5536                                            ;474.32
+Pc2->Pc1;10;11;AVE GAL.DAVID SARNOFF 5536                                            ;AVE GAL.DAVID SARNOFF 9406                                            ;208.31
+Pc2->Pc1;11;12;AVE GAL.DAVID SARNOFF 9406                                            ;AVE CARDEAL EUGENIO PACELLI 229                                       ;658.96
+Pc2->Pc1;12;13;AVE CARDEAL EUGENIO PACELLI 229                                       ;AVE AMAZONAS 9615                                                     ;269.66
+Pc2->Pc1;13;14;AVE AMAZONAS 9615                                                     ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 8032                          ;853.22
+Pc2->Pc1;14;15;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 8032                          ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 8604                          ;542.74
+Pc2->Pc1;15;16;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 8604                          ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 9932                          ;1338.82
+Pc2->Pc1;16;17;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 9932                          ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10410                         ;476.66
+Pc2->Pc1;17;18;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10410                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10830                         ;419.08
+Pc2->Pc1;18;19;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 10830                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11060                         ;229.38
+Pc2->Pc1;19;20;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11060                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11430                         ;370.05
+Pc2->Pc1;20;21;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11430                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11950                         ;549.29
+Pc2->Pc1;21;22;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 11950                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 12188                         ;352.14
+Pc2->Pc1;22;23;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 12188                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 12768                         ;556.68
+Pc2->Pc1;23;24;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 12768                         ;AVE DOM PEDRO II 5001                                                 ;879.21
+Pc2->Pc1;24;25;AVE DOM PEDRO II 5001                                                 ;AVE DOM PEDRO II 4735                                                 ;244.33
+Pc2->Pc1;25;26;AVE DOM PEDRO II 4735                                                 ;AVE DOM PEDRO II 4774                                                 ;170.94
+Pc2->Pc1;26;27;AVE DOM PEDRO II 4774                                                 ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 13750                         ;624.95
+Pc2->Pc1;27;28;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 13750                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14116                         ;375.16
+Pc2->Pc1;28;29;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14116                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14320                         ;226.51
+Pc2->Pc1;29;30;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14320                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14760                         ;405.27
+Pc2->Pc1;30;31;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 14760                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 15160                         ;469.41
+Pc2->Pc1;31;32;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 15160                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16010                         ;815.06
+Pc2->Pc1;32;33;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16010                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16330                         ;380.36
+Pc2->Pc1;33;34;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16330                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16660                         ;267.48
+Pc2->Pc1;34;35;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 16660                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 17430                         ;776.03
+Pc2->Pc1;35;36;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 17430                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 17890                         ;464.82
+Pc2->Pc1;36;37;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 17890                         ;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 18460                         ;577.26
+Pc2->Pc1;37;38;ROD ANEL RODOVIARIO CELSO MELLO AZEVEDO 18460                         ;RUA JOSE CLETO 1747                                                   ;804.32
+Pc2->Pc1;38;39;RUA JOSE CLETO 1747                                                   ;RUA JOSE CLETO 1301                                                   ;398.57
+Pc2->Pc1;39;40;RUA JOSE CLETO 1301                                                   ;RUA JOSE CLETO 1011                                                   ;327.51
+Pc2->Pc1;40;41;RUA JOSE CLETO 1011                                                   ;RUA JOSE CLETO 663                                                    ;257.9
+Pc2->Pc1;41;42;RUA JOSE CLETO 663                                                    ;RUA JOSE CLETO 511                                                    ;218.76
+Pc2->Pc1;42;43;RUA JOSE CLETO 511                                                    ;RUA JOSE CLETO 261                                                    ;241.83

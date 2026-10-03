@@ -25,10 +25,14 @@ def plot_taxas(linha, tipo_dia, rota, hora_inicio, hora_fim):
     agrupado = df_filtrado.groupby('Sequencia do PED')['Taxa_Desembarque'].agg(['mean', 'max']).reset_index()
     agrupado = agrupado.sort_values('Sequencia do PED')
     
+    import numpy as np
     # Configuração do Gráfico
     plt.figure(figsize=(14, 7))
-    plt.plot(agrupado['Sequencia do PED'], agrupado['mean'], label='Taxa Média', marker='o', color='#2ca02c', linewidth=2)
-    plt.plot(agrupado['Sequencia do PED'], agrupado['max'], label='Taxa Máxima', marker='^', color='#d62728', linestyle='--', linewidth=1.5)
+    x = np.arange(len(agrupado))
+    width = 0.35
+    plt.bar(x - width/2, agrupado['mean'], width, label='Taxa Média', color='#2ca02c')
+    plt.bar(x + width/2, agrupado['max'], width, label='Taxa Máxima', color='#d62728')
+    plt.xticks(x, agrupado['Sequencia do PED'])
     
     plt.title(f'Taxas de Desembarque - Linha {linha} | {rota}\nFaixa Horária: {hora_inicio}h às {hora_fim}h ({tipo_dia})', fontsize=14, pad=15)
     plt.xlabel('Sequência do Ponto (PED)', fontsize=12)
@@ -43,7 +47,9 @@ def plot_taxas(linha, tipo_dia, rota, hora_inicio, hora_fim):
     plt.legend(loc='upper left', fontsize=11)
     
     # Salvar sobrescrevendo sempre o mesmo arquivo
-    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'desembarque_temp.png')
+    out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'output', 'taxa_desembarque')
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, 'desembarque_temp.png')
     out_path = os.path.abspath(out_path)
     
     plt.tight_layout()

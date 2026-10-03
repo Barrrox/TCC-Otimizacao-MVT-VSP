@@ -1,63 +1,56 @@
 Rota;PED_Origem;PED_Destino;Endereco_Origem;Endereco_Destino;Distancia_Trecho_m;Tempo_Seg_Util;Tempo_Seg_Sabado;Tempo_Seg_Domingo
-Pc1->Pc2;1;2;RUA ALICE TERAIAMA 200                                                ;RUA ALICE TERAIAMA 400                                                ;246.07;46.73;43.74;37.25
-Pc1->Pc2;2;3;RUA ALICE TERAIAMA 400                                                ;RUA SAO PEDRO DA ALDEIA 799                                           ;727.6;138.17;129.34;110.13
-Pc1->Pc2;3;4;RUA SAO PEDRO DA ALDEIA 799                                           ;RUA SAO PEDRO DA ALDEIA 901                                           ;409.79;77.82;72.85;62.03
-Pc1->Pc2;4;9;RUA SAO PEDRO DA ALDEIA 901                                           ;RUA RIO DAS FLORES 140                                                ;196.4;37.3;34.91;29.73
-Pc1->Pc2;9;6;RUA RIO DAS FLORES 140                                                ;RUA RIO DAS FLORES 112                                                ;361.56;68.66;64.27;54.73
-Pc1->Pc2;6;7;RUA RIO DAS FLORES 112                                                ;RUA SAO JOAO DE MERITI 175                                            ;148.7;28.24;26.43;22.51
-Pc1->Pc2;7;8;RUA SAO JOAO DE MERITI 175                                            ;RUA TRES RIOS 273                                                     ;83.66;15.89;14.87;12.66
-Pc1->Pc2;8;5;RUA TRES RIOS 273                                                     ;RUA RIO DAS FLORES 123                                                ;414.92;78.79;73.76;62.8
-Pc1->Pc2;5;10;RUA RIO DAS FLORES 123                                                ;RUA SAO PEDRO DA ALDEIA 729                                           ;163.73;31.09;29.11;24.78
-Pc1->Pc2;10;11;RUA SAO PEDRO DA ALDEIA 729                                           ;RUA SAO PEDRO DA ALDEIA 485                                           ;224.47;42.63;39.9;33.98
-Pc1->Pc2;11;12;RUA SAO PEDRO DA ALDEIA 485                                           ;RUA SAO PEDRO DA ALDEIA 83                                            ;285.67;54.25;50.78;43.24
-Pc1->Pc2;12;14;RUA SAO PEDRO DA ALDEIA 83                                            ;RUA VINTE E UM DE ABRIL 213                                           ;806.65;153.19;143.4;122.1
-Pc1->Pc2;14;13;RUA VINTE E UM DE ABRIL 213                                           ;RUA VINTE E UM DE ABRIL 214                                           ;182.56;34.67;32.45;27.63
-Pc1->Pc2;13;15;RUA VINTE E UM DE ABRIL 214                                           ;ROD BR TREZENTOS E CINQUENTA E SEIS 9230                              ;698.7;132.69;124.21;105.76
-Pc1->Pc2;15;16;ROD BR TREZENTOS E CINQUENTA E SEIS 9230                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 8501                              ;1599.46;303.74;284.33;242.1
-Pc1->Pc2;16;17;ROD BR TREZENTOS E CINQUENTA E SEIS 8501                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 8001                              ;620.84;117.9;110.37;93.97
-Pc1->Pc2;17;18;ROD BR TREZENTOS E CINQUENTA E SEIS 8001                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 3115                              ;1826.66;346.89;324.72;276.49
-Pc1->Pc2;18;19;ROD BR TREZENTOS E CINQUENTA E SEIS 3115                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 3001                              ;1712.91;325.29;304.5;259.27
-Pc1->Pc2;19;20;ROD BR TREZENTOS E CINQUENTA E SEIS 3001                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 2501                              ;850.72;161.55;151.23;128.77
-Pc1->Pc2;20;21;ROD BR TREZENTOS E CINQUENTA E SEIS 2501                              ;AVE NOSSA SENHORA DO CARMO 2165                                       ;351.49;66.75;62.48;53.2
-Pc1->Pc2;21;22;AVE NOSSA SENHORA DO CARMO 2165                                       ;AVE NOSSA SENHORA DO CARMO 1825                                       ;360.34;68.43;64.06;54.54
-Pc1->Pc2;22;23;AVE NOSSA SENHORA DO CARMO 1825                                       ;AVE NOSSA SENHORA DO CARMO 1255                                       ;431.68;81.98;76.74;65.34
-Pc1->Pc2;23;24;AVE NOSSA SENHORA DO CARMO 1255                                       ;AVE NOSSA SENHORA DO CARMO 777                                        ;510.71;96.99;90.79;77.3
-Pc1->Pc2;24;25;AVE NOSSA SENHORA DO CARMO 777                                        ;AVE NOSSA SENHORA DO CARMO 463                                        ;353.71;67.17;62.88;53.54
-Pc1->Pc2;25;26;AVE NOSSA SENHORA DO CARMO 463                                        ;AVE NOSSA SENHORA DO CARMO 221                                        ;200.48;38.07;35.64;30.34
-Pc1->Pc2;26;27;AVE NOSSA SENHORA DO CARMO 221                                        ;RUA PROFESSOR MORAES 595                                              ;543.45;103.2;96.61;82.26
-Pc1->Pc2;27;28;RUA PROFESSOR MORAES 595                                              ;RUA PROFESSOR MORAES 139                                              ;397.13;75.42;70.6;60.11
-Pc1->Pc2;28;29;RUA PROFESSOR MORAES 139                                              ;AVE AFONSO PENA 2323                                                  ;313.47;59.53;55.73;47.45
-Pc1->Pc2;29;30;AVE AFONSO PENA 2323                                                  ;AVE AFONSO PENA 1901                                                  ;382.59;72.66;68.01;57.91
-Pc1->Pc2;30;31;AVE AFONSO PENA 1901                                                  ;AVE AFONSO PENA 1271                                                  ;657.4;124.84;116.87;99.5
-Pc1->Pc2;31;32;AVE AFONSO PENA 1271                                                  ;AVE AFONSO PENA 543                                                   ;736.92;139.94;131.0;111.54
-Pc1->Pc2;32;33;AVE AFONSO PENA 543                                                   ;AVE AFONSO PENA 540                                                   ;589.44;111.94;104.78;89.22
-Pc1->Pc2;33;34;AVE AFONSO PENA 540                                                   ;AVE AFONSO PENA 942                                                   ;405.99;77.1;72.17;61.45
-Pc1->Pc2;34;35;AVE AFONSO PENA 942                                                   ;AVE AFONSO PENA 1734                                                  ;764.52;145.18;135.91;115.72
-Pc1->Pc2;35;36;AVE AFONSO PENA 1734                                                  ;RUA RIO GRANDE DO NORTE 762                                           ;623.61;118.43;110.86;94.39
-Pc1->Pc2;36;37;RUA RIO GRANDE DO NORTE 762                                           ;RUA RIO GRANDE DO NORTE 1034                                          ;267.68;50.83;47.59;40.52
-Pc1->Pc2;37;38;RUA RIO GRANDE DO NORTE 1034                                          ;AVE NOSSA SENHORA DO CARMO 350                                        ;991.19;188.23;176.2;150.03
-Pc1->Pc2;38;39;AVE NOSSA SENHORA DO CARMO 350                                        ;AVE NOSSA SENHORA DO CARMO 624                                        ;244.49;46.43;43.46;37.01
-Pc1->Pc2;39;40;AVE NOSSA SENHORA DO CARMO 624                                        ;AVE NOSSA SENHORA DO CARMO 900                                        ;307.67;58.43;54.69;46.57
-Pc1->Pc2;40;41;AVE NOSSA SENHORA DO CARMO 900                                        ;AVE NOSSA SENHORA DO CARMO 1356                                       ;323.63;61.46;57.53;48.98
-Pc1->Pc2;41;42;AVE NOSSA SENHORA DO CARMO 1356                                       ;AVE NOSSA SENHORA DO CARMO 1690                                       ;350.59;66.58;62.32;53.07
-Pc1->Pc2;42;43;AVE NOSSA SENHORA DO CARMO 1690                                       ;AVE NOSSA SENHORA DO CARMO 1900                                       ;129.59;24.61;23.04;19.61
-Pc1->Pc2;43;44;AVE NOSSA SENHORA DO CARMO 1900                                       ;AVE NOSSA SENHORA DO CARMO 2190                                       ;350.69;66.6;62.34;53.08
-Pc1->Pc2;44;45;AVE NOSSA SENHORA DO CARMO 2190                                       ;ROD BR TREZENTOS E CINQUENTA E SEIS 2906                              ;526.15;99.92;93.53;79.64
-Pc1->Pc2;45;46;ROD BR TREZENTOS E CINQUENTA E SEIS 2906                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 2500                              ;772.04;146.61;137.24;116.86
-Pc1->Pc2;46;47;ROD BR TREZENTOS E CINQUENTA E SEIS 2500                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 2750                              ;696.42;132.25;123.8;105.41
-Pc1->Pc2;47;48;ROD BR TREZENTOS E CINQUENTA E SEIS 2750                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 3110                              ;913.05;173.39;162.31;138.2
-Pc1->Pc2;48;49;ROD BR TREZENTOS E CINQUENTA E SEIS 3110                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 7500                              ;1024.79;194.61;182.18;155.11
-Pc1->Pc2;49;50;ROD BR TREZENTOS E CINQUENTA E SEIS 7500                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 8230                              ;960.84;182.47;170.81;145.43
-Pc1->Pc2;50;53;ROD BR TREZENTOS E CINQUENTA E SEIS 8230                              ;RUA SAO PEDRO DA ALDEIA 34                                            ;1405.92;266.99;249.93;212.8
-Pc1->Pc2;53;54;RUA SAO PEDRO DA ALDEIA 34                                            ;RUA SAO PEDRO DA ALDEIA 486                                           ;2142.66;406.9;380.9;324.32
-Pc1->Pc2;54;55;RUA SAO PEDRO DA ALDEIA 486                                           ;RUA SAO PEDRO DA ALDEIA 300                                           ;194.89;37.01;34.65;29.5
-Pc1->Pc2;55;56;RUA SAO PEDRO DA ALDEIA 300                                           ;RUA SAO PEDRO DA ALDEIA 730                                           ;30.74;5.84;5.46;4.65
-Pc1->Pc2;56;57;RUA SAO PEDRO DA ALDEIA 730                                           ;RUA RIO DAS FLORES 125                                                ;155.68;29.56;27.68;23.56
-Pc1->Pc2;57;58;RUA RIO DAS FLORES 125                                                ;RUA TRES RIOS 270                                                     ;420.1;79.78;74.68;63.59
-Pc1->Pc2;58;59;RUA TRES RIOS 270                                                     ;RUA SAO JOAO DE MERITI 186                                            ;96.52;18.33;17.16;14.61
-Pc1->Pc2;59;60;RUA SAO JOAO DE MERITI 186                                            ;RUA RIO DAS FLORES 119                                                ;144.91;27.52;25.76;21.93
-Pc1->Pc2;60;62;RUA RIO DAS FLORES 119                                                ;RUA PROFESSOR OTILIO MACEDO 36                                        ;782.43;148.59;139.09;118.43
-Pc1->Pc2;62;63;RUA PROFESSOR OTILIO MACEDO 36                                        ;RUA PROFESSOR OTILIO MACEDO 236                                       ;246.74;46.86;43.86;37.35
-Pc1->Pc2;63;64;RUA PROFESSOR OTILIO MACEDO 236                                       ;RUA DOS MOICANOS 415                                                  ;102.8;19.52;18.27;15.56
-Pc1->Pc2;64;65;RUA DOS MOICANOS 415                                                  ;RUA JERONIMO MARCUCCI 352                                             ;111.67;21.21;19.85;16.9
-Pc1->Pc2;65;66;RUA JERONIMO MARCUCCI 352                                             ;RUA ALICE TERAIAMA 100                                                ;66.04;12.54;11.74;10.0
+Pc1->Pc2;1;2;RUA ALICE TERAIAMA 200                                                ;RUA ALICE TERAIAMA 400                                                ;246.07;48.89;45.76;38.97
+Pc1->Pc2;2;3;RUA ALICE TERAIAMA 400                                                ;RUA SAO PEDRO DA ALDEIA 799                                           ;727.6;144.56;135.32;115.22
+Pc1->Pc2;3;4;RUA SAO PEDRO DA ALDEIA 799                                           ;RUA SAO PEDRO DA ALDEIA 901                                           ;409.79;81.42;76.21;64.89
+Pc1->Pc2;4;9;RUA SAO PEDRO DA ALDEIA 901                                           ;RUA RIO DAS FLORES 140                                                ;196.4;39.02;36.53;31.1
+Pc1->Pc2;9;6;RUA RIO DAS FLORES 140                                                ;RUA RIO DAS FLORES 112                                                ;361.56;71.83;67.24;57.25
+Pc1->Pc2;6;7;RUA RIO DAS FLORES 112                                                ;RUA SAO JOAO DE MERITI 175                                            ;148.7;29.54;27.66;23.55
+Pc1->Pc2;7;8;RUA SAO JOAO DE MERITI 175                                            ;RUA TRES RIOS 273                                                     ;83.66;16.62;15.56;13.25
+Pc1->Pc2;8;5;RUA TRES RIOS 273                                                     ;RUA RIO DAS FLORES 123                                                ;414.92;82.43;77.17;65.7
+Pc1->Pc2;5;10;RUA RIO DAS FLORES 123                                                ;RUA SAO PEDRO DA ALDEIA 729                                           ;163.73;32.53;30.45;25.93
+Pc1->Pc2;10;11;RUA SAO PEDRO DA ALDEIA 729                                           ;RUA SAO PEDRO DA ALDEIA 485                                           ;224.47;44.6;41.75;35.55
+Pc1->Pc2;11;12;RUA SAO PEDRO DA ALDEIA 485                                           ;RUA SAO PEDRO DA ALDEIA 83                                            ;285.67;56.76;53.13;45.24
+Pc1->Pc2;12;14;RUA SAO PEDRO DA ALDEIA 83                                            ;RUA VINTE E UM DE ABRIL 213                                           ;806.65;160.26;150.02;127.74
+Pc1->Pc2;14;13;RUA VINTE E UM DE ABRIL 213                                           ;RUA VINTE E UM DE ABRIL 214                                           ;182.56;36.27;33.95;28.91
+Pc1->Pc2;13;15;RUA VINTE E UM DE ABRIL 214                                           ;ROD BR TREZENTOS E CINQUENTA E SEIS 9230                              ;698.7;138.81;129.94;110.64
+Pc1->Pc2;15;16;ROD BR TREZENTOS E CINQUENTA E SEIS 9230                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 8501                              ;1599.46;317.77;297.47;253.28
+Pc1->Pc2;16;17;ROD BR TREZENTOS E CINQUENTA E SEIS 8501                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 8001                              ;620.84;123.35;115.46;98.31
+Pc1->Pc2;17;18;ROD BR TREZENTOS E CINQUENTA E SEIS 8001                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 3115                              ;1826.66;362.91;339.72;289.26
+Pc1->Pc2;18;19;ROD BR TREZENTOS E CINQUENTA E SEIS 3115                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 3001                              ;1712.91;340.31;318.57;271.24
+Pc1->Pc2;19;20;ROD BR TREZENTOS E CINQUENTA E SEIS 3001                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 2501                              ;850.72;169.02;158.22;134.71
+Pc1->Pc2;20;21;ROD BR TREZENTOS E CINQUENTA E SEIS 2501                              ;AVE NOSSA SENHORA DO CARMO 2165                                       ;351.49;69.83;65.37;55.66
+Pc1->Pc2;21;22;AVE NOSSA SENHORA DO CARMO 2165                                       ;AVE NOSSA SENHORA DO CARMO 1825                                       ;360.34;71.59;67.02;57.06
+Pc1->Pc2;22;23;AVE NOSSA SENHORA DO CARMO 1825                                       ;AVE NOSSA SENHORA DO CARMO 1255                                       ;431.68;85.76;80.28;68.36
+Pc1->Pc2;23;24;AVE NOSSA SENHORA DO CARMO 1255                                       ;AVE NOSSA SENHORA DO CARMO 777                                        ;510.71;101.47;94.98;80.87
+Pc1->Pc2;24;25;AVE NOSSA SENHORA DO CARMO 777                                        ;AVE NOSSA SENHORA DO CARMO 463                                        ;353.71;70.27;65.78;56.01
+Pc1->Pc2;25;26;AVE NOSSA SENHORA DO CARMO 463                                        ;AVE NOSSA SENHORA DO CARMO 221                                        ;200.48;39.83;37.29;31.75
+Pc1->Pc2;26;27;AVE NOSSA SENHORA DO CARMO 221                                        ;RUA PROFESSOR MORAES 595                                              ;543.45;107.97;101.07;86.06
+Pc1->Pc2;27;28;RUA PROFESSOR MORAES 595                                              ;RUA PROFESSOR MORAES 139                                              ;397.13;78.9;73.86;62.89
+Pc1->Pc2;28;29;RUA PROFESSOR MORAES 139                                              ;AVE AFONSO PENA 2323                                                  ;313.47;62.28;58.3;49.64
+Pc1->Pc2;29;30;AVE AFONSO PENA 2323                                                  ;AVE AFONSO PENA 1901                                                  ;382.59;76.01;71.15;60.58
+Pc1->Pc2;30;31;AVE AFONSO PENA 1901                                                  ;AVE AFONSO PENA 1271                                                  ;657.4;130.61;122.26;104.1
+Pc1->Pc2;31;32;AVE AFONSO PENA 1271                                                  ;AVE AFONSO PENA 543                                                   ;736.92;146.41;137.05;116.69
+Pc1->Pc2;32;33;AVE AFONSO PENA 543                                                   ;AVE AFONSO PENA 540                                                   ;589.44;117.11;109.62;93.34
+Pc1->Pc2;33;34;AVE AFONSO PENA 540                                                   ;AVE AFONSO PENA 942                                                   ;405.99;80.66;75.51;64.29
+Pc1->Pc2;34;35;AVE AFONSO PENA 942                                                   ;AVE AFONSO PENA 1734                                                  ;764.52;151.89;142.19;121.06
+Pc1->Pc2;35;36;AVE AFONSO PENA 1734                                                  ;RUA RIO GRANDE DO NORTE 762                                           ;623.61;123.9;115.98;98.75
+Pc1->Pc2;36;37;RUA RIO GRANDE DO NORTE 762                                           ;RUA RIO GRANDE DO NORTE 1034                                          ;267.68;53.18;49.78;42.39
+Pc1->Pc2;37;38;RUA RIO GRANDE DO NORTE 1034                                          ;AVE NOSSA SENHORA DO CARMO 350                                        ;991.19;196.93;184.34;156.96
+Pc1->Pc2;38;39;AVE NOSSA SENHORA DO CARMO 350                                        ;AVE NOSSA SENHORA DO CARMO 624                                        ;244.49;48.57;45.47;38.72
+Pc1->Pc2;39;40;AVE NOSSA SENHORA DO CARMO 624                                        ;AVE NOSSA SENHORA DO CARMO 900                                        ;307.67;61.13;57.22;48.72
+Pc1->Pc2;40;41;AVE NOSSA SENHORA DO CARMO 900                                        ;AVE NOSSA SENHORA DO CARMO 1356                                       ;323.63;64.3;60.19;51.25
+Pc1->Pc2;41;42;AVE NOSSA SENHORA DO CARMO 1356                                       ;AVE NOSSA SENHORA DO CARMO 1690                                       ;350.59;69.65;65.2;55.52
+Pc1->Pc2;42;44;AVE NOSSA SENHORA DO CARMO 1690                                       ;AVE NOSSA SENHORA DO CARMO 2190                                       ;480.28;95.42;89.32;76.05
+Pc1->Pc2;44;45;AVE NOSSA SENHORA DO CARMO 2190                                       ;ROD BR TREZENTOS E CINQUENTA E SEIS 2906                              ;526.15;104.53;97.85;83.32
+Pc1->Pc2;45;46;ROD BR TREZENTOS E CINQUENTA E SEIS 2906                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 2500                              ;772.04;153.39;143.58;122.25
+Pc1->Pc2;46;47;ROD BR TREZENTOS E CINQUENTA E SEIS 2500                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 2750                              ;696.42;138.36;129.52;110.28
+Pc1->Pc2;47;48;ROD BR TREZENTOS E CINQUENTA E SEIS 2750                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 3110                              ;913.05;181.4;169.81;144.58
+Pc1->Pc2;48;49;ROD BR TREZENTOS E CINQUENTA E SEIS 3110                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 7500                              ;1024.79;203.6;190.59;162.28
+Pc1->Pc2;49;50;ROD BR TREZENTOS E CINQUENTA E SEIS 7500                              ;ROD BR TREZENTOS E CINQUENTA E SEIS 8230                              ;960.84;190.9;178.7;152.15
+Pc1->Pc2;50;53;ROD BR TREZENTOS E CINQUENTA E SEIS 8230                              ;RUA SAO PEDRO DA ALDEIA 34                                            ;1405.92;279.32;261.47;222.63
+Pc1->Pc2;53;54;RUA SAO PEDRO DA ALDEIA 34                                            ;RUA SAO PEDRO DA ALDEIA 486                                           ;2142.66;425.69;398.49;339.3
+Pc1->Pc2;54;55;RUA SAO PEDRO DA ALDEIA 486                                           ;RUA SAO PEDRO DA ALDEIA 300                                           ;194.89;38.72;36.25;30.86
+Pc1->Pc2;55;56;RUA SAO PEDRO DA ALDEIA 300                                           ;RUA SAO PEDRO DA ALDEIA 730                                           ;30.74;6.11;5.72;4.87
+Pc1->Pc2;56;57;RUA SAO PEDRO DA ALDEIA 730                                           ;RUA RIO DAS FLORES 125                                                ;155.68;30.93;28.95;24.65
+Pc1->Pc2;57;58;RUA RIO DAS FLORES 125                                                ;RUA TRES RIOS 270                                                     ;420.1;83.46;78.13;66.52
+Pc1->Pc2;58;59;RUA TRES RIOS 270                                                     ;RUA SAO JOAO DE MERITI 186                                            ;96.52;19.18;17.95;15.28

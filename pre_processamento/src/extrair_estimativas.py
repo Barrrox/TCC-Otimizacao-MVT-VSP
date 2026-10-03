@@ -27,8 +27,6 @@ from PARAMETROS import CAMINHOS, LINHAS_ALVO
 
 FILE_ESTIMATIVAS = {
     'util': f'{CAMINHOS.DIR_ESTIMATIVAS}/embarque_por_ped-siu-sublinha_20240508.csv',
-    'sabado': f'{CAMINHOS.DIR_ESTIMATIVAS}/embarque_por_ped-siu-sublinha_20240504.csv',
-    'domingo': f'{CAMINHOS.DIR_ESTIMATIVAS}/embarque_por_ped-siu-sublinha_20240505.csv',
 }
 
 OUTPUT_BASE_DIR = 'data/02_intermed/linha_linha/estimativas_linha'
