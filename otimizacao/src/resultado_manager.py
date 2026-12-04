@@ -13,7 +13,7 @@ import csv
 from datetime import datetime
 
 
-def criar_estrutura_out(linhas: list[str], base_dir: str) -> dict[str, str]:
+def criar_estrutura_out(linhas: list[str], base_dir: str, run_dir: str | None = None) -> dict[str, str]:
     """
     Cria a estrutura de diretórios para a run atual.
 
@@ -27,13 +27,16 @@ def criar_estrutura_out(linhas: list[str], base_dir: str) -> dict[str, str]:
     Args:
         linhas (list[str]): Lista de identificadores de linhas a serem processadas.
         base_dir (str): Diretório raiz de `otimizacao/`.
+        run_dir (str | None): Se informado, usa este diretório como raiz da run
+                              (ex: execuções multi-seed) em vez de out/<timestamp>.
 
     Returns:
         dict[str, str]: Dicionário mapeando cada linha ao seu diretório de saída.
                         Inclui chave especial "__run_dir__" com o diretório raiz da run.
     """
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    run_dir = os.path.join(base_dir, "out", timestamp)
+    if run_dir is None:
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        run_dir = os.path.join(base_dir, "out", timestamp)
 
     caminhos = {"__run_dir__": run_dir}
     for linha in linhas:
@@ -95,3 +98,38 @@ def salvar_raw_data(dir_linha: str, X: list, F: list) -> None:
             writer.writerow(linha_csv)
 
     print(f"  [Out] raw_data.csv salvo em: {caminho} ({len(X)} soluções)")
+
+
+def salvar_historico_iteracoes(dir_linha: str, history: list) -> None:
+    """
+    Salva o historico completo da populacao (X e F) de todas as geracoes em history.npz.
+
+    Permite gerar graficos e validacoes (convergencia, estabilidade, sensibilidade)
+    sem reexecutar o NSGA-II.
+
+    Chaves do arquivo .npz:
+        n_gen:      numero de geracoes salvas
+        n_eval:     array (n_gen,) com avaliacoes acumuladas ate cada geracao
+        F_<i>:      matriz (pop x n_obj) de objetivos da populacao na geracao i
+        X_<i>:      matriz (pop x n_ciclos) de cromossomos da populacao na geracao i
+        F_opt_<i>:  objetivos nao-dominados (frente) da geracao i
+        X_opt_<i>:  cromossomos nao-dominados da geracao i
+
+    Args:
+        dir_linha (str): Diretorio de output da linha (dentro de out/<timestamp>/).
+        history (list):  `resultado.history` do pymoo (requer save_history=True).
+    """
+    import numpy as np
+
+    dados = {"n_gen": np.array(len(history)),
+             "n_eval": np.array([alg.evaluator.n_eval for alg in history])}
+
+    for i, alg in enumerate(history):
+        dados[f"F_{i}"] = alg.pop.get("F")
+        dados[f"X_{i}"] = alg.pop.get("X")
+        dados[f"F_opt_{i}"] = alg.opt.get("F")
+        dados[f"X_opt_{i}"] = alg.opt.get("X")
+
+    caminho = os.path.join(dir_linha, "history.npz")
+    np.savez_compressed(caminho, **dados)
+    print(f"  [Out] history.npz salvo em: {caminho} ({len(history)} geracoes)")
