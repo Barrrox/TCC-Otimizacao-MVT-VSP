@@ -1,4 +1,4 @@
-"""
+﻿"""
 relatorio.py
 ------------
 Geração do relatório Markdown (relatorio.md) para cada linha processada.
@@ -166,7 +166,7 @@ def gerar_relatorio(
     w("| Métrica | Valor |")
     w("|---------|-------|")
     w(f"| Soluções não-dominadas | {n_sol} |")
-    w(f"| Hypervolume final (HV) | {fmt_num(hv_final, 2)} |")
+    w(f"| Hipervolume final (HV) | {fmt_num(hv_final, 2)} |")
     w(f"| f₁ mínimo (Custo) | R$ {fmt_num(F[:, 0].min(), 2)} |")
     w(f"| f₁ máximo (Custo) | R$ {fmt_num(F[:, 0].max(), 2)} |")
     w(f"| f₂ mínimo (Desconforto) | {fmt_num(F[:, 1].min(), 0)} pass·seg |")
