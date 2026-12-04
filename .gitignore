@@ -1,0 +1,22 @@
+﻿    # Python / Ambiente
+    .venv/
+    __pycache__/
+    *.pyc
+
+    # Dados brutos e intermediários pesados
+    pre_processamento/data/01_raw/
+    pre_processamento/data/02_intermed/sobe_desce_linha/
+    pre_processamento/data/02_intermed/old/
+    pre_processamento/src/old/
+
+    # Outputs e binários pesados
+    otimizacao/out/
+    otimizacao/out_multi_seed/
+    validacao/04_analise_sensibilidade/out/
+    *.npz
+
+    # Notas locais / IA
+    GEMINI.md
+    handoff.md
+    ideias.md
+    ideias e todo.md
