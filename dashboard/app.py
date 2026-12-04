@@ -41,6 +41,122 @@ from dashboard.trace_engine import (
 # ---------------------------------------------------------------------------
 # Configuração Streamlit
 # ---------------------------------------------------------------------------
+
+CORES_ACADEMICAS = {
+    "Mini": "#81c784",          # Verde claro
+    "Convencional": "#42a5f5",  # Azul
+    "Padron": "#ffb74d",        # Laranja
+    "Articulado": "#ab47bc"     # Roxo
+}
+
+def gerar_figura_academica(df_resumo, linha_id):
+    # Eixo X apenas com a hora
+    ciclos_x = [str(r['hora_saida_str']) for _, r in df_resumo.iterrows()]
+    
+    capacidades = df_resumo["capacidade"].tolist()
+    lotacoes = df_resumo["lot_nominal_max"].tolist()
+    
+    fig = go.Figure()
+
+    # Trace 1: Capacidade (Fundo Cinza)
+    fig.add_trace(go.Bar(
+        x=ciclos_x,
+        y=capacidades,
+        name="Capacidade Livre",
+        marker_color="#f5f5f5",
+        marker_line=dict(color="#bdbdbd", width=1),
+        hoverinfo="skip"
+    ))
+
+    # Preparar dados para o Trace 2 (Lotação contida na capacidade) e Trace 3 (Excesso)
+    capped_load = []
+    excesso = []
+    cores_barras = []
+    
+    for i, row in df_resumo.iterrows():
+        lot = lotacoes[i]
+        cap = capacidades[i]
+        tipo = row["tipo_label"]
+        cores_barras.append(CORES_ACADEMICAS.get(tipo, "#9e9e9e"))
+        
+        if lot <= cap:
+            capped_load.append(lot)
+            excesso.append(0)
+        else:
+            capped_load.append(cap)
+            excesso.append(lot - cap)
+
+    # Trace 2: Lotação Acomodada
+    fig.add_trace(go.Bar(
+        x=ciclos_x,
+        y=capped_load,
+        name="Lotação",
+        marker=dict(color=cores_barras, line=dict(color="#424242", width=0.5)),
+        showlegend=False
+    ))
+
+    # Trace 3: Excesso (Vermelho Sólido)
+    if any(v > 0 for v in excesso):
+        x_exc = [x for x, exc in zip(ciclos_x, excesso) if exc > 0]
+        y_exc = [exc for exc in excesso if exc > 0]
+        base_exc = [cap for cap, exc in zip(capacidades, excesso) if exc > 0]
+        
+        fig.add_trace(go.Bar(
+            x=x_exc,
+            y=y_exc,
+            base=base_exc,
+            name="Superlotação",
+            marker_color="#d32f2f", # Vermelho forte acadêmico
+            marker_line=dict(color="#b71c1c", width=1)
+        ))
+
+    # Adicionar legenda "Fake" para os tipos de onibus
+    for tipo, cor in CORES_ACADEMICAS.items():
+        if tipo in df_resumo["tipo_label"].values:
+            fig.add_trace(go.Bar(
+                x=[None], y=[None],
+                name=f"Frota: {tipo}",
+                marker_color=cor,
+                marker_line=dict(color="#424242", width=0.5)
+            ))
+
+    # Layout Acadêmico
+    fig.update_layout(
+        title=dict(text=f"Análise de Lotação vs Capacidade (Linha {linha_id})", font=dict(color="black", size=16)),
+        paper_bgcolor="white",
+        plot_bgcolor="white",
+        font=dict(color="black", family="Arial"),
+        barmode="overlay", # Overlay permite que Trace 2 cubra o fundo Trace 1
+        legend=dict(
+            orientation="h", yanchor="bottom", y=1.02, xanchor="center", x=0.5,
+            bordercolor="#e0e0e0", borderwidth=1, bgcolor="white"
+        ),
+        margin=dict(l=50, r=20, t=80, b=50),
+        width=1200,
+        height=500
+    )
+    
+    # Ocultar ticks em excesso no eixo X para ficar limpo
+    tickvals = list(range(0, len(ciclos_x), max(1, len(ciclos_x)//15)))
+    ticktext = [ciclos_x[i] for i in tickvals]
+    
+    fig.update_xaxes(
+        title="Horário de Partida (Ciclo)", 
+        gridcolor="#eeeeee", 
+        linecolor="#9e9e9e",
+        tickvals=tickvals,
+        ticktext=ticktext,
+        tickangle=0
+    )
+    
+    fig.update_yaxes(
+        title="Número de Passageiros", 
+        gridcolor="#eeeeee", 
+        linecolor="#9e9e9e"
+    )
+    
+    return fig
+
 st.set_page_config(
     page_title="NSGA-II Dashboard — MVT-VSP",
     page_icon="🚌",
@@ -122,10 +238,10 @@ with st.sidebar:
     )
 
     st.markdown("---")
-    st.markdown('<p class="section-title">Run (out/)</p>', unsafe_allow_html=True)
+    st.markdown('<p class="section-title">Run (out / out_multi_seed)</p>', unsafe_allow_html=True)
     runs_disponiveis = listar_runs()
     if not runs_disponiveis:
-        st.warning("Nenhuma run encontrada em otimizacao/out/")
+        st.warning("Nenhuma run encontrada em otimizacao/out/ ou otimizacao/out_multi_seed/")
         st.stop()
 
     run_selecionada = st.selectbox(
@@ -185,11 +301,13 @@ col_scatter, col_meta = st.columns([2, 1])
 with col_scatter:
     # Slider para navegação linear (por custo crescente)
     df_sorted = df_raw.sort_values("f1_custo").reset_index(drop=True)
+    if st.session_state.solucao_idx >= n_solucoes:
+        st.session_state.solucao_idx = 0
     idx_slider = st.slider(
         "Solução (ordenada por custo crescente)",
         min_value=0,
         max_value=n_solucoes - 1,
-        value=st.session_state.solucao_idx,
+        value=min(st.session_state.solucao_idx, n_solucoes - 1),
         key="slider_pareto",
     )
     st.session_state.solucao_idx = idx_slider
@@ -324,6 +442,20 @@ if any(v > 0 for v in excesso):
         marker=dict(color="rgba(255, 82, 82, 0.85)", line=dict(width=1, color="white"), pattern=dict(shape="/", fgcolor="#ffffff")),
         hoverinfo="skip"
     ))
+    
+    # Adicionar ícone de exclamação no topo das barras com excesso
+    x_alerta = [x for x, exc in zip(ciclos_x, excesso) if exc > 0]
+    y_alerta = [lot + (max(df_resumo["lot_nominal_max"]) * 0.05) for lot, exc in zip(df_resumo["lot_nominal_max"], excesso) if exc > 0]
+    
+    fig_macro.add_trace(go.Scatter(
+        x=x_alerta,
+        y=y_alerta,
+        mode="text",
+        text=["!"] * len(x_alerta),
+        textfont=dict(size=24, color="#ff5252", family="Arial Black"),
+        name="Alerta Lotação",
+        hoverinfo="skip"
+    ))
 
 # Capacidade do ônibus escolhido (Step line por último para ficar em primeiro plano)
 fig_macro.add_trace(go.Scatter(
@@ -359,6 +491,18 @@ macro_event = st.plotly_chart(
     fig_macro, use_container_width=False, on_select="rerun", key="macro_chart"
 )
 st.markdown("</div>", unsafe_allow_html=True)
+
+try:
+    fig_academica = gerar_figura_academica(df_resumo, linha_selecionada)
+    img_bytes = fig_academica.to_image(format="png", width=1200, height=500, scale=3)
+    st.download_button(
+        label="📥 Baixar Gráfico Acadêmico (PNG)",
+        data=img_bytes,
+        file_name=f"academico_{linha_selecionada}_sol_{idx_slider}.png",
+        mime="image/png"
+    )
+except Exception as e:
+    st.error(f"Não foi possível gerar a imagem PNG. Verifique se o pacote 'kaleido' está instalado. Erro: {e}")
 
 # Detecta clique no Gráfico Macro
 if macro_event and macro_event.get("selection", {}).get("points"):

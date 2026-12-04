@@ -33,6 +33,7 @@ _BASELINE_PATH = os.path.join(
     _IMPL_DIR, "pre_processamento", "data", "03_processed", "cromossomo_base.json"
 )
 _OUT_DIR = os.path.join(_IMPL_DIR, "otimizacao", "out")
+_OUT_MULTI_DIR = os.path.join(_IMPL_DIR, "otimizacao", "out_multi_seed")
 
 # ---------------------------------------------------------------------------
 # Constantes visuais / labels
@@ -319,19 +320,63 @@ def resumo_ciclos(
 
 
 def listar_runs() -> list[str]:
-    """Lista subpastas de otimizacao/out/ em ordem decrescente (mais recente primeiro)."""
-    if not os.path.exists(_OUT_DIR):
-        return []
-    runs = sorted(
-        [d for d in os.listdir(_OUT_DIR) if os.path.isdir(os.path.join(_OUT_DIR, d))],
-        reverse=True,
-    )
+    """
+    Lista todas as execuções disponíveis em `otimizacao/out_multi_seed/` e `otimizacao/out/`,
+    ordenadas da run mais recente para a mais antiga (e de `seed_01` a `seed_N` dentro de cada run).
+    """
+    grupos: list[tuple[str, list[str]]] = []
+
+    if os.path.exists(_OUT_MULTI_DIR):
+        for run_ts in sorted(os.listdir(_OUT_MULTI_DIR), reverse=True):
+            run_path = os.path.join(_OUT_MULTI_DIR, run_ts)
+            if not os.path.isdir(run_path):
+                continue
+            seeds = sorted(
+                d for d in os.listdir(run_path)
+                if d.startswith("seed_") and os.path.isdir(os.path.join(run_path, d))
+            )
+            if seeds:
+                grupos.append((run_ts, [f"out_multi_seed/{run_ts}/{s}" for s in seeds]))
+            else:
+                grupos.append((run_ts, [f"out_multi_seed/{run_ts}"]))
+
+    if os.path.exists(_OUT_DIR):
+        for run_ts in sorted(os.listdir(_OUT_DIR), reverse=True):
+            run_path = os.path.join(_OUT_DIR, run_ts)
+            if os.path.isdir(run_path):
+                grupos.append((run_ts, [f"out/{run_ts}"]))
+
+    grupos.sort(key=lambda item: item[0], reverse=True)
+    runs: list[str] = []
+    for _, itens in grupos:
+        runs.extend(itens)
     return runs
 
 
+def _resolver_dir_run(run_id: str) -> str:
+    """Resolve o identificador de run (`out/...`, `out_multi_seed/...` ou legado) para caminho absoluto."""
+    norm = run_id.replace("\\", "/").strip("/")
+    if norm.startswith("out_multi_seed/"):
+        rel = norm[len("out_multi_seed/"):]
+        return os.path.join(_OUT_MULTI_DIR, *rel.split("/"))
+    if norm.startswith("out/"):
+        rel = norm[len("out/"):]
+        return os.path.join(_OUT_DIR, *rel.split("/"))
+
+    # Fallback para chamadas legadas sem prefixo
+    cand_out = os.path.join(_OUT_DIR, *norm.split("/"))
+    if os.path.exists(cand_out):
+        return cand_out
+    cand_multi = os.path.join(_OUT_MULTI_DIR, *norm.split("/"))
+    if os.path.exists(os.path.join(cand_multi, "seed_01")):
+        return os.path.join(cand_multi, "seed_01")
+    return cand_multi
+
+
 def carregar_raw_data(run_id: str, linha_id: str) -> pd.DataFrame | None:
-    """Carrega raw_data.csv de uma run específica."""
-    path = os.path.join(_OUT_DIR, run_id, linha_id, "raw_data.csv")
+    """Carrega raw_data.csv de uma run específica (em `out/` ou `out_multi_seed/`)."""
+    base_dir = _resolver_dir_run(run_id)
+    path = os.path.join(base_dir, linha_id, "raw_data.csv")
     if not os.path.exists(path):
         return None
     return pd.read_csv(path)
