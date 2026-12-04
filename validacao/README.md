@@ -6,20 +6,19 @@ Este diretório concentra todos os testes, scripts e documentações referentes 
 
 ```text
 validacao/
+├── 01_verificacao_base/    # Verificação crítica (rastreamento, demanda zero/infinita)
+├── 02_diagnostico_taxas/   # Diagnósticos de taxas de desembarque
 ├── docs/                   # Documentação, relatórios e auditoria
 │   ├── anotações.md        # Notas de pesquisa e modelagem
-│   ├── duvidas.md          # Questões em aberto
 │   ├── mapa_planilhas.md   # Mapeamento dos dados brutos da SUMOB
 │   └── relatorio_validacao.md  # Auditoria de viabilidade técnica
-│
-├── src/                    # Scripts de teste automatizados (pytest)
-│   ├── test_extreme_infinito.py
-│   └── test_extreme_zero.py
-│
 └── todo_validacao.md       # Backlog principal (Plano de Validação)
 ```
 
-*(Nota: Alguns scripts temporários ou de backup podem aparecer na raiz, mas o código oficial de teste reside em `src/`)*.
+## Dados de Entrada para Validações Analíticas
+Validações de convergência, estabilidade e sensibilidade consom os artefatos gerados pelo NSGA-II:
+- `otimizacao/out/<timestamp>/<linha>/history.npz`: histórico completo de todas as gerações (`F_i`, `X_i`, `F_opt_i`, `X_opt_i`, `n_eval`).
+- `otimizacao/out/<timestamp>/<linha>/raw_data.csv`: frente de Pareto final.
 
 ## Ambiente Virtual e Execução
 
